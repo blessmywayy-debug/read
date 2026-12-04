@@ -25,6 +25,7 @@
       --accent-contrast: #141210;
       --accent-soft: rgba(212, 163, 115, 0.16);
       --highlight-bg: rgba(212, 163, 115, 0.28);
+      --saved-quote-bg: rgba(212, 163, 115, 0.11);
       --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
@@ -40,6 +41,7 @@
       --accent-contrast: #FFFFFF;
       --accent-soft: rgba(140, 98, 57, 0.13);
       --highlight-bg: rgba(234, 179, 8, 0.26);
+      --saved-quote-bg: rgba(140, 98, 57, 0.09);
       --shadow-lg: 0 18px 40px rgba(28, 27, 24, 0.12);
     }
 
@@ -55,6 +57,7 @@
       --accent-contrast: #FFFFFF;
       --accent-soft: rgba(154, 91, 37, 0.15);
       --highlight-bg: rgba(217, 119, 6, 0.24);
+      --saved-quote-bg: rgba(154, 91, 37, 0.1);
       --shadow-lg: 0 18px 40px rgba(59, 47, 32, 0.14);
     }
 
@@ -69,7 +72,7 @@
     .hidden { display: none !important; }
     .font-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
     .font-sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    button, input, textarea { font-family: inherit; color: inherit; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
     button {
       border: none; background: none; cursor: pointer; display: inline-flex; align-items: center;
       justify-content: center; gap: 6px; border-radius: 12px; transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.2s ease;
@@ -94,7 +97,7 @@
     .badge-count { background: var(--accent-soft); color: var(--accent-color); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
 
     .lib-main { max-width: 880px; margin: 0 auto; padding: 20px 16px calc(36px + env(safe-area-inset-bottom, 16px)); }
-    .silence-banner { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px; margin-bottom: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .silence-banner { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }
     @media (min-width: 640px) { .silence-banner { flex-direction: row; align-items: center; justify-content: space-between; padding: 18px 20px; } }
     .silence-banner-row { display: flex; align-items: flex-start; gap: 12px; }
     .silence-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -108,17 +111,18 @@
 
     .books-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 680px) { .books-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
-    .book-card { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s ease, border-color 0.2s ease; word-break: break-word; }
+    .book-card { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s ease; word-break: break-word; }
     .book-card:hover { border-color: var(--accent-color); }
-    .book-card:active { transform: scale(0.99); }
     .book-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .book-title { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
-    .book-subtitle { margin: 3px 0 0; font-size: 12px; font-style: italic; color: var(--text-secondary); }
+    .book-title { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+    .book-subtitle { margin: 3px 0 0; font-size: 12px; color: var(--text-secondary); }
     .book-desc { margin: 10px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .book-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-color); }
-    .book-meta-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
+    .book-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
     .progress-track { width: 100%; height: 5px; border-radius: 999px; background: var(--bg-secondary); overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 999px; background: var(--accent-color); transition: width 0.25s ease; }
+
+    .empty-library-card { background: var(--bg-elevated); border: 1px dashed var(--border-color); border-radius: 20px; padding: 38px 20px; text-align: center; }
 
     .reader-view { min-height: 100dvh; position: relative; }
     .top-progress-line { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
@@ -139,7 +143,9 @@
     .chapter-author { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-secondary); font-weight: 600; }
     .chapter-title { margin: 0; font-size: clamp(22px, 5vw, 32px); font-weight: 600; line-height: 1.25; word-break: break-word; }
     .chapter-meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-secondary); }
-    .reader-body p { margin: 0 0 1.25em; padding: 4px 8px; margin-left: -8px; margin-right: -8px; border-radius: 8px; word-break: break-word; overflow-wrap: anywhere; }
+    .reader-body p { margin: 0 0 1.25em; padding: 4px 8px; margin-left: -8px; margin-right: -8px; border-radius: 8px; word-break: break-word; overflow-wrap: anywhere; transition: background-color 0.2s ease; }
+    .reader-body p.has-saved-quote { background-color: var(--saved-quote-bg); border-left: 2px solid var(--accent-color); padding-left: 10px; }
+    .reader-body h3.inline-sec-head { font-size: 1.2em; margin: 1.8em 0 0.7em; color: var(--accent-color); line-height: 1.3; }
     @keyframes pulseHighlight { 0%, 75% { background-color: var(--highlight-bg); } 100% { background-color: transparent; } }
     .paragraph-highlight { animation: pulseHighlight 3.2s ease-out forwards; }
     .chapter-nav-footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -164,8 +170,8 @@
 
     .overlay-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; padding-top: max(16px, env(safe-area-inset-top, 16px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
     .overlay-backdrop.drawer-mode { padding: 0; justify-content: flex-end; }
-    .modal-card { width: 100%; max-width: 460px; max-height: 86vh; background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
-    .drawer-card { width: 100%; max-width: 420px; height: 100%; background: var(--bg-elevated); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .modal-card { width: 100%; max-width: 480px; max-height: 86vh; background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
+    .drawer-card { width: 100%; max-width: 440px; height: 100%; background: var(--bg-elevated); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
     .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .modal-title { margin: 0; font-size: 16px; font-weight: 600; }
     .modal-scroll-body { overflow-y: auto; flex: 1; padding-right: 2px; }
@@ -174,8 +180,30 @@
     .text-input:focus, .text-area:focus { border-color: var(--accent-color); }
     .upload-dropzone { display: block; border: 2px dashed var(--border-color); background: var(--bg-secondary); border-radius: 16px; padding: 18px 14px; text-align: center; cursor: pointer; margin-bottom: 14px; }
     .upload-dropzone:hover { border-color: var(--accent-color); }
-    .toc-item { width: 100%; text-align: left; justify-content: space-between; padding: 11px 12px; border-radius: 12px; background: var(--bg-secondary); font-size: 13px; margin-bottom: 6px; }
-    .toc-item.active { background: var(--accent-soft); color: var(--accent-color); font-weight: 600; }
+
+    .mode-switch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mode-choice-btn { flex-direction: column; align-items: flex-start; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--bg-secondary); border: 1px solid var(--border-color); gap: 3px; }
+    .mode-choice-btn.active { border-color: var(--accent-color); background: var(--accent-soft); }
+    .mode-choice-title { font-size: 12px; font-weight: 600; }
+    .mode-choice-btn.active .mode-choice-title { color: var(--accent-color); }
+    .mode-choice-sub { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+
+    .folder-chips-bar { display: flex; gap: 6px; overflow-x: auto; padding: 10px 18px; border-bottom: 1px solid var(--border-color); scrollbar-width: none; flex-shrink: 0; }
+    .folder-chips-bar::-webkit-scrollbar { display: none; }
+    .folder-chip { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--bg-secondary); border: 1px solid var(--border-color); white-space: nowrap; flex-shrink: 0; }
+    .folder-chip.active { background: var(--accent-color); color: var(--accent-contrast); border-color: var(--accent-color); font-weight: 600; }
+    .folder-picker-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .folder-pick-pill { padding: 6px 11px; border-radius: 10px; font-size: 12px; background: var(--bg-secondary); border: 1px solid var(--border-color); }
+    .folder-pick-pill.active { border-color: var(--accent-color); background: var(--accent-soft); color: var(--accent-color); font-weight: 600; }
+
+    .toc-item { width: 100%; text-align: left; flex-direction: column; align-items: stretch; gap: 7px; padding: 12px 13px; border-radius: 14px; background: var(--bg-secondary); border: 1px solid transparent; font-size: 13px; margin-bottom: 8px; }
+    .toc-item.active { border-color: var(--accent-color); background: var(--accent-soft); }
+    .toc-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .toc-item-title { font-weight: 500; line-height: 1.35; }
+    .toc-item.active .toc-item-title { color: var(--accent-color); font-weight: 600; }
+    .toc-item-status { font-size: 11px; font-weight: 600; color: var(--text-secondary); flex-shrink: 0; }
+    .toc-item-status.done { color: var(--accent-color); }
+
     .bookmark-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
     .bookmark-quote { margin: 8px 0; padding-left: 10px; border-left: 2px solid var(--accent-color); font-size: 13px; font-style: italic; line-height: 1.5; cursor: pointer; }
     .info-box { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 14px; padding: 13px; margin-bottom: 10px; font-size: 13px; line-height: 1.5; }
@@ -193,7 +221,7 @@
           </div>
           <div>
             <h1 class="brand-title">Тиша &amp; Текст</h1>
-            <p class="brand-sub">Читання без відволікань</p>
+            <p class="brand-sub">Особиста бібліотека без відволікань</p>
           </div>
         </div>
 
@@ -204,8 +232,8 @@
           </button>
 
           <button class="btn-secondary" onclick="openBookmarksDrawer()">
-            <svg class="ico" style="color:var(--accent-color)" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-            <span>Закладки</span>
+            <svg class="ico" style="color:var(--accent-color)" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Папки фраз</span>
             <span id="lib-bookmarks-count" class="badge-count">0</span>
           </button>
 
@@ -229,7 +257,7 @@
               <span class="pill-tag">🔕 Сповіщення вимкнено</span>
             </div>
             <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.5;">
-              Під час відкриття книги панелі ховаються автоматично, залишаючи чистий текст. Вхідні дзвінки не блокуються.
+              Прогрес зберігається автоматично до точного абзацу, а сподобані фрази можна виділяти й розкладати по власних папках.
             </p>
           </div>
         </div>
@@ -240,8 +268,8 @@
 
       <div class="section-head">
         <div>
-          <span class="eyebrow">Філософська колекція</span>
-          <h2 class="section-title font-serif">Фрідріх Ніцше</h2>
+          <span class="eyebrow">Офлайн-сховище (IndexedDB)</span>
+          <h2 class="section-title font-serif">Мої книги</h2>
         </div>
 
         <div class="theme-pills" role="group" aria-label="Вибір теми">
@@ -251,16 +279,17 @@
         </div>
       </div>
 
-      <div id="books-grid" class="books-grid"></div>
+      <div id="custom-books-grid" class="books-grid"></div>
 
-      <div id="custom-books-section" class="hidden" style="margin-top:32px;">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">Особистий архів (IndexedDB)</span>
-            <h3 class="section-title font-serif" style="font-size:19px;">Мої завантажені книги</h3>
-          </div>
-        </div>
-        <div id="custom-books-grid" class="books-grid"></div>
+      <div id="empty-library-state" class="empty-library-card hidden">
+        <div style="font-size:32px;margin-bottom:10px;">📚</div>
+        <h3 style="margin:0 0 6px;font-size:17px;">Бібліотека поки порожня</h3>
+        <p style="margin:0 auto 18px;max-width:380px;font-size:13px;color:var(--text-secondary);line-height:1.5;">
+          Завантаж будь-яку книгу у форматі <strong>.fb2</strong>, <strong>.epub</strong> або <strong>.txt</strong> та обери формат читання: каталог розділів або суцільна книга.
+        </p>
+        <button class="btn-primary" onclick="openModal('add-book-modal')">
+          + Додати першу книгу
+        </button>
       </div>
     </main>
   </div>
@@ -282,16 +311,16 @@
         </button>
 
         <div class="reader-tools">
-          <button class="icon-btn" onclick="openTocModal()" title="Зміст і пошук">
+          <button class="icon-btn" onclick="openTocModal()" title="Каталог розділів і пошук">
             <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           </button>
 
-          <button class="icon-btn accent" onclick="openAddBookmarkModal()" title="Додати закладку">
+          <button class="icon-btn accent" onclick="openAddBookmarkModal()" title="Зберегти фразу в папку">
             <svg class="ico" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
           </button>
 
-          <button class="icon-btn" onclick="openBookmarksDrawer()" title="Мої закладки">
-            <svg class="ico" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <button class="icon-btn" onclick="openBookmarksDrawer()" title="Папки зі збереженими фразами">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           </button>
 
           <button class="icon-btn font-serif" onclick="toggleSettingsPanel()" title="Шрифт і тема">Аа</button>
@@ -304,7 +333,7 @@
     </button>
 
     <button id="selection-bookmark-btn" class="selection-float-btn hidden" onclick="bookmarkSelectedText()">
-      + В закладки
+      📁 В папку фраз
     </button>
 
     <main id="reader-scroll-area" class="reader-canvas" onclick="handleReaderTap(event)">
@@ -321,7 +350,7 @@
 
         <div id="reader-content-body" class="reader-body font-serif"></div>
 
-        <div class="chapter-nav-footer">
+        <div id="chapter-nav-footer" class="chapter-nav-footer">
           <button id="prev-chapter-btn" class="btn-secondary" onclick="changeChapter(-1)">
             ← Попередній
           </button>
@@ -338,7 +367,8 @@
         <span id="footer-progress-percent" style="color:var(--accent-color);font-weight:700;flex-shrink:0;">0%</span>
       </div>
     </footer>
-        <div id="settings-panel" class="settings-popover hidden">
+
+    <div id="settings-panel" class="settings-popover hidden">
       <div class="modal-header" style="margin-bottom:12px;">
         <h3 class="modal-title">Налаштування читання</h3>
         <button class="icon-btn" style="width:32px;height:32px;" onclick="toggleSettingsPanel()">✕</button>
@@ -390,29 +420,49 @@
 
   <div id="bookmarks-drawer" class="overlay-backdrop drawer-mode hidden" onclick="if(event.target===this) closeBookmarksDrawer()">
     <div class="drawer-card">
-      <div class="modal-header" style="padding:18px 18px 14px;border-bottom:1px solid var(--border-color);margin:0;">
-        <h3 class="modal-title">Закладки та цитати</h3>
+      <div class="modal-header" style="padding:18px 18px 12px;border-bottom:1px solid var(--border-color);margin:0;">
+        <div>
+          <h3 class="modal-title">📁 Папки зі збереженими фразами</h3>
+          <span style="font-size:11px;color:var(--text-secondary);">Усі улюблені цитати з усіх книг</span>
+        </div>
         <button class="icon-btn" style="width:34px;height:34px;" onclick="closeBookmarksDrawer()">✕</button>
       </div>
-      <div id="bookmarks-list" class="modal-scroll-body" style="padding:14px 18px;"></div>
+
+      <div id="folder-filter-chips" class="folder-chips-bar"></div>
+
+      <div style="padding:10px 18px 0;display:flex;gap:8px;">
+        <input type="text" id="new-folder-drawer-input" class="text-input" style="padding:8px 11px;font-size:13px;" placeholder="Назва нової папки...">
+        <button class="btn-secondary" style="padding:8px 12px;min-height:36px;white-space:nowrap;" onclick="createFolderFromDrawer()">+ Папка</button>
+      </div>
+
+      <div id="bookmarks-list" class="modal-scroll-body" style="padding:12px 18px;"></div>
     </div>
   </div>
 
   <div id="add-bookmark-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('add-bookmark-modal')">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">Зберегти закладку</h3>
+        <h3 class="modal-title">Зберегти фразу в папку</h3>
         <button class="icon-btn" style="width:32px;height:32px;" onclick="closeModal('add-bookmark-modal')">✕</button>
       </div>
       <div class="modal-scroll-body">
-        <label class="field-label">Цитата або рядок з тексту</label>
+        <label class="field-label">Обрана фраза або цитата</label>
         <textarea id="bookmark-quote-input" rows="3" class="text-area font-serif" style="font-style:italic;margin-bottom:12px;"></textarea>
-        <label class="field-label">Ваша нотатка (необов'язково)</label>
-        <input type="text" id="bookmark-note-input" class="text-input" placeholder="Наприклад: Думка про волю до влади...">
+
+        <label class="field-label">Оберіть папку</label>
+        <div id="modal-folder-picker" class="folder-picker-grid"></div>
+
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input type="text" id="new-folder-modal-input" class="text-input" style="padding:8px 11px;font-size:13px;" placeholder="Або створіть нову папку...">
+          <button type="button" class="btn-secondary" style="padding:8px 12px;min-height:36px;white-space:nowrap;" onclick="createFolderInModal()">+ Створити</button>
+        </div>
+
+        <label class="field-label">Ваша думка або нотатка (необов'язково)</label>
+        <input type="text" id="bookmark-note-input" class="text-input" placeholder="Чому ця фраза сподобалась...">
       </div>
       <div class="modal-footer-btns">
         <button class="btn-secondary" onclick="closeModal('add-bookmark-modal')">Скасувати</button>
-        <button class="btn-primary" onclick="saveBookmark()">Зберегти</button>
+        <button class="btn-primary" onclick="saveBookmark()">Зберегти в папку</button>
       </div>
     </div>
   </div>
@@ -421,12 +471,12 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title">Зміст і пошук по книзі</h3>
+          <h3 id="toc-modal-title" class="modal-title">Каталог розділів</h3>
           <span id="toc-subtitle" style="font-size:12px;color:var(--text-secondary);"></span>
         </div>
         <button class="icon-btn" style="width:32px;height:32px;" onclick="closeModal('toc-modal')">✕</button>
       </div>
-      <input type="text" id="toc-search-input" class="text-input" style="margin-bottom:10px;" oninput="filterTocList(this.value)" placeholder="Пошук розділу або фрази в тексті...">
+      <input type="text" id="toc-search-input" class="text-input" style="margin-bottom:10px;" oninput="filterTocList(this.value)" placeholder="Пошук розділу або фрази в книзі...">
       <div id="toc-list" class="modal-scroll-body"></div>
     </div>
   </div>
@@ -436,7 +486,7 @@
       <div class="modal-header">
         <div>
           <h3 class="modal-title">Додати книгу або текст</h3>
-          <span style="font-size:12px;color:var(--text-secondary);">Формати .fb2, .epub та .txt (повні книги)</span>
+          <span style="font-size:12px;color:var(--text-secondary);">Обери формат відображення нижче</span>
         </div>
         <button class="icon-btn" style="width:32px;height:32px;" onclick="resetAddBookModal(); closeModal('add-book-modal')">✕</button>
       </div>
@@ -444,20 +494,32 @@
       <div class="modal-scroll-body">
         <label class="upload-dropzone">
           <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Обрати файл з пристрою</div>
-          <div style="font-size:12px;color:var(--text-secondary);">Підтримка .FB2, .EPUB, .TXT (UTF-8 / Windows-1251)</div>
+          <div style="font-size:12px;color:var(--text-secondary);">Формати .FB2, .EPUB, .TXT (UTF-8 / Windows-1251)</div>
           <input type="file" id="book-file-input" accept=".fb2,.epub,.txt,application/epub+zip,text/plain,text/xml" onchange="handleBookFileUpload(event)" class="hidden">
         </label>
 
         <div id="file-parse-status" class="info-box hidden" style="color:var(--accent-color);font-weight:500;"></div>
 
-        <label class="field-label">Назва твору</label>
-        <input type="text" id="custom-title-input" class="text-input" style="margin-bottom:10px;" placeholder="Наприклад: Так казав Заратустра">
+        <label class="field-label">Формат книги в читалці</label>
+        <div class="mode-switch-grid">
+          <button type="button" class="mode-choice-btn active" data-split-mode="chapters" onclick="setAddBookSplitMode('chapters')">
+            <span class="mode-choice-title">📑 Розбити на розділи</span>
+            <span class="mode-choice-sub">Каталог глав + прогрес по кожній</span>
+          </button>
+          <button type="button" class="mode-choice-btn" data-split-mode="single" onclick="setAddBookSplitMode('single')">
+            <span class="mode-choice-title">📜 Повною книгою</span>
+            <span class="mode-choice-sub">Одне полотно без перемикання</span>
+          </button>
+        </div>
+
+        <label class="field-label">Назва книги</label>
+        <input type="text" id="custom-title-input" class="text-input" style="margin-bottom:10px;" placeholder="Назва твору...">
 
         <label class="field-label">Автор</label>
-        <input type="text" id="custom-author-input" class="text-input" style="margin-bottom:10px;" placeholder="Фрідріх Ніцше">
+        <input type="text" id="custom-author-input" class="text-input" style="margin-bottom:10px;" placeholder="Автор...">
 
         <div id="parsed-chapters-badge" class="info-box hidden" style="display:flex;justify-content:space-between;">
-          <span>Розпізнано розділів:</span>
+          <span>Режим структури:</span>
           <strong id="parsed-chapters-count" style="color:var(--accent-color);">0</strong>
         </div>
 
@@ -500,134 +562,28 @@
   </div>
 
   <script>
-    const DEFAULT_BOOKS = [
-      {
-        id: 'nietzsche-zarathustra',
-        title: 'Так казав Заратустра',
-        subtitle: 'Книга для всіх і ні для кого',
-        author: 'Фрідріх Ніцше',
-        year: '1883–1885',
-        description: 'Філософська поема про Надлюдину, смерть бога, вічне повернення та три перетворення духу: верблюда, лева і дитину.',
-        chapters: [
-          {
-            title: 'Передмова Заратустри',
-            paragraphs: [
-              'Коли Заратустрі минуло тридцять років, покинув він батьківщину й озеро своєї батьківщини і пішов у гори. Там він тішився своїм духом і своєю самотністю і десять років не втомлювався від цього. Та врешті серце його змінилося — і одного ранку він устав із зорею, ступив перед обличчя сонця і так промовив до нього:',
-              '«Велике світило! У чому було б твоє щастя, якби ти не мало тих, кому світиш? Десять років ти сходило тут над моєю печерою: ти втомилося б від свого світла й від цього шляху без мене, мого орла і моєї змії. Але ми чекали на тебе щоранку, брали в тебе твій надмір і благословляли тебе за це.',
-              'Поглянь! Я переповнився своєю мудрістю, мов бджола, що назбирала забагато меду; мені потрібні руки, що простягаються по нього. Я хотів би роздаровувати й наділяти, аж поки мудрі серед людей знову не зрадіють своєму безумству, а бідні — своєму багатству.',
-              'Для цього я мушу зійти в глибину: як ти робиш це ввечері, коли заходиш за море і несеш світло ще й підземному світові, ти, надбагате світило! Я мушу, як і ти, зайти — як кажуть люди, до яких я хочу зійти. Тож благослови мене, спокійне око, що здатне без заздрощів дивитися навіть на надмірне щастя!»',
-              'Так почалося сходження Заратустри вниз. Коли він прийшов до найближчого міста, що лежало при лісах, то побачив на майдані багато зібраного люду, бо людям пообіцяли показати канатохідця. І Заратустра так промовив до натовпу:',
-              '«Я навчаю вас про Надлюдину. Людина — це те, що має бути перевершене. Що ви зробили, аби перевершити її? Усі істоти досі створювали щось вище за себе: а ви хочете бути відпливом цієї великої хвилі й радше повернутися до звіра, ніж перевершити людину?',
-              'Що таке мавпа для людини? Посміховисько або болісний сором. І тим самим має стати людина для Надлюдини: посміховиськом або болісним соромом. Ви пройшли шлях від хробака до людини, та багато у вас ще лишилося від хробака. Колись ви були мавпами, та й тепер людина ще більша мавпа, ніж будь-яка з мавп.',
-              'Надлюдина — це сенс землі. Нехай ваша воля скаже: нехай Надлюдина буде сенсом землі! Благаю вас, брати мої, залишайтеся вірними землі й не вірте тим, хто говорить вам про надземні надії! Отруйники вони — чи знають вони це, чи ні. Людина — це канат, напнутий між звіром і Надлюдиною, — канат над прірвою».'
-            ]
-          },
-          {
-            title: 'Про три перетворення',
-            paragraphs: [
-              'Три перетворення духу називаю я вам: як дух стає верблюдом, левом стає верблюд, і, нарешті, дитиною стає лев.',
-              'Багато важкого є для духу, для сильного, витривалого духу, в якому живе шанобливість: його сила прагне важкого і найважчого. «Що є важким?» — запитує витривалий дух, стає навколішки, мов верблюд, і хоче, щоб його добре навантажили.',
-              '«Що є найважчим, ви, герої? — запитує витривалий дух, — щоб я взяв це на себе і зрадів своїй силі? Чи не в тому воно, щоб принизити себе, аби завдати болю своїй гордині? Дати засяяти своєму безумству, аби висміяти свою мудрість? Або в тому, щоб любити тих, хто нас зневажає, і простягати руку примарі, коли вона хоче нас налякати?»',
-              'Усе це найважче бере на себе витривалий дух: немов навантажений верблюд, що поспішає в пустелю, так поспішає і він у свою пустелю. Та в найсамотнішій пустелі стається друге перетворення: тут дух стає левом, свободу хоче він здобути собі і бути володарем у власній пустелі.',
-              'Свого останнього володаря шукає він тут: ворогом хоче він стати йому і своєму останньому богові, за перемогу хоче він боротися з великим драконом. Хто ж цей великий дракон, якого дух уже не хоче називати володарем і богом? «Ти повинен» — ось ім’я великого дракона. Та дух лева каже: «Я хочу».',
-              '«Ти повинен» лежить на його шляху, виблискуючи золотом, лускатий звір, і на кожній лусці сяє золотом «Ти повинен!». Тисячолітні цінності виблискують на цих лусках, і так промовляє наймогутніший з усіх драконів: «Уся цінність речей сяє на мені. Уся цінність уже створена, і вся створена цінність — це я. Воістину, не повинно більше бути ніякого „Я хочу“!» Так каже дракон.',
-              'Брати мої, навіщо потрібен лев у дусі? Чому не вистачає витривалого звіра, що зрікається і шанує? Створювати нові цінності — цього ще не може навіть лев: але створити собі свободу для нового творення — на це здатна сила лева. Створити собі свободу і священне «Ні» навіть перед обов’язком: для цього, брати мої, потрібен лев.',
-              'Та скажіть, брати мої, що може зробити дитина, чого не зміг навіть лев? Чому хижий лев мусить іще стати дитиною? Невинність є дитина і забуття, нове починання, гра, колесо, що котиться саме собою, перший рух, священне «Так». Так, для гри творення, брати мої, потрібне священне «Так»: своєї волі прагне тепер дух, свій світ здобуває той, хто втратив світ.'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'nietzsche-beyond-good-evil',
-        title: 'По той бік добра і зла',
-        subtitle: 'Прелюдія до філософії майбутнього',
-        author: 'Фрідріх Ніцше',
-        year: '1886',
-        description: 'Гостра критика догматичної моралі, метафізичних забобонів та дослідження волі до влади як рушійної сили життя.',
-        chapters: [
-          {
-            title: 'Про забобони філософів',
-            paragraphs: [
-              'Воля до істини, яка ще спокусить нас на не одну ризиковану пригоду, та славетна правдивість, про яку всі філософи досі говорили з благоговінням: які тільки запитання не ставила вже перед нами ця воля до істини! Які дивні, підступні, сумнівні запитання!',
-              'Ми запитали про цінність цієї волі. Припустімо, ми хочемо істини: чому б не радше неістини? І непевності? Навіть невігластва? Проблема цінності істини постала перед нами — чи, може, це ми постали перед нею? Хто з нас тут Едіп? А хто Сфінкс?',
-              'Основна віра метафізиків — це віра у протилежність цінностей. Навіть найобережнішим із них не спадало на думку засумніватися вже тут, на порозі, де це було найпотрібніше: адже можна засумніватися, по-перше, чи існують протилежності взагалі, а по-друге, чи не є ті популярні оцінки та протилежності цінностей, на яких метафізики поставили свою печатку, лише поверхневими оцінками, лише тимчасовими перспективами.',
-              'Зрештою, слід визнати, що більша частина свідомого мислення філософа таємно скеровується його інстинктами і примушується йти певними шляхами. Навіть за всією логікою та її позірною самостійністю руху стоять оцінки цінностей — висловлюючись точніше, фізіологічні вимоги для збереження певного виду життя.'
-            ]
-          },
-          {
-            title: 'Вибрані максими та інтермедії',
-            paragraphs: [
-              'Хто бореться з чудовиськами, повинен стежити, щоб самому при цьому не стати чудовиськом. І якщо ти довго дивишся в безодню, то безодня також дивиться в тебе.',
-              'Те, що робиться з любові, завжди відбувається по той бік добра і зла.',
-              'Зрілість чоловіка — це знову віднайти ту серйозність, яку він мав у дитинстві, коли грався.',
-              'Божевілля в окремих людей — рідкість, але в групах, партіях, народах та епохах — це правило.',
-              'Той, хто має «навіщо» жити, може витримати майже будь-яке «як».'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'nietzsche-gay-science',
-        title: 'Весела наука',
-        subtitle: 'La Gaya Scienza',
-        author: 'Фрідріх Ніцше',
-        year: '1882',
-        description: 'Книга сонячної ясності, життєствердження, Amor Fati (любові до долі) та першого проголошення ідеї вічного повернення.',
-        chapters: [
-          {
-            title: 'Божевільний чоловік (§ 125)',
-            paragraphs: [
-              'Хіба ви не чули про того божевільного чоловіка, який серед білого дня засвітив ліхтар, вибіг на ринкову площу і без упину кричав: «Я шукаю Бога! Я шукаю Бога!» — Оскільки там якраз зібралося багато тих, хто не вірив у Бога, він викликав гучний регіт.',
-              '«Він що, загубився?» — спитав один. «Заблукав, як дитина?» — спитав інший. «Чи, може, сховався? Боїться нас? Поплив на кораблі? Емігрував?» — так кричали й сміялися вони одне поперед одного.',
-              'Божевільний стрибнув просто між них і пронизав їх поглядом. «Куди подівся Бог? — вигукнув він. — Я скажу вам! Ми вбили його — ви і я! Усі ми його вбивці! Але як ми це зробили? Як ми змогли випити море? Хто дав нам губку, щоб стерти весь горизонт? Що ми вчинили, коли відв’язали цю землю від її сонця? Куди вона тепер рухається? Куди рухаємося ми? Геть від усіх сонць? Хіба ми не падаємо безперервно? І назад, і вбік, і вперед, і на всі боки? Чи є ще верх і низ?»',
-              'Тут божевільний замовк і знову подивився на своїх слухачів: вони теж мовчали й збентежено дивилися на нього. Нарешті він кинув свій ліхтар на землю так, що той розбився на друзки і згас. «Я прийшов зарано, — сказав він тоді, — мій час іще не настав. Ця величезна подія ще в дорозі, вона ще йде — вона ще не дійшла до вух людей».'
-            ]
-          },
-          {
-            title: 'Найбільший тягар (§ 341)',
-            paragraphs: [
-              'Що, якби одного дня чи ночі демон підкрався до тебе у твою найсамотнішу самотність і сказав тобі: «Це життя, як ти його тепер живеш і жив, тобі доведеться прожити ще раз і ще незліченну кількість разів; і в ньому не буде нічого нового, але кожен біль і кожна радість, і кожна думка й зітхання, і все невимовно мале й велике у твоєму житті мусить повернутися до тебе, і все в тій самій послідовності й черговості — навіть цей павук і це місячне світло між деревами, навіть ця мить і я сам».',
-              'Чи не кинувся б ти на землю, скрегочучи зубами, і не прокляв би демона, який так говорив? Чи, може, ти колись пережив дивовижну мить, коли відповів би йому: «Ти — бог, і ніколи я не чув нічого божественнішого!» Якби ця думка оволоділа тобою, вона перетворила б тебе такого, який ти є, або, можливо, розчавила б тебе.'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'nietzsche-twilight-idols',
-        title: 'Сутінки ідолів',
-        subtitle: 'Як філософствують молотом',
-        author: 'Фрідріх Ніцше',
-        year: '1889',
-        description: 'Стислі, відточені афоризми та діагноз європейській культурі, вистукані «молотом» критики.',
-        chapters: [
-          {
-            title: 'Максими і стріли',
-            paragraphs: [
-              'Бездіяльність — початок усякої психології. Як? Невже психологія — це порок?',
-              'Навіть найхоробріший із нас рідко має мужність на те, що він насправді знає.',
-              'З воєнної школи життя: те, що мене не вбиває, робить мене сильнішим.',
-              'Мистецтво полягає в тому, щоб приховати мистецтво.',
-              'Хто не вміє вкласти свою волю в речі, той принаймні вкладає в них сенс: тобто вірить, що воля там уже є.'
-            ]
-          }
-        ]
-      }
-    ];
-        const STORAGE_KEYS = {
-      SETTINGS: 'silence_reader_settings_v2',
-      PROGRESS: 'silence_reader_progress_v2',
-      BOOKMARKS: 'silence_reader_bookmarks_v2'
+    const STORAGE_KEYS = {
+      SETTINGS: 'silence_reader_settings_v3',
+      PROGRESS: 'silence_reader_progress_v3',
+      BOOKMARKS: 'silence_reader_bookmarks_v3',
+      FOLDERS: 'silence_reader_folders_v1'
     };
 
+    const DEFAULT_FOLDERS = ['Улюблені фрази', 'Думки та ідеї', 'Мотивація'];
     const IDB_CONFIG = { DB_NAME: 'SilenceReaderOfflineDB', DB_VERSION: 1, STORE_BOOKS: 'books' };
 
     let state = {
       settings: { theme: 'obsidian', fontFamily: 'serif', fontSize: 18, lineHeight: 1.75 },
       progress: {},
       bookmarks: [],
+      folders: [...DEFAULT_FOLDERS],
+      activeFolderFilter: 'Усі',
+      selectedModalFolder: DEFAULT_FOLDERS[0],
       customBooks: [],
       pendingParsedBook: null,
+      addBookSplitMode: 'chapters',
       currentBookId: null,
+      tocTargetBookId: null,
       currentChapterIndex: 0,
       isFocusMode: true,
       selectedRangeText: '',
@@ -691,8 +647,21 @@
         if (s) state.settings = { ...state.settings, ...JSON.parse(s) };
         const p = localStorage.getItem(STORAGE_KEYS.PROGRESS);
         if (p) state.progress = JSON.parse(p);
+        const f = localStorage.getItem(STORAGE_KEYS.FOLDERS);
+        if (f) {
+          const parsedFolders = JSON.parse(f);
+          if (Array.isArray(parsedFolders) && parsedFolders.length > 0) state.folders = parsedFolders;
+        }
         const b = localStorage.getItem(STORAGE_KEYS.BOOKMARKS);
-        if (b) state.bookmarks = JSON.parse(b);
+        if (b) {
+          state.bookmarks = JSON.parse(b).map(item => ({
+            ...item,
+            folder: item.folder || DEFAULT_FOLDERS[0]
+          }));
+          state.bookmarks.forEach(item => {
+            if (item.folder && !state.folders.includes(item.folder)) state.folders.push(item.folder);
+          });
+        }
         const idbBooks = await loadBooksFromIDB();
         state.customBooks = idbBooks.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
       } catch (e) {}
@@ -700,8 +669,31 @@
 
     function saveSettings() { try { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings)); } catch (e) {} }
     function saveProgress() { try { localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress)); } catch (e) {} }
+    function saveFoldersToStorage() { try { localStorage.setItem(STORAGE_KEYS.FOLDERS, JSON.stringify(state.folders)); } catch (e) {} }
     function saveBookmarksToStorage() { try { localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks)); } catch (e) {} updateBookmarksCounter(); }
-    function getAllBooks() { return [...DEFAULT_BOOKS, ...state.customBooks]; }
+    function getAllBooks() { return state.customBooks; }
+
+    function getBookProgressStats(book) {
+      const prog = state.progress[book.id] || { chapterIndex: 0, chapters: {}, paragraphs: {} };
+      const chMap = prog.chapters || {};
+      const pMap = prog.paragraphs || {};
+      const total = book.chapters.length || 1;
+      let sumPercent = 0, completedCount = 0;
+
+      for (let i = 0; i < total; i++) {
+        const p = Math.min(100, Math.max(0, chMap[i] || 0));
+        sumPercent += p;
+        if (p >= 95) completedCount++;
+      }
+
+      return {
+        lastChapterIndex: prog.chapterIndex || 0,
+        chaptersMap: chMap,
+        paragraphsMap: pMap,
+        completedChapters: completedCount,
+        overallPercent: Math.round(sumPercent / total)
+      };
+    }
 
     function applySettingsToDOM() {
       const { theme, fontFamily, fontSize, lineHeight } = state.settings;
@@ -734,48 +726,53 @@
     function setLineHeight(val) { state.settings.lineHeight = Number(val); saveSettings(); applySettingsToDOM(); }
 
     function renderLibrary() {
-      const grid = document.getElementById('books-grid');
       const customGrid = document.getElementById('custom-books-grid');
-      const customSection = document.getElementById('custom-books-section');
+      const emptyState = document.getElementById('empty-library-state');
 
-      grid.innerHTML = DEFAULT_BOOKS.map(book => createBookCardHTML(book, false)).join('');
       if (state.customBooks.length > 0) {
-        customSection.classList.remove('hidden');
-        customGrid.innerHTML = state.customBooks.map(book => createBookCardHTML(book, true)).join('');
+        emptyState.classList.add('hidden');
+        customGrid.classList.remove('hidden');
+        customGrid.innerHTML = state.customBooks.map(book => createBookCardHTML(book)).join('');
       } else {
-        customSection.classList.add('hidden');
+        customGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
       }
       updateBookmarksCounter();
     }
 
-    function createBookCardHTML(book, isCustom) {
-      const prog = state.progress[book.id] || { chapterIndex: 0, scrollPercent: 0 };
+    function createBookCardHTML(book) {
+      const stats = getBookProgressStats(book);
       const totalChapters = book.chapters.length;
-      const overallPercent = Math.min(100, Math.round(((prog.chapterIndex + (prog.scrollPercent / 100)) / totalChapters) * 100));
+      const isSingleMode = book.isSingleMode || totalChapters === 1;
       const bookBookmarksCount = state.bookmarks.filter(b => b.bookId === book.id).length;
 
       return `
-        <div class="book-card" onclick="openBook('${book.id}')">
-          <div>
+        <div class="book-card">
+          <div onclick="openBook('${book.id}')" style="cursor:pointer;">
             <div class="book-card-top">
               <span class="pill-tag">${escapeHTML(book.year || 'Книга')}</span>
               <div style="display:flex;align-items:center;gap:8px;">
-                ${bookBookmarksCount > 0 ? `<span style="font-size:12px;color:var(--accent-color);font-weight:600;">🔖 ${bookBookmarksCount}</span>` : ''}
-                ${isCustom ? `<button onclick="deleteCustomBook(event, '${book.id}')" style="color:var(--text-secondary);padding:4px 6px;font-size:12px;" title="Видалити">✕</button>` : ''}
+                ${bookBookmarksCount > 0 ? `<span style="font-size:12px;color:var(--accent-color);font-weight:600;">📁 ${bookBookmarksCount}</span>` : ''}
+                <button onclick="deleteCustomBook(event, '${book.id}')" style="color:var(--text-secondary);padding:4px 6px;font-size:12px;" title="Видалити книгу">✕</button>
               </div>
             </div>
             <h3 class="book-title font-serif">${escapeHTML(book.title)}</h3>
-            ${book.subtitle ? `<p class="book-subtitle">${escapeHTML(book.subtitle)}</p>` : ''}
+            <p class="book-subtitle">
+              ${escapeHTML(book.author)} • ${isSingleMode ? 'Повна книга (одне полотно)' : `${stats.completedChapters} з ${totalChapters} ${getChapterWord(totalChapters)} пройдено`}
+            </p>
             <p class="book-desc">${escapeHTML(book.description || '')}</p>
           </div>
+
           <div class="book-footer">
             <div class="book-meta-row">
-              <span>${totalChapters} ${getChapterWord(totalChapters)}</span>
-              <span style="color:${overallPercent > 0 ? 'var(--accent-color)' : 'inherit'};font-weight:600;">
-                ${overallPercent > 0 ? `Прочитано ${overallPercent}%` : 'Читати'}
+              <button onclick="openTocModalForBook(event, '${book.id}')" style="color:var(--accent-color);font-size:12px;font-weight:600;padding:0;">
+                ${isSingleMode ? '🔍 Пошук по книзі' : `📑 Каталог (${totalChapters})`}
+              </button>
+              <span style="color:${stats.overallPercent > 0 ? 'var(--accent-color)' : 'inherit'};font-weight:600;">
+                ${stats.overallPercent > 0 ? `Прогрес: ${stats.overallPercent}%` : 'Не розпочато'}
               </span>
             </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${overallPercent}%;"></div></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${stats.overallPercent}%;"></div></div>
           </div>
         </div>
       `;
@@ -792,45 +789,73 @@
       const book = getAllBooks().find(b => b.id === bookId);
       if (!book) return;
       state.currentBookId = bookId;
-      const savedProg = state.progress[bookId] || { chapterIndex: 0, scrollPercent: 0 };
-      state.currentChapterIndex = targetChapterIndex !== null ? targetChapterIndex : savedProg.chapterIndex;
+      const stats = getBookProgressStats(book);
+      state.currentChapterIndex = targetChapterIndex !== null ? targetChapterIndex : stats.lastChapterIndex;
       if (state.currentChapterIndex >= book.chapters.length) state.currentChapterIndex = 0;
+
+      const savedChapterPercent = stats.chaptersMap[state.currentChapterIndex] || 0;
+      const savedParagraphIdx = stats.paragraphsMap[state.currentChapterIndex] || 0;
 
       document.getElementById('library-view').classList.add('hidden');
       document.getElementById('reader-view').classList.remove('hidden');
 
-      renderChapterContent(targetParagraphIndex === null ? savedProg.scrollPercent : 0, targetParagraphIndex);
+      if (targetParagraphIndex !== null) {
+        renderChapterContent(0, targetParagraphIndex, true);
+      } else {
+        renderChapterContent(savedChapterPercent, savedParagraphIdx > 0 ? savedParagraphIdx : null, false);
+      }
       setFocusMode(true);
     }
 
-    function renderChapterContent(restoreScrollPercent = 0, highlightParagraphIndex = null) {
+    function renderChapterContent(restoreScrollPercent = 0, targetParagraphIndex = null, shouldFlashHighlight = false) {
       const book = getAllBooks().find(b => b.id === state.currentBookId);
       const chapter = book.chapters[state.currentChapterIndex];
+      const isSingleMode = book.isSingleMode || book.chapters.length === 1;
 
       document.getElementById('reader-author').textContent = book.author;
-      document.getElementById('reader-book-title').textContent = chapter.title;
-      document.getElementById('reader-chapter-indicator').textContent = `${book.title} • Розділ ${state.currentChapterIndex + 1} з ${book.chapters.length}`;
-      document.getElementById('footer-chapter-name').textContent = `${book.title} — ${chapter.title}`;
+      document.getElementById('reader-book-title').textContent = isSingleMode ? book.title : chapter.title;
+      document.getElementById('reader-chapter-indicator').textContent = isSingleMode
+        ? 'Повна книга • Одне полотно'
+        : `${book.title} • Розділ ${state.currentChapterIndex + 1} з ${book.chapters.length}`;
+      document.getElementById('footer-chapter-name').textContent = isSingleMode ? book.title : `${book.title} — ${chapter.title}`;
 
       const wordCount = chapter.paragraphs.join(' ').split(/\s+/).length;
       const mins = Math.max(1, Math.round(wordCount / 180));
       document.getElementById('reader-time-estimate').textContent = `~${mins} хв`;
 
-      const bodyEl = document.getElementById('reader-content-body');
-      bodyEl.innerHTML = chapter.paragraphs.map((text, idx) => `<p data-p-idx="${idx}">${escapeHTML(text)}</p>`).join('');
+      const savedParagraphSet = new Set(
+        state.bookmarks
+          .filter(b => b.bookId === book.id && b.chapterIndex === state.currentChapterIndex)
+          .map(b => b.paragraphIndex)
+      );
 
-      document.getElementById('prev-chapter-btn').disabled = state.currentChapterIndex === 0;
-      document.getElementById('next-chapter-btn').disabled = state.currentChapterIndex >= book.chapters.length - 1;
+      const bodyEl = document.getElementById('reader-content-body');
+      bodyEl.innerHTML = chapter.paragraphs.map((text, idx) => {
+        if (text.startsWith('### ')) {
+          return `<h3 class="inline-sec-head font-sans" data-p-idx="${idx}">${escapeHTML(text.slice(4))}</h3>`;
+        }
+        const savedCls = savedParagraphSet.has(idx) ? ' class="has-saved-quote"' : '';
+        return `<p data-p-idx="${idx}"${savedCls}>${escapeHTML(text)}</p>`;
+      }).join('');
+
+      const navFooter = document.getElementById('chapter-nav-footer');
+      if (isSingleMode) {
+        navFooter.classList.add('hidden');
+      } else {
+        navFooter.classList.remove('hidden');
+        document.getElementById('prev-chapter-btn').disabled = state.currentChapterIndex === 0;
+        document.getElementById('next-chapter-btn').disabled = state.currentChapterIndex >= book.chapters.length - 1;
+      }
       applySettingsToDOM();
 
       requestAnimationFrame(() => {
-        if (highlightParagraphIndex !== null) {
-          const targetP = bodyEl.querySelector(`[data-p-idx="${highlightParagraphIndex}"]`);
+        if (targetParagraphIndex !== null) {
+          const targetP = bodyEl.querySelector(`[data-p-idx="${targetParagraphIndex}"]`);
           if (targetP) {
-            targetP.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            targetP.classList.add('paragraph-highlight');
+            targetP.scrollIntoView({ behavior: shouldFlashHighlight ? 'smooth' : 'instant', block: shouldFlashHighlight ? 'center' : 'start' });
+            if (shouldFlashHighlight) targetP.classList.add('paragraph-highlight');
           }
-        } else if (restoreScrollPercent > 0) {
+        } else if (restoreScrollPercent > 0 && restoreScrollPercent < 98) {
           const docHeight = document.documentElement.scrollHeight - window.innerHeight;
           window.scrollTo({ top: (restoreScrollPercent / 100) * docHeight, behavior: 'instant' });
         } else {
@@ -844,14 +869,17 @@
       const book = getAllBooks().find(b => b.id === state.currentBookId);
       const nextIdx = state.currentChapterIndex + delta;
       if (nextIdx >= 0 && nextIdx < book.chapters.length) {
+        if (!state.progress[book.id]) state.progress[book.id] = { chapterIndex: 0, chapters: {}, paragraphs: {} };
+        if (delta > 0) state.progress[book.id].chapters[state.currentChapterIndex] = 100;
         state.currentChapterIndex = nextIdx;
-        state.progress[book.id] = { chapterIndex: nextIdx, scrollPercent: 0 };
+        state.progress[book.id].chapterIndex = nextIdx;
         saveProgress();
-        renderChapterContent(0, null);
+        renderChapterContent(0, null, false);
       }
     }
 
     function exitReader() {
+      updateScrollProgress();
       state.currentBookId = null;
       document.getElementById('settings-panel').classList.add('hidden');
       document.getElementById('reader-view').classList.add('hidden');
@@ -882,33 +910,55 @@
       setFocusMode(!state.isFocusMode);
     }
 
+    function getTopVisibleParagraphIndex() {
+      const paragraphs = document.querySelectorAll('#reader-content-body [data-p-idx]');
+      for (const p of paragraphs) {
+        const rect = p.getBoundingClientRect();
+        if (rect.bottom > 70) return Number(p.dataset.pIdx);
+      }
+      return 0;
+    }
+
     function updateScrollProgress() {
       if (!state.currentBookId) return;
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+      const topParagraphIdx = getTopVisibleParagraphIndex();
 
       document.getElementById('reading-progress-bar').style.width = `${percent}%`;
       document.getElementById('footer-progress-percent').textContent = `${percent}%`;
-      state.progress[state.currentBookId] = { chapterIndex: state.currentChapterIndex, scrollPercent: percent };
+
+      if (!state.progress[state.currentBookId]) {
+        state.progress[state.currentBookId] = { chapterIndex: state.currentChapterIndex, chapters: {}, paragraphs: {} };
+      }
+      if (!state.progress[state.currentBookId].paragraphs) {
+        state.progress[state.currentBookId].paragraphs = {};
+      }
+      state.progress[state.currentBookId].chapterIndex = state.currentChapterIndex;
+      state.progress[state.currentBookId].chapters[state.currentChapterIndex] = percent;
+      state.progress[state.currentBookId].paragraphs[state.currentChapterIndex] = topParagraphIdx;
       saveProgress();
     }
 
     window.addEventListener('scroll', () => { if (state.currentBookId) updateScrollProgress(); }, { passive: true });
-        document.addEventListener('selectionchange', () => {
+    window.addEventListener('pagehide', () => { if (state.currentBookId) updateScrollProgress(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && state.currentBookId) updateScrollProgress(); });
+
+    document.addEventListener('selectionchange', () => {
       if (!state.currentBookId) return;
       const selection = window.getSelection();
       const text = selection ? selection.toString().trim() : '';
       const btn = document.getElementById('selection-bookmark-btn');
 
-      if (text.length > 3 && selection.anchorNode) {
+      if (text.length > 2 && selection.anchorNode) {
         const pEl = selection.anchorNode.parentElement?.closest('[data-p-idx]');
         if (pEl) {
           state.selectedRangeText = text;
           state.selectedParagraphIndex = Number(pEl.dataset.pIdx);
           const rect = selection.getRangeAt(0).getBoundingClientRect();
           btn.style.top = `${Math.max(20, rect.top - 44)}px`;
-          btn.style.left = `${Math.min(window.innerWidth - 75, Math.max(75, rect.left + rect.width / 2))}px`;
+          btn.style.left = `${Math.min(window.innerWidth - 85, Math.max(85, rect.left + rect.width / 2))}px`;
           btn.classList.remove('hidden');
           return;
         }
@@ -932,7 +982,55 @@
       });
       if (!closestEl) return { index: 0, text: '' };
       const fullText = closestEl.textContent.trim();
-      return { index: Number(closestEl.dataset.pIdx), text: fullText.length > 160 ? fullText.slice(0, 160) + '…' : fullText };
+      return { index: Number(closestEl.dataset.pIdx), text: fullText.length > 180 ? fullText.slice(0, 180) + '…' : fullText };
+    }
+
+    function renderModalFolderPicker() {
+      const picker = document.getElementById('modal-folder-picker');
+      if (!state.folders.includes(state.selectedModalFolder)) {
+        state.selectedModalFolder = state.folders[0] || DEFAULT_FOLDERS[0];
+      }
+      picker.innerHTML = state.folders.map(folder => `
+        <button type="button" class="folder-pick-pill ${folder === state.selectedModalFolder ? 'active' : ''}" onclick="selectModalFolder('${escapeHTML(folder)}')">
+          📁 ${escapeHTML(folder)}
+        </button>
+      `).join('');
+    }
+
+    function selectModalFolder(folderName) {
+      state.selectedModalFolder = folderName;
+      renderModalFolderPicker();
+    }
+
+    function createFolderInModal() {
+      const input = document.getElementById('new-folder-modal-input');
+      const name = input.value.trim();
+      if (!name) return;
+      if (!state.folders.includes(name)) {
+        state.folders.push(name);
+        saveFoldersToStorage();
+      }
+      state.selectedModalFolder = name;
+      input.value = '';
+      renderModalFolderPicker();
+    }
+
+    function createFolderFromDrawer() {
+      const input = document.getElementById('new-folder-drawer-input');
+      const name = input.value.trim();
+      if (!name) return;
+      if (!state.folders.includes(name)) {
+        state.folders.push(name);
+        saveFoldersToStorage();
+      }
+      state.activeFolderFilter = name;
+      input.value = '';
+      renderBookmarksList();
+    }
+
+    function setFolderFilter(folderName) {
+      state.activeFolderFilter = folderName;
+      renderBookmarksList();
     }
 
     function openAddBookmarkModal(prefillQuote = null, prefillParagraphIdx = null) {
@@ -940,6 +1038,8 @@
       state.selectedParagraphIndex = prefillParagraphIdx !== null ? prefillParagraphIdx : visibleInfo.index;
       document.getElementById('bookmark-quote-input').value = prefillQuote || visibleInfo.text;
       document.getElementById('bookmark-note-input').value = '';
+      document.getElementById('new-folder-modal-input').value = '';
+      renderModalFolderPicker();
       openModal('add-bookmark-modal');
     }
 
@@ -949,42 +1049,109 @@
       const chapter = book.chapters[state.currentChapterIndex];
       const quote = document.getElementById('bookmark-quote-input').value.trim();
       const note = document.getElementById('bookmark-note-input').value.trim();
+      const customNewFolder = document.getElementById('new-folder-modal-input').value.trim();
       if (!quote) return;
+
+      let targetFolder = state.selectedModalFolder;
+      if (customNewFolder) {
+        if (!state.folders.includes(customNewFolder)) {
+          state.folders.push(customNewFolder);
+          saveFoldersToStorage();
+        }
+        targetFolder = customNewFolder;
+      }
 
       const dateStr = new Date().toLocaleDateString('uk-UA', { day: 'numeric', month: 'short', year: 'numeric' });
       state.bookmarks.unshift({
-        id: 'bm_' + Date.now(), bookId: book.id, bookTitle: book.title,
-        chapterIndex: state.currentChapterIndex, chapterTitle: chapter.title,
-        paragraphIndex: state.selectedParagraphIndex, quote, note, date: dateStr
+        id: 'bm_' + Date.now(),
+        folder: targetFolder,
+        bookId: book.id,
+        bookTitle: book.title,
+        chapterIndex: state.currentChapterIndex,
+        chapterTitle: chapter.title,
+        paragraphIndex: state.selectedParagraphIndex,
+        quote,
+        note,
+        date: dateStr
       });
       saveBookmarksToStorage();
       closeModal('add-bookmark-modal');
+
+      const pEl = document.querySelector(`#reader-content-body [data-p-idx="${state.selectedParagraphIndex}"]`);
+      if (pEl) pEl.classList.add('has-saved-quote');
     }
 
-    function deleteBookmark(id) { state.bookmarks = state.bookmarks.filter(b => b.id !== id); saveBookmarksToStorage(); renderBookmarksList(); }
-    function goToBookmark(bookmarkId) { const bm = state.bookmarks.find(b => b.id === bookmarkId); if (!bm) return; closeBookmarksDrawer(); openBook(bm.bookId, bm.chapterIndex, bm.paragraphIndex); }
-    function updateBookmarksCounter() { const badge = document.getElementById('lib-bookmarks-count'); if (badge) badge.textContent = state.bookmarks.length; }
-    function openBookmarksDrawer() { renderBookmarksList(); document.getElementById('bookmarks-drawer').classList.remove('hidden'); }
-    function closeBookmarksDrawer() { document.getElementById('bookmarks-drawer').classList.add('hidden'); }
+    function deleteBookmark(id) {
+      state.bookmarks = state.bookmarks.filter(b => b.id !== id);
+      saveBookmarksToStorage();
+      renderBookmarksList();
+    }
+
+    function goToBookmark(bookmarkId) {
+      const bm = state.bookmarks.find(b => b.id === bookmarkId);
+      if (!bm) return;
+      closeBookmarksDrawer();
+      openBook(bm.bookId, bm.chapterIndex, bm.paragraphIndex);
+    }
+
+    function updateBookmarksCounter() {
+      const badge = document.getElementById('lib-bookmarks-count');
+      if (badge) badge.textContent = state.bookmarks.length;
+    }
+
+    function openBookmarksDrawer() {
+      renderBookmarksList();
+      document.getElementById('bookmarks-drawer').classList.remove('hidden');
+    }
+
+    function closeBookmarksDrawer() {
+      document.getElementById('bookmarks-drawer').classList.add('hidden');
+    }
 
     function renderBookmarksList() {
+      const chipsBar = document.getElementById('folder-filter-chips');
+      const allFilters = ['Усі', ...state.folders];
+
+      chipsBar.innerHTML = allFilters.map(folder => {
+        const count = folder === 'Усі'
+          ? state.bookmarks.length
+          : state.bookmarks.filter(b => (b.folder || DEFAULT_FOLDERS[0]) === folder).length;
+        return `
+          <button class="folder-chip ${state.activeFolderFilter === folder ? 'active' : ''}" onclick="setFolderFilter('${escapeHTML(folder)}')">
+            ${folder === 'Усі' ? 'Усі фрази' : '📁 ' + escapeHTML(folder)} (${count})
+          </button>
+        `;
+      }).join('');
+
       const container = document.getElementById('bookmarks-list');
-      if (state.bookmarks.length === 0) {
-        container.innerHTML = `<div style="text-align:center;padding:40px 16px;color:var(--text-secondary);"><div style="font-size:28px;margin-bottom:8px;">🔖</div><strong style="color:var(--text-primary);font-size:14px;">Закладок поки немає</strong><p style="font-size:12px;margin-top:6px;">Виділіть будь-який афоризм під час читання або натисніть іконку закладки зверху.</p></div>`;
+      const visibleBookmarks = state.activeFolderFilter === 'Усі'
+        ? state.bookmarks
+        : state.bookmarks.filter(b => (b.folder || DEFAULT_FOLDERS[0]) === state.activeFolderFilter);
+
+      if (visibleBookmarks.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:40px 16px;color:var(--text-secondary);">
+            <div style="font-size:28px;margin-bottom:8px;">📁</div>
+            <strong style="color:var(--text-primary);font-size:14px;">У цій папці поки порожньо</strong>
+            <p style="font-size:12px;margin-top:6px;">Виділіть будь-яку фразу під час читання та збережіть її у вибрану папку.</p>
+          </div>
+        `;
         return;
       }
-      container.innerHTML = state.bookmarks.map(bm => `
+
+      container.innerHTML = visibleBookmarks.map(bm => `
         <div class="bookmark-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div>
+              <span class="pill-tag" style="margin-bottom:5px;">📁 ${escapeHTML(bm.folder || DEFAULT_FOLDERS[0])}</span>
               <div style="font-size:12px;font-weight:700;color:var(--accent-color);">${escapeHTML(bm.bookTitle)}</div>
               <div style="font-size:11px;color:var(--text-secondary);">${escapeHTML(bm.chapterTitle)} • ${bm.date}</div>
             </div>
-            <button onclick="deleteBookmark('${bm.id}')" style="color:var(--text-secondary);padding:2px 6px;font-size:12px;">✕</button>
+            <button onclick="deleteBookmark('${bm.id}')" style="color:var(--text-secondary);padding:2px 6px;font-size:12px;" title="Видалити фразу">✕</button>
           </div>
           <blockquote class="bookmark-quote font-serif" onclick="goToBookmark('${bm.id}')">«${escapeHTML(bm.quote)}»</blockquote>
           ${bm.note ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:6px;">📝 ${escapeHTML(bm.note)}</div>` : ''}
-          <button onclick="goToBookmark('${bm.id}')" style="color:var(--accent-color);font-size:12px;font-weight:600;margin-top:8px;padding:0;">Перейти в текст →</button>
+          <button onclick="goToBookmark('${bm.id}')" style="color:var(--accent-color);font-size:12px;font-weight:600;margin-top:8px;padding:0;">Перейти в книгу →</button>
         </div>
       `).join('');
     }
@@ -999,9 +1166,9 @@
 
     function splitPlainTextIntoChapters(rawText, fallbackTitle) {
       const lines = rawText.replace(/\r\n/g, '\n').split('\n');
-      const chapterHeadingRegex = /^(частина|розділ|глава|книга|том|пролог|епілог|передмова|післямова|part|chapter|book)\b.*$|^[IVXLCDM]+\.?\s*$/i;
+      const chapterHeadingRegex = /^(частина|розділ|глава|книга|том|пролог|епілог|передмова|післямова|афоризм|part|chapter|book)\b.*$|^[IVXLCDM]+\.?\s*$/i;
       const chapters = [];
-      let currentTitle = fallbackTitle || 'Початок', currentParagraphs = [], currentWordCount = 0;
+      let currentTitle = fallbackTitle || 'Частина 1', currentParagraphs = [], currentWordCount = 0;
 
       const pushChapter = () => {
         if (currentParagraphs.length > 0) { chapters.push({ title: currentTitle, paragraphs: currentParagraphs }); currentParagraphs = []; currentWordCount = 0; }
@@ -1013,10 +1180,21 @@
         if (line.length < 95 && chapterHeadingRegex.test(line) && currentParagraphs.length > 2) { pushChapter(); currentTitle = line; continue; }
         currentParagraphs.push(line);
         currentWordCount += line.split(/\s+/).length;
-        if (currentWordCount >= 3200) { pushChapter(); currentTitle = `Частина ${chapters.length + 1}`; }
+        if (currentWordCount >= 3000) { pushChapter(); currentTitle = `Частина ${chapters.length + 1}`; }
       }
       pushChapter();
       return chapters.length > 0 ? chapters : [{ title: fallbackTitle, paragraphs: ['Порожній текст'] }];
+    }
+
+    function mergeChaptersIntoSingle(chapters, bookTitle) {
+      const allParagraphs = [];
+      chapters.forEach((ch) => {
+        if (chapters.length > 1 && ch.title && ch.title !== bookTitle) {
+          allParagraphs.push(`### ${ch.title}`);
+        }
+        allParagraphs.push(...ch.paragraphs);
+      });
+      return [{ title: bookTitle, paragraphs: allParagraphs }];
     }
 
     function parseFB2(arrayBuffer, fileName) {
@@ -1134,10 +1312,28 @@
       return { title, author, format: 'EPUB', chapters: chapters.length > 0 ? chapters : [{ title, paragraphs: ['Не вдалося витягти текст розділів EPUB.'] }] };
     }
 
+    function setAddBookSplitMode(mode) {
+      state.addBookSplitMode = mode;
+      document.querySelectorAll('[data-split-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.splitMode === mode);
+      });
+      updateParsedStructureBadge();
+    }
+
+    function updateParsedStructureBadge() {
+      if (!state.pendingParsedBook) return;
+      const badgeCount = document.getElementById('parsed-chapters-count');
+      if (state.addBookSplitMode === 'single') {
+        badgeCount.textContent = `Повна книга (${state.pendingParsedBook.format})`;
+      } else {
+        badgeCount.textContent = `${state.pendingParsedBook.chapters.length} ${getChapterWord(state.pendingParsedBook.chapters.length)} (${state.pendingParsedBook.format})`;
+      }
+    }
+
     async function handleBookFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      const statusBox = document.getElementById('file-parse-status'), badgeBox = document.getElementById('parsed-chapters-badge'), badgeCount = document.getElementById('parsed-chapters-count');
+      const statusBox = document.getElementById('file-parse-status'), badgeBox = document.getElementById('parsed-chapters-badge');
       statusBox.classList.remove('hidden'); statusBox.textContent = `Читаємо «${file.name}»...`;
 
       try {
@@ -1153,13 +1349,15 @@
         document.getElementById('custom-title-input').value = parsed.title;
         document.getElementById('custom-author-input').value = parsed.author;
         document.getElementById('manual-text-wrapper').classList.add('hidden');
-        badgeBox.classList.remove('hidden'); badgeCount.textContent = `${parsed.chapters.length} (${parsed.format})`;
+        badgeBox.classList.remove('hidden');
+        updateParsedStructureBadge();
         statusBox.classList.add('hidden');
       } catch (err) { statusBox.textContent = `Помилка: ${err.message || 'Не вдалося прочитати файл'}`; }
     }
 
     function resetAddBookModal() {
       state.pendingParsedBook = null;
+      setAddBookSplitMode('chapters');
       document.getElementById('book-file-input').value = '';
       document.getElementById('custom-title-input').value = '';
       document.getElementById('custom-author-input').value = '';
@@ -1171,19 +1369,34 @@
 
     async function addCustomBook() {
       const title = document.getElementById('custom-title-input').value.trim();
-      const author = document.getElementById('custom-author-input').value.trim() || 'Особистий запис';
+      const author = document.getElementById('custom-author-input').value.trim() || 'Особиста бібліотека';
       const rawContent = document.getElementById('custom-content-input').value.trim();
       if (!title) return;
 
-      let chapters = [], formatLabel = 'Текст';
-      if (state.pendingParsedBook) { chapters = state.pendingParsedBook.chapters; formatLabel = state.pendingParsedBook.format; }
-      else { if (!rawContent) return; chapters = splitPlainTextIntoChapters(rawContent, title); }
+      const isSingle = state.addBookSplitMode === 'single';
+      let rawChapters = [], formatLabel = 'Текст';
 
-      const firstParagraph = chapters[0]?.paragraphs[0] || '';
+      if (state.pendingParsedBook) {
+        rawChapters = state.pendingParsedBook.chapters;
+        formatLabel = state.pendingParsedBook.format;
+      } else {
+        if (!rawContent) return;
+        rawChapters = splitPlainTextIntoChapters(rawContent, title);
+      }
+
+      const finalChapters = isSingle ? mergeChaptersIntoSingle(rawChapters, title) : rawChapters;
+      const firstParagraph = finalChapters[0]?.paragraphs.find(p => !p.startsWith('### ')) || '';
+
       const newBook = {
-        id: 'custom_' + Date.now(), title, subtitle: `${formatLabel} • ${chapters.length} ${getChapterWord(chapters.length)}`,
-        author, year: formatLabel, addedAt: Date.now(),
-        description: firstParagraph.slice(0, 140) + (firstParagraph.length > 140 ? '…' : ''), chapters
+        id: 'custom_' + Date.now(),
+        title,
+        isSingleMode: isSingle,
+        subtitle: isSingle ? `${formatLabel} • Повна книга` : `${formatLabel} • ${finalChapters.length} ${getChapterWord(finalChapters.length)}`,
+        author,
+        year: formatLabel,
+        addedAt: Date.now(),
+        description: firstParagraph.slice(0, 140) + (firstParagraph.length > 140 ? '…' : ''),
+        chapters: finalChapters
       };
       await putBookToIDB(newBook);
       state.customBooks.unshift(newBook);
@@ -1199,41 +1412,74 @@
 
     function toggleSettingsPanel() { document.getElementById('settings-panel').classList.toggle('hidden'); }
 
-    function openTocModal() {
-      const book = getAllBooks().find(b => b.id === state.currentBookId);
+    function openTocModalForBook(event, bookId) {
+      event.stopPropagation();
+      state.tocTargetBookId = bookId;
+      const book = getAllBooks().find(b => b.id === bookId);
       if (!book) return;
-      document.getElementById('toc-subtitle').textContent = `${book.title} • ${book.chapters.length} ${getChapterWord(book.chapters.length)}`;
+      const stats = getBookProgressStats(book);
+      const isSingleMode = book.isSingleMode || book.chapters.length === 1;
+      document.getElementById('toc-modal-title').textContent = isSingleMode ? 'Пошук по книзі' : 'Каталог розділів';
+      document.getElementById('toc-subtitle').textContent = isSingleMode
+        ? `${book.title} • Прогрес: ${stats.overallPercent}%`
+        : `${book.title} • Пройдено ${stats.completedChapters} з ${book.chapters.length} (${stats.overallPercent}%)`;
       document.getElementById('toc-search-input').value = '';
-      renderTocItems(book.chapters, '');
+      renderTocItems(book, '');
       openModal('toc-modal');
     }
 
-    function filterTocList(query) {
-      const book = getAllBooks().find(b => b.id === state.currentBookId);
-      if (!book) return;
-      renderTocItems(book.chapters, query.trim().toLowerCase());
+    function openTocModal() {
+      if (!state.currentBookId) return;
+      openTocModalForBook({ stopPropagation: () => {} }, state.currentBookId);
     }
 
-    function renderTocItems(chapters, query) {
+    function filterTocList(query) {
+      const book = getAllBooks().find(b => b.id === state.tocTargetBookId);
+      if (!book) return;
+      renderTocItems(book, query.trim().toLowerCase());
+    }
+
+    function renderTocItems(book, query) {
       const tocList = document.getElementById('toc-list');
-      const filtered = chapters.map((ch, idx) => ({ ch, idx })).filter(({ ch }) => !query || ch.title.toLowerCase().includes(query));
+      const stats = getBookProgressStats(book);
+      const isReadingThisBook = state.currentBookId === book.id;
+      const isSingleMode = book.isSingleMode || book.chapters.length === 1;
       let html = '';
 
-      if (filtered.length > 0) {
-        html += filtered.map(({ ch, idx }) => `
-          <button class="toc-item ${idx === state.currentChapterIndex ? 'active' : ''}" onclick="selectChapterFromToc(${idx})">
-            <span>${idx + 1}. ${escapeHTML(ch.title)}</span>
-            ${idx === state.currentChapterIndex ? '<span>✓</span>' : ''}
-          </button>
-        `).join('');
+      if (!isSingleMode) {
+        const filtered = book.chapters
+          .map((ch, idx) => ({ ch, idx }))
+          .filter(({ ch }) => !query || ch.title.toLowerCase().includes(query));
+
+        if (filtered.length > 0) {
+          html += filtered.map(({ ch, idx }) => {
+            const chPercent = Math.min(100, Math.max(0, stats.chaptersMap[idx] || 0));
+            const isDone = chPercent >= 95;
+            const isCurrent = isReadingThisBook ? idx === state.currentChapterIndex : idx === stats.lastChapterIndex;
+
+            return `
+              <button class="toc-item ${isCurrent ? 'active' : ''}" onclick="selectChapterFromToc('${book.id}', ${idx})">
+                <div class="toc-item-top">
+                  <span class="toc-item-title">${idx + 1}. ${escapeHTML(ch.title)}</span>
+                  <span class="toc-item-status ${isDone ? 'done' : ''}">${isDone ? '✓ Прочитано' : chPercent + '%'}</span>
+                </div>
+                <div class="progress-track" style="height:4px;">
+                  <div class="progress-fill" style="width:${chPercent}%;"></div>
+                </div>
+              </button>
+            `;
+          }).join('');
+        }
+      } else if (query.length < 3) {
+        html += `<div style="font-size:13px;color:var(--text-secondary);text-align:center;padding:24px;">Введи від 3 літер, щоб знайти потрібну фразу у повній книзі.</div>`;
       }
 
       if (query.length >= 3) {
         const textMatches = [];
-        chapters.forEach((ch, chIdx) => {
+        book.chapters.forEach((ch, chIdx) => {
           ch.paragraphs.forEach((p, pIdx) => {
             if (textMatches.length < 25 && p.toLowerCase().includes(query)) {
-              textMatches.push({ chTitle: ch.title, chIdx, pIdx, snippet: p });
+              textMatches.push({ chTitle: ch.title, chIdx, pIdx, snippet: p.replace(/^### /, '') });
             }
           });
         });
@@ -1241,7 +1487,7 @@
         if (textMatches.length > 0) {
           html += `<div style="font-size:11px;font-weight:700;color:var(--accent-color);margin:12px 0 8px;text-transform:uppercase;">Збіги в тексті (${textMatches.length})</div>`;
           html += textMatches.map(m => `
-            <div class="bookmark-card" style="cursor:pointer;" onclick="jumpToSearchMatch(${m.chIdx}, ${m.pIdx})">
+            <div class="bookmark-card" style="cursor:pointer;" onclick="jumpToSearchMatch('${book.id}', ${m.chIdx}, ${m.pIdx})">
               <div style="font-size:11px;color:var(--accent-color);font-weight:600;margin-bottom:4px;">${escapeHTML(m.chTitle)}</div>
               <div style="font-size:12px;line-height:1.45;">«${escapeHTML(m.snippet.slice(0, 140))}…»</div>
             </div>
@@ -1252,20 +1498,22 @@
       tocList.innerHTML = html || `<div style="font-size:13px;color:var(--text-secondary);text-align:center;padding:24px;">Нічого не знайдено</div>`;
     }
 
-    function selectChapterFromToc(idx) {
+    function selectChapterFromToc(bookId, idx) {
       closeModal('toc-modal');
-      state.currentChapterIndex = idx;
-      state.progress[state.currentBookId] = { chapterIndex: idx, scrollPercent: 0 };
-      saveProgress();
-      renderChapterContent(0, null);
+      if (state.currentBookId === bookId) {
+        state.currentChapterIndex = idx;
+        if (!state.progress[bookId]) state.progress[bookId] = { chapterIndex: idx, chapters: {}, paragraphs: {} };
+        state.progress[bookId].chapterIndex = idx;
+        saveProgress();
+        renderChapterContent(0, null, false);
+      } else {
+        openBook(bookId, idx, null);
+      }
     }
 
-    function jumpToSearchMatch(chIdx, pIdx) {
+    function jumpToSearchMatch(bookId, chIdx, pIdx) {
       closeModal('toc-modal');
-      state.currentChapterIndex = chIdx;
-      state.progress[state.currentBookId] = { chapterIndex: chIdx, scrollPercent: 0 };
-      saveProgress();
-      renderChapterContent(0, pIdx);
+      openBook(bookId, chIdx, pIdx);
     }
 
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
