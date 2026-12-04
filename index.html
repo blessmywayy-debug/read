@@ -5,110 +5,237 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0F0F12">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Тиша & Текст">
   <title>Тиша & Текст</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
-    :root { --bg: #0F0F12; --glass: rgba(15,15,18,.88); --txt: #ECECEF; --sec: #A0A0A5; --acc: #D4A373; --brd: #2A2A30; --fs: 20px; }
-    [data-theme="sepia"] { --bg: #F4ECD8; --glass: rgba(244,236,216,.88); --txt: #433422; --sec: #7C6A52; --acc: #8C6D4C; --brd: #E2D6BE; }
-    [data-theme="light"] { --bg: #FFFFFF; --glass: rgba(255,255,255,.88); --txt: #1A1A1A; --sec: #666666; --acc: #5C6B73; --brd: #E5E5E5; }
-    * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color .3s, color .3s; }
-    body { background: var(--bg); color: var(--txt); font-family: Georgia, serif; line-height: 1.8; font-size: var(--fs); padding-bottom: 100px; }
+    :root { --bg: #0F0F12; --card: #18181D; --glass: rgba(15,15,18,.92); --txt: #ECECEF; --sec: #9A9AA2; --acc: #D4A373; --brd: #2A2A32; --fs: 19px; --lh: 1.75; --ff: Georgia, serif; }
+    [data-theme="sepia"] { --bg: #F4ECD8; --card: #EAE0C8; --glass: rgba(244,236,216,.92); --txt: #3B2E1E; --sec: #7A6852; --acc: #8C6D4C; --brd: #DCD0B8; }
+    [data-theme="light"] { --bg: #FFFFFF; --card: #F4F4F6; --glass: rgba(255,255,255,.92); --txt: #1A1A1A; --sec: #666666; --acc: #4A5568; --brd: #E2E2E6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--txt); font-family: var(--ff); font-size: var(--fs); line-height: var(--lh); transition: background .25s, color .25s; padding-bottom: 90px; }
     #bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--acc); width: 0%; z-index: 1000; }
-    header { position: sticky; top: 0; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--brd); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 900; font-family: -apple-system, sans-serif; }
-    .brand { font-size: 15px; font-weight: 600; color: var(--sec); }
-    .ctrls { display: flex; gap: 8px; align-items: center; }
-    button { background: transparent; border: 1px solid var(--brd); color: var(--txt); padding: 6px 10px; border-radius: 8px; font-size: 13px; cursor: pointer; }
-    .t-btn { width: 22px; height: 22px; border-radius: 50%; padding: 0; }
-    #ed { max-width: 650px; margin: 24px auto; padding: 0 20px; display: none; }
-    #ed.open { display: block; }
-    input, textarea { width: 100%; background: transparent; border: 1px solid var(--brd); color: var(--txt); padding: 12px; border-radius: 10px; font-family: -apple-system, sans-serif; font-size: 16px; margin-bottom: 10px; }
-    textarea { min-height: 220px; }
-    .p-btn { background: var(--acc); color: #0F0F12; border: none; font-weight: 600; width: 100%; padding: 12px; font-size: 15px; }
-    main { max-width: 650px; margin: 36px auto 0; padding: 0 22px; }
-    #title { font-family: -apple-system, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
-    #meta { font-family: -apple-system, sans-serif; font-size: 13px; color: var(--sec); margin-bottom: 30px; padding-bottom: 14px; border-bottom: 1px solid var(--brd); }
-    #body p { margin-bottom: 1.4em; }
+    header { position: sticky; top: 0; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--brd); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; z-index: 900; font-family: -apple-system, sans-serif; transition: transform .3s; }
+    header.hide { transform: translateY(-100%); }
+    .row { display: flex; gap: 6px; align-items: center; }
+    button, .file-lbl { background: var(--card); border: 1px solid var(--brd); color: var(--txt); padding: 6px 10px; border-radius: 8px; font-size: 13px; cursor: pointer; font-family: -apple-system, sans-serif; display: inline-flex; align-items: center; gap: 4px; }
+    button:active { opacity: .7; }
+    .acc { background: var(--acc); color: #0F0F12; border: none; font-weight: 600; }
+    .drawer { position: fixed; inset: 0; background: var(--bg); z-index: 950; padding: 20px; overflow-y: auto; display: none; font-family: -apple-system, sans-serif; }
+    .drawer.open { display: block; }
+    .d-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--brd); }
+    .item { padding: 12px; background: var(--card); border: 1px solid var(--brd); border-radius: 10px; margin-bottom: 8px; font-size: 14px; cursor: pointer; }
+    .item small { display: block; color: var(--sec); font-size: 12px; margin-top: 4px; }
+    input[type="text"] { width: 100%; background: var(--card); border: 1px solid var(--brd); color: var(--txt); padding: 10px 12px; border-radius: 8px; font-size: 15px; margin-bottom: 12px; }
+    main { max-width: 660px; margin: 24px auto 0; padding: 0 20px; }
+    #b-title { font-family: -apple-system, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+    #b-meta { font-family: -apple-system, sans-serif; font-size: 12px; color: var(--sec); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--brd); }
+    #content p { margin-bottom: 1.35em; text-align: justify; hyphens: auto; }
+    #content h2, #content h3 { font-family: -apple-system, sans-serif; margin: 1.6em 0 .6em; line-height: 1.3; }
+    #focus-tip { background: var(--card); border: 1px solid var(--brd); border-radius: 10px; padding: 12px; font-family: -apple-system, sans-serif; font-size: 13px; color: var(--sec); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
   </style>
 </head>
 <body>
   <div id="bar"></div>
-  <header>
-    <div class="brand">Тиша & Текст</div>
-    <div class="ctrls">
-      <button onclick="sz(-2)">A-</button>
-      <button onclick="sz(2)">A+</button>
-      <button class="t-btn" style="background:#0F0F12" onclick="th('obsidian')"></button>
-      <button class="t-btn" style="background:#F4ECD8" onclick="th('sepia')"></button>
-      <button class="t-btn" style="background:#FFF" onclick="th('light')"></button>
-      <button onclick="tog()">+ Текст</button>
+  <header id="hdr">
+    <div class="row">
+      <button onclick="openD('lib')">📚 Книги</button>
+      <button onclick="openD('toc')">📑 Зміст</button>
+    </div>
+    <div class="row">
+      <button onclick="addBm()" title="Закладка">🔖</button>
+      <button onclick="openD('set')">Aa</button>
+      <button onclick="toggleFocus()" title="Режим тиші">🌙</button>
     </div>
   </header>
-  <section id="ed">
-    <input type="text" id="in-t" placeholder="Заголовок...">
-    <textarea id="in-b" placeholder="Встав текст сюди..."></textarea>
-    <button class="p-btn" onclick="save()">Зберегти та читати</button>
-  </section>
-  <main>
-    <h1 id="title">Простір для читання</h1>
-    <div id="meta">Час читання: ~1 хв</div>
-    <article id="body">
-      <p>Натисни «+ Текст» у правому верхньому куті, щоб додати статтю або уривок книги.</p>
-      <p>Усе зберігається автоматично в пам'яті цього пристрою.</p>
+
+  <main onclick="tapMain()">
+    <div id="focus-tip">
+      <span>🔕 Режим тиші: увімкни «Не турбувати» на iPhone, щоб залишити лише дзвінки.</span>
+      <button onclick="this.parentElement.style.display='none'">✕</button>
+    </div>
+    <h1 id="b-title">Тиша & Текст</h1>
+    <div id="b-meta">Завантаж книгу у форматі .fb2, .epub або .txt</div>
+    <article id="content">
+      <p>Натисни <b>«📚 Книги»</b> у верхньому лівому куті, щоб завантажити повну книгу (наприклад, Ніцше у .fb2 чи .epub) прямо з телефону.</p>
+      <p>Підтримуються закладки, пошук по тексту, зміст глав, налаштування шрифту та повноекранний режим без сповіщень.</p>
     </article>
   </main>
-    <script>
-    const r = document.documentElement;
-    let fs = parseInt(localStorage.getItem('r_fs')) || 20;
-    function th(t) {
-      r.setAttribute('data-theme', t);
-      localStorage.setItem('r_th', t);
-      const c = { obsidian: '#0F0F12', sepia: '#F4ECD8', light: '#FFFFFF' };
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', c[t]);
-    }
-    function sz(d) {
-      fs = Math.min(30, Math.max(14, fs + d));
-      r.style.setProperty('--fs', fs + 'px');
-      localStorage.setItem('r_fs', fs);
-    }
-    function tog() {
-      const p = document.getElementById('ed');
-      p.classList.toggle('open');
-      if (p.classList.contains('open')) {
-        document.getElementById('in-t').value = localStorage.getItem('r_t') || '';
-        document.getElementById('in-b').value = localStorage.getItem('r_b') || '';
+
+  <!-- Бібліотека -->
+  <div id="d-lib" class="drawer">
+    <div class="d-head"><h3>Бібліотека</h3><button onclick="closeD()">✕</button></div>
+    <label class="file-lbl acc" style="width:100%;justify-content:center;padding:12px;margin-bottom:16px;">
+      + Завантажити книгу (.fb2, .epub, .txt)
+      <input type="file" id="f-in" accept=".fb2,.epub,.txt" style="display:none" onchange="handleFile(event)">
+    </label>
+    <div id="lib-list"></div>
+  </div>
+
+  <!-- Зміст і закладки -->
+  <div id="d-toc" class="drawer">
+    <div class="d-head"><h3>Навігація та Пошук</h3><button onclick="closeD()">✕</button></div>
+    <input type="text" id="q-in" placeholder="Пошук слова або фрази в книзі..." oninput="searchBook()">
+    <div id="search-res"></div>
+    <h4 style="margin:12px 0 8px;color:var(--sec);">🔖 Закладки</h4>
+    <div id="bm-list"></div>
+    <h4 style="margin:16px 0 8px;color:var(--sec);">📑 Глави</h4>
+    <div id="toc-list"></div>
+  </div>
+    <!-- Налаштування читання -->
+  <div id="d-set" class="drawer">
+    <div class="d-head"><h3>Режим читання</h3><button onclick="closeD()">✕</button></div>
+    <p style="margin-bottom:8px;color:var(--sec);">Тема оформлення</p>
+    <div class="row" style="margin-bottom:18px;">
+      <button onclick="setTh('obsidian')">Темна</button>
+      <button onclick="setTh('sepia')">Сепія</button>
+      <button onclick="setTh('light')">Світла</button>
+    </div>
+    <p style="margin-bottom:8px;color:var(--sec);">Розмір тексту</p>
+    <div class="row" style="margin-bottom:18px;">
+      <button onclick="setFs(-2)">A-</button>
+      <button onclick="setFs(2)">A+</button>
+    </div>
+    <p style="margin-bottom:8px;color:var(--sec);">Шрифт</p>
+    <div class="row">
+      <button onclick="setFf('Georgia, serif')">Книжковий (Serif)</button>
+      <button onclick="setFf('-apple-system, sans-serif')">Сучасний (Sans)</button>
+    </div>
+  </div>
+
+  <script>
+    let db, curBook = null, focusMode = false;
+    const req = indexedDB.open('SilenceReaderDB', 1);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      d.createObjectStore('books', { keyPath: 'id' });
+      d.createObjectStore('bms', { keyPath: 'id', autoIncrement: true });
+    };
+    req.onsuccess = e => { db = e.target.result; loadLast(); renderLib(); };
+
+    function openD(id) { document.querySelectorAll('.drawer').forEach(x => x.classList.remove('open')); document.getElementById('d-' + id).classList.add('open'); if (id === 'toc') renderBms(); }
+    function closeD() { document.querySelectorAll('.drawer').forEach(x => x.classList.remove('open')); }
+    function toggleFocus() { focusMode = !focusMode; document.getElementById('hdr').classList.toggle('hide', focusMode); }
+    function tapMain() { if (focusMode) toggleFocus(); }
+
+    function setTh(t) { document.documentElement.setAttribute('data-theme', t); localStorage.setItem('sr_th', t); }
+    function setFs(d) { let s = (parseInt(localStorage.getItem('sr_fs')) || 19) + d; s = Math.min(28, Math.max(14, s)); document.documentElement.style.setProperty('--fs', s + 'px'); localStorage.setItem('sr_fs', s); }
+    function setFf(f) { document.documentElement.style.setProperty('--ff', f); localStorage.setItem('sr_ff', f); }
+        async function handleFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      let title = file.name.replace(/\.[^.]+$/, ''), html = '';
+
+      if (file.name.endsWith('.epub')) {
+        const zip = await JSZip.loadAsync(buf);
+        const files = Object.keys(zip.files).filter(n => n.endsWith('.xhtml') || n.endsWith('.html')).sort();
+        for (const f of files) {
+          const txt = await zip.files[f].async('string');
+          const doc = new DOMParser().parseFromString(txt, 'text/html');
+          html += doc.body ? doc.body.innerHTML : '';
+        }
+      } else {
+        let str = new TextDecoder('utf-8').decode(buf);
+        if (str.includes('')) str = new TextDecoder('windows-1251').decode(buf);
+        if (file.name.endsWith('.fb2')) {
+          const xml = new DOMParser().parseFromString(str, 'text/xml');
+          const tEl = xml.querySelector('book-title');
+          if (tEl) title = tEl.textContent;
+          xml.querySelectorAll('section').forEach(sec => {
+            const h = sec.querySelector(':scope > title');
+            if (h) html += `<h2>${h.textContent.trim()}</h2>`;
+            sec.querySelectorAll(':scope > p').forEach(p => html += `<p>${p.textContent}</p>`);
+          });
+        } else {
+          html = str.split(/\n+/).filter(x => x.trim()).map(x => `<p>${x.trim()}</p>`).join('');
+        }
       }
+      const book = { id: Date.now().toString(), title, html, pos: 0 };
+      db.transaction('books', 'readwrite').objectStore('books').put(book);
+      localStorage.setItem('sr_last', book.id);
+      openBook(book); closeD(); renderLib();
     }
-    function render(t, b) {
-      document.getElementById('title').textContent = t;
-      const el = document.getElementById('body');
-      el.innerHTML = '';
-      b.split(/\n+/).filter(x => x.trim()).forEach(x => {
-        const p = document.createElement('p');
-        p.textContent = x.trim();
-        el.appendChild(p);
+
+    function openBook(b) {
+      curBook = b;
+      document.getElementById('b-title').textContent = b.title;
+      const el = document.getElementById('content');
+      el.innerHTML = b.html;
+      const toc = document.getElementById('toc-list');
+      toc.innerHTML = '';
+      el.querySelectorAll('h1, h2, h3').forEach((h, i) => {
+        h.id = 'ch-' + i;
+        const d = document.createElement('div');
+        d.className = 'item'; d.textContent = h.textContent.slice(0, 60);
+        d.onclick = () => { closeD(); h.scrollIntoView({ behavior: 'smooth' }); };
+        toc.appendChild(d);
       });
-      const w = b.split(/\s+/).length;
-      document.getElementById('meta').textContent = `Слів: ${w} • ~${Math.max(1, Math.round(w / 200))} хв`;
+      document.getElementById('b-meta').textContent = `Глави: ${el.querySelectorAll('h1,h2,h3').length} • Автозбереження позиції`;
+      setTimeout(() => window.scrollTo(0, b.pos || 0), 50);
     }
-    function save() {
-      const t = document.getElementById('in-t').value.trim() || 'Без назви';
-      const b = document.getElementById('in-b').value.trim();
-      if (!b) return;
-      localStorage.setItem('r_t', t);
-      localStorage.setItem('r_b', b);
-      render(t, b);
-      document.getElementById('ed').classList.remove('open');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    function renderLib() {
+      db.transaction('books').objectStore('books').getAll().onsuccess = e => {
+        const list = document.getElementById('lib-list'); list.innerHTML = '';
+        e.target.result.forEach(b => {
+          const d = document.createElement('div'); d.className = 'item';
+          d.innerHTML = `<b>${b.title}</b><small>Натисни, щоб читати</small>`;
+          d.onclick = () => { localStorage.setItem('sr_last', b.id); openBook(b); closeD(); };
+          list.appendChild(d);
+        });
+      };
     }
+
+    function loadLast() {
+      const id = localStorage.getItem('sr_last');
+      if (!id) return;
+      db.transaction('books').objectStore('books').get(id).onsuccess = e => { if (e.target.result) openBook(e.target.result); };
+    }
+
+    function addBm() {
+      if (!curBook) return alert('Спочатку відкрий книгу');
+      const y = window.scrollY;
+      const txt = Array.from(document.querySelectorAll('#content p')).find(p => p.offsetTop >= y)?.textContent.slice(0, 80) || 'Закладка';
+      db.transaction('bms', 'readwrite').objectStore('bms').add({ bookId: curBook.id, y, txt });
+      alert('Закладку збережено');
+    }
+
+    function renderBms() {
+      const list = document.getElementById('bm-list'); list.innerHTML = '';
+      if (!curBook) return;
+      db.transaction('bms').objectStore('bms').getAll().onsuccess = e => {
+        e.target.result.filter(x => x.bookId === curBook.id).forEach(bm => {
+          const d = document.createElement('div'); d.className = 'item';
+          d.innerHTML = `🔖 ${bm.txt}...`;
+          d.onclick = () => { closeD(); window.scrollTo({ top: bm.y, behavior: 'smooth' }); };
+          list.appendChild(d);
+        });
+      };
+    }
+
+    function searchBook() {
+      const q = document.getElementById('q-in').value.trim().toLowerCase();
+      const res = document.getElementById('search-res'); res.innerHTML = '';
+      if (q.length < 3) return;
+      Array.from(document.querySelectorAll('#content p')).filter(p => p.textContent.toLowerCase().includes(q)).slice(0, 15).forEach(p => {
+        const d = document.createElement('div'); d.className = 'item';
+        d.textContent = p.textContent.slice(0, 100) + '...';
+        d.onclick = () => { closeD(); p.scrollIntoView({ behavior: 'smooth' }); };
+        res.appendChild(d);
+      });
+    }
+
     window.addEventListener('scroll', () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       document.getElementById('bar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+      if (curBook) { curBook.pos = window.scrollY; db.transaction('books', 'readwrite').objectStore('books').put(curBook); }
     });
-    th(localStorage.getItem('r_th') || 'obsidian');
-    r.style.setProperty('--fs', fs + 'px');
-    if (localStorage.getItem('r_b')) render(localStorage.getItem('r_t') || 'Без назви', localStorage.getItem('r_b'));
+
+    setTh(localStorage.getItem('sr_th') || 'obsidian');
+    if (localStorage.getItem('sr_fs')) document.documentElement.style.setProperty('--fs', localStorage.getItem('sr_fs') + 'px');
+    if (localStorage.getItem('sr_ff')) setFf(localStorage.getItem('sr_ff'));
   </script>
 </body>
 </html>
