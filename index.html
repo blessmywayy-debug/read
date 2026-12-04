@@ -9,40 +9,40 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Тиша & Текст">
   <link rel="manifest" id="pwa-manifest-link">
-  <title>Тиша &amp; Текст — Простір глибокого читання</title>
+  <title>Тиша &amp; Текст</title>
 
   <style>
     :root,
     [data-theme="obsidian"] {
       --bg-primary: #0F0F12;
-      --bg-secondary: #18181D;
-      --bg-elevated: #202027;
+      --bg-secondary: #17171C;
+      --bg-elevated: #1F1F26;
       --bg-glass: rgba(15, 15, 18, 0.88);
       --text-primary: #ECECEF;
-      --text-secondary: #9898A6;
-      --border-color: rgba(255, 255, 255, 0.09);
+      --text-secondary: #8E8E9E;
+      --border-color: rgba(255, 255, 255, 0.08);
       --accent-color: #D4A373;
       --accent-contrast: #141210;
-      --accent-soft: rgba(212, 163, 115, 0.16);
+      --accent-soft: rgba(212, 163, 115, 0.14);
       --highlight-bg: rgba(212, 163, 115, 0.28);
-      --saved-quote-bg: rgba(212, 163, 115, 0.11);
-      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --saved-quote-bg: rgba(212, 163, 115, 0.1);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
     [data-theme="paper"] {
       --bg-primary: #FAF9F6;
-      --bg-secondary: #F0EDE6;
+      --bg-secondary: #F1EEE7;
       --bg-elevated: #FFFFFF;
       --bg-glass: rgba(250, 249, 246, 0.9);
       --text-primary: #1C1B18;
-      --text-secondary: #625E54;
-      --border-color: rgba(28, 27, 24, 0.09);
+      --text-secondary: #686459;
+      --border-color: rgba(28, 27, 24, 0.08);
       --accent-color: #8C6239;
       --accent-contrast: #FFFFFF;
-      --accent-soft: rgba(140, 98, 57, 0.13);
+      --accent-soft: rgba(140, 98, 57, 0.12);
       --highlight-bg: rgba(234, 179, 8, 0.26);
-      --saved-quote-bg: rgba(140, 98, 57, 0.09);
-      --shadow-lg: 0 18px 40px rgba(28, 27, 24, 0.12);
+      --saved-quote-bg: rgba(140, 98, 57, 0.08);
+      --shadow-lg: 0 20px 44px rgba(28, 27, 24, 0.12);
     }
 
     [data-theme="sepia"] {
@@ -51,14 +51,14 @@
       --bg-elevated: #FAF4E6;
       --bg-glass: rgba(244, 236, 216, 0.9);
       --text-primary: #3B2F20;
-      --text-secondary: #6E5D47;
-      --border-color: rgba(59, 47, 32, 0.11);
+      --text-secondary: #73624C;
+      --border-color: rgba(59, 47, 32, 0.1);
       --accent-color: #9A5B25;
       --accent-contrast: #FFFFFF;
-      --accent-soft: rgba(154, 91, 37, 0.15);
+      --accent-soft: rgba(154, 91, 37, 0.14);
       --highlight-bg: rgba(217, 119, 6, 0.24);
-      --saved-quote-bg: rgba(154, 91, 37, 0.1);
-      --shadow-lg: 0 18px 40px rgba(59, 47, 32, 0.14);
+      --saved-quote-bg: rgba(154, 91, 37, 0.09);
+      --shadow-lg: 0 20px 44px rgba(59, 47, 32, 0.14);
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -66,137 +66,271 @@
     body {
       margin: 0; min-height: 100dvh; background-color: var(--bg-primary); color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.5; transition: background-color 0.3s ease, color 0.3s ease; overflow-x: hidden;
+      line-height: 1.5; transition: background-color 0.25s ease, color 0.25s ease; overflow-x: hidden;
       padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
     }
     .hidden { display: none !important; }
     .font-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
     .font-sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button, input, textarea { font-family: inherit; color: inherit; }
     button {
       border: none; background: none; cursor: pointer; display: inline-flex; align-items: center;
-      justify-content: center; gap: 6px; border-radius: 12px; transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.2s ease;
+      justify-content: center; gap: 8px; border-radius: 13px;
+      transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
     button:active:not(:disabled) { transform: scale(0.97); }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
     svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
+    /* Header */
     .lib-header {
       position: sticky; top: 0; z-index: 20; background: var(--bg-glass);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-color); padding-top: max(10px, env(safe-area-inset-top, 10px));
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      padding-top: max(12px, env(safe-area-inset-top, 12px));
     }
-    .lib-header-inner { max-width: 880px; margin: 0 auto; padding: 8px 16px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .brand-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
-    .brand-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-secondary); }
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn-secondary { background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 9px 13px; font-size: 13px; font-weight: 500; min-height: 40px; }
-    .btn-primary { background: var(--accent-color); color: var(--accent-contrast); padding: 9px 14px; font-size: 13px; font-weight: 600; min-height: 40px; }
-    .badge-count { background: var(--accent-soft); color: var(--accent-color); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+    .lib-header-inner {
+      max-width: 900px; margin: 0 auto; padding: 10px 20px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft);
+      color: var(--accent-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-secondary {
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+      padding: 10px 15px; font-size: 13px; font-weight: 500; min-height: 42px;
+    }
+    .btn-secondary.silence-on {
+      border-color: var(--accent-color); background: var(--accent-soft); color: var(--accent-color); font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--accent-color); color: var(--accent-contrast);
+      padding: 10px 16px; font-size: 13px; font-weight: 600; min-height: 42px;
+    }
+    .badge-count {
+      background: var(--accent-soft); color: var(--accent-color);
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    }
 
-    .lib-main { max-width: 880px; margin: 0 auto; padding: 20px 16px calc(36px + env(safe-area-inset-bottom, 16px)); }
-    .silence-banner { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }
-    @media (min-width: 640px) { .silence-banner { flex-direction: row; align-items: center; justify-content: space-between; padding: 18px 20px; } }
-    .silence-banner-row { display: flex; align-items: flex-start; gap: 12px; }
-    .silence-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .pill-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-color); }
-    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .eyebrow { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); font-weight: 600; }
-    .section-title { margin: 3px 0 0; font-size: 22px; font-weight: 600; }
-    .theme-pills { display: inline-flex; gap: 6px; padding: 4px; border-radius: 12px; background: var(--bg-secondary); border: 1px solid var(--border-color); }
-    .theme-dot { width: 30px; height: 30px; border-radius: 8px; font-size: 12px; font-weight: 600; border: 1px solid rgba(128, 128, 128, 0.25); }
-    .theme-dot.active { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+    /* Main Library */
+    .lib-main {
+      max-width: 900px; margin: 0 auto;
+      padding: 28px 20px calc(48px + env(safe-area-inset-bottom, 20px));
+    }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .section-title { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+    .theme-pills {
+      display: inline-flex; gap: 8px; padding: 5px; border-radius: 14px;
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+    }
+    .theme-dot { width: 32px; height: 32px; border-radius: 9px; font-size: 13px; font-weight: 600; border: 1px solid rgba(128, 128, 128, 0.22); }
+    .theme-dot.active { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
-    .books-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 680px) { .books-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
-    .book-card { background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s ease; word-break: break-word; }
+    .books-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 680px) { .books-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; } }
+    .book-card {
+      background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 20px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease; word-break: break-word;
+    }
     .book-card:hover { border-color: var(--accent-color); }
-    .book-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .book-title { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3; cursor: pointer; }
-    .book-subtitle { margin: 3px 0 0; font-size: 12px; color: var(--text-secondary); }
-    .book-desc { margin: 10px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .book-footer { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-color); }
-    .book-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
+    .book-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .pill-tag {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-color);
+    }
+    .book-title { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; cursor: pointer; }
+    .book-subtitle { margin: 6px 0 0; font-size: 13px; color: var(--text-secondary); }
+    .book-desc {
+      margin: 12px 0 0; font-size: 13px; color: var(--text-secondary); line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .book-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border-color); }
+    .book-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
     .progress-track { width: 100%; height: 5px; border-radius: 999px; background: var(--bg-secondary); overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 999px; background: var(--accent-color); transition: width 0.25s ease; }
 
-    .empty-library-card { background: var(--bg-elevated); border: 1px dashed var(--border-color); border-radius: 20px; padding: 38px 20px; text-align: center; }
+    .empty-library-card {
+      background: var(--bg-elevated); border: 1px dashed var(--border-color);
+      border-radius: 22px; padding: 52px 24px; text-align: center;
+    }
 
+    /* Silence Mode Modal UI */
+    .silence-switch-card {
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 16px 18px; display: flex; align-items: center;
+      justify-content: space-between; gap: 14px; margin-bottom: 18px;
+    }
+    .toggle-pill {
+      width: 50px; height: 28px; border-radius: 999px; background: rgba(128, 128, 128, 0.28);
+      position: relative; transition: background-color 0.25s ease; flex-shrink: 0; padding: 0;
+    }
+    .toggle-pill::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+      border-radius: 50%; background: #FFFFFF; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .toggle-pill.active { background: var(--accent-color); }
+    .toggle-pill.active::after { transform: translateX(22px); }
+
+    .primary-exception-box {
+      background: var(--accent-soft); border: 1px solid var(--accent-color);
+      border-radius: 16px; padding: 15px 18px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; margin-bottom: 18px; cursor: pointer;
+    }
+    .apps-checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .app-check-row {
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+      border-radius: 14px; padding: 12px 16px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; cursor: pointer; transition: border-color 0.2s ease;
+    }
+    .app-check-row.checked { border-color: var(--accent-color); }
+    .custom-checkbox {
+      width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.18s ease; font-size: 13px; font-weight: 700;
+    }
+    .checked .custom-checkbox {
+      background: var(--accent-color); border-color: var(--accent-color); color: var(--accent-contrast);
+    }
+
+    /* Reader View */
     .reader-view { min-height: 100dvh; position: relative; }
     .top-progress-line { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
     .top-progress-line-fill { height: 100%; width: 0%; background: var(--accent-color); transition: width 0.12s linear; }
-    .reader-top-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); padding-top: max(8px, env(safe-area-inset-top, 8px)); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
+    .reader-top-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: var(--bg-glass);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color); padding-top: max(10px, env(safe-area-inset-top, 10px));
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
     .reader-top-bar.bar-hidden { transform: translateY(-105%); opacity: 0; pointer-events: none; }
-    .reader-top-inner { max-width: 780px; margin: 0 auto; padding: 6px 12px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .reader-tools { display: flex; align-items: center; gap: 4px; }
-    .icon-btn { width: 38px; height: 38px; border-radius: 11px; background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 0; font-size: 13px; font-weight: 600; }
+    .reader-top-inner {
+      max-width: 780px; margin: 0 auto; padding: 8px 16px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .reader-tools { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--bg-secondary);
+      border: 1px solid var(--border-color); padding: 0; font-size: 13px; font-weight: 600;
+    }
     .icon-btn.accent { background: var(--accent-soft); color: var(--accent-color); border-color: transparent; }
-    .peek-btn { position: fixed; top: max(12px, env(safe-area-inset-top, 12px)); right: 12px; z-index: 30; padding: 7px 11px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border-color); font-size: 12px; font-weight: 500; opacity: 0.32; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+    .peek-btn {
+      position: fixed; top: max(14px, env(safe-area-inset-top, 14px)); right: 16px; z-index: 30;
+      padding: 8px 13px; border-radius: 999px; background: var(--bg-elevated);
+      border: 1px solid var(--border-color); font-size: 12px; font-weight: 500; opacity: 0.35;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
     .peek-btn:hover, .peek-btn:focus { opacity: 0.95; }
-    .selection-float-btn { position: fixed; z-index: 50; padding: 9px 14px; border-radius: 12px; background: var(--accent-color); color: var(--accent-contrast); font-size: 12px; font-weight: 600; box-shadow: var(--shadow-lg); transform: translateX(-50%); }
+    .selection-float-btn {
+      position: fixed; z-index: 50; padding: 10px 16px; border-radius: 13px;
+      background: var(--accent-color); color: var(--accent-contrast);
+      font-size: 12px; font-weight: 600; box-shadow: var(--shadow-lg); transform: translateX(-50%);
+    }
 
-    .reader-canvas { padding: calc(74px + env(safe-area-inset-top, 0px)) 18px calc(92px + env(safe-area-inset-bottom, 0px)); min-height: 100dvh; }
+    .reader-canvas { padding: calc(82px + env(safe-area-inset-top, 0px)) 22px calc(100px + env(safe-area-inset-bottom, 0px)); min-height: 100dvh; }
     .reader-article { max-width: 660px; margin: 0 auto; }
-    .chapter-header { margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--border-color); }
-    .chapter-author { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-secondary); font-weight: 600; }
+    .chapter-header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+    .chapter-author { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-secondary); font-weight: 600; }
     .chapter-title { margin: 0; font-size: clamp(22px, 5vw, 32px); font-weight: 600; line-height: 1.25; word-break: break-word; }
-    .chapter-meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-secondary); }
-    .reader-body p { margin: 0 0 1.25em; padding: 4px 8px; margin-left: -8px; margin-right: -8px; border-radius: 8px; word-break: break-word; overflow-wrap: anywhere; transition: background-color 0.2s ease; }
-    .reader-body p.has-saved-quote { background-color: var(--saved-quote-bg); border-left: 2px solid var(--accent-color); padding-left: 10px; }
-    .reader-body h3.inline-sec-head { font-size: 1.2em; margin: 1.8em 0 0.7em; color: var(--accent-color); line-height: 1.3; }
+    .chapter-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-secondary); }
+    .reader-body p { margin: 0 0 1.3em; padding: 4px 8px; margin-left: -8px; margin-right: -8px; border-radius: 8px; word-break: break-word; overflow-wrap: anywhere; transition: background-color 0.2s ease; }
+    .reader-body p.has-saved-quote { background-color: var(--saved-quote-bg); border-left: 2px solid var(--accent-color); padding-left: 12px; }
+    .reader-body h3.inline-sec-head { font-size: 1.2em; margin: 1.9em 0 0.75em; color: var(--accent-color); line-height: 1.3; }
     @keyframes pulseHighlight { 0%, 75% { background-color: var(--highlight-bg); } 100% { background-color: transparent; } }
     .paragraph-highlight { animation: pulseHighlight 3.2s ease-out forwards; }
-    .chapter-nav-footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .chapter-nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-    .reader-bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 35; background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border-color); padding: 10px 16px max(10px, env(safe-area-inset-bottom, 10px)); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
+    .reader-bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35; background: var(--bg-glass);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color); padding: 12px 20px max(12px, env(safe-area-inset-bottom, 12px));
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
     .reader-bottom-bar.bar-hidden { transform: translateY(105%); opacity: 0; pointer-events: none; }
-    .reader-bottom-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--text-secondary); }
+    .reader-bottom-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; color: var(--text-secondary); }
     .bottom-chapter-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
-    .settings-popover { position: fixed; top: calc(62px + env(safe-area-inset-top, 0px)); right: 12px; left: 12px; max-width: 360px; margin-left: auto; z-index: 45; background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 20px; padding: 18px; box-shadow: var(--shadow-lg); }
-    .setting-group { margin-bottom: 16px; }
+    /* Popovers & Modals */
+    .settings-popover {
+      position: fixed; top: calc(68px + env(safe-area-inset-top, 0px)); right: 16px; left: 16px;
+      max-width: 360px; margin-left: auto; z-index: 45; background: var(--bg-elevated);
+      border: 1px solid var(--border-color); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-lg);
+    }
+    .setting-group { margin-bottom: 18px; }
     .setting-group:last-child { margin-bottom: 0; }
-    .setting-label-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
-    .theme-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .theme-choice { padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border-color); flex-direction: column; gap: 2px; font-size: 12px; font-weight: 600; }
+    .setting-label-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+    .theme-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .theme-choice { padding: 11px 8px; border-radius: 13px; border: 1px solid var(--border-color); flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; }
     .theme-choice.active { border: 2px solid var(--accent-color); }
-    .font-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .font-choice { padding: 10px; border-radius: 12px; background: var(--bg-secondary); border: 1px solid transparent; font-size: 13px; font-weight: 500; }
+    .font-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .font-choice { padding: 11px; border-radius: 13px; background: var(--bg-secondary); border: 1px solid transparent; font-size: 13px; font-weight: 500; }
     .font-choice.active { border-color: var(--accent-color); color: var(--accent-color); }
     input[type="range"] { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 999px; background: var(--bg-secondary); outline: none; }
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-color); cursor: pointer; }
 
-    .overlay-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; padding-top: max(16px, env(safe-area-inset-top, 16px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 16px)); }
+    .overlay-backdrop {
+      position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; padding-top: max(20px, env(safe-area-inset-top, 20px)); padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+    }
     .overlay-backdrop.drawer-mode { padding: 0; justify-content: flex-end; }
-    .modal-card { width: 100%; max-width: 480px; max-height: 86vh; background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
-    .drawer-card { width: 100%; max-width: 440px; height: 100%; background: var(--bg-elevated); border-left: 1px solid var(--border-color); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .modal-title { margin: 0; font-size: 16px; font-weight: 600; }
+    .modal-card {
+      width: 100%; max-width: 480px; max-height: 86vh; background: var(--bg-elevated);
+      border: 1px solid var(--border-color); border-radius: 24px; padding: 24px;
+      box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .drawer-card {
+      width: 100%; max-width: 440px; height: 100%; background: var(--bg-elevated);
+      border-left: 1px solid var(--border-color); display: flex; flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 600; }
     .modal-scroll-body { overflow-y: auto; flex: 1; padding-right: 2px; }
-    .field-label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
-    .text-input, .text-area { width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
+    .field-label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500; }
+    .text-input, .text-area {
+      width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-color);
+      border-radius: 13px; padding: 11px 14px; font-size: 14px; outline: none;
+    }
     .text-input:focus, .text-area:focus { border-color: var(--accent-color); }
-    .upload-dropzone { display: block; border: 2px dashed var(--border-color); background: var(--bg-secondary); border-radius: 16px; padding: 18px 14px; text-align: center; cursor: pointer; margin-bottom: 14px; }
+    .upload-dropzone {
+      display: block; border: 2px dashed var(--border-color); background: var(--bg-secondary);
+      border-radius: 18px; padding: 22px 16px; text-align: center; cursor: pointer; margin-bottom: 18px;
+    }
     .upload-dropzone:hover { border-color: var(--accent-color); }
 
-    .mode-switch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .mode-choice-btn { flex-direction: column; align-items: flex-start; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--bg-secondary); border: 1px solid var(--border-color); gap: 3px; }
+    .mode-switch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .mode-choice-btn {
+      flex-direction: column; align-items: flex-start; text-align: left; padding: 12px 14px;
+      border-radius: 15px; background: var(--bg-secondary); border: 1px solid var(--border-color); gap: 4px;
+    }
     .mode-choice-btn.active { border-color: var(--accent-color); background: var(--accent-soft); }
-    .mode-choice-title { font-size: 12px; font-weight: 600; }
+    .mode-choice-title { font-size: 13px; font-weight: 600; }
     .mode-choice-btn.active .mode-choice-title { color: var(--accent-color); }
-    .mode-choice-sub { font-size: 11px; color: var(--text-secondary); line-height: 1.3; }
+    .mode-choice-sub { font-size: 11px; color: var(--text-secondary); line-height: 1.35; }
 
-    .folder-chips-bar { display: flex; gap: 6px; overflow-x: auto; padding: 10px 18px; border-bottom: 1px solid var(--border-color); scrollbar-width: none; flex-shrink: 0; }
+    .folder-chips-bar { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; border-bottom: 1px solid var(--border-color); scrollbar-width: none; flex-shrink: 0; }
     .folder-chips-bar::-webkit-scrollbar { display: none; }
-    .folder-chip { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--bg-secondary); border: 1px solid var(--border-color); white-space: nowrap; flex-shrink: 0; }
+    .folder-chip { padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--bg-secondary); border: 1px solid var(--border-color); white-space: nowrap; flex-shrink: 0; }
     .folder-chip.active { background: var(--accent-color); color: var(--accent-contrast); border-color: var(--accent-color); font-weight: 600; }
-    .folder-picker-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .folder-pick-pill { padding: 6px 11px; border-radius: 10px; font-size: 12px; background: var(--bg-secondary); border: 1px solid var(--border-color); }
+    .folder-picker-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .folder-pick-pill { padding: 7px 12px; border-radius: 11px; font-size: 12px; background: var(--bg-secondary); border: 1px solid var(--border-color); }
     .folder-pick-pill.active { border-color: var(--accent-color); background: var(--accent-soft); color: var(--accent-color); font-weight: 600; }
 
-    .toc-item { width: 100%; text-align: left; flex-direction: column; align-items: stretch; gap: 7px; padding: 12px 13px; border-radius: 14px; background: var(--bg-secondary); border: 1px solid transparent; font-size: 13px; margin-bottom: 8px; }
+    .toc-item {
+      width: 100%; text-align: left; flex-direction: column; align-items: stretch; gap: 8px;
+      padding: 13px 15px; border-radius: 15px; background: var(--bg-secondary);
+      border: 1px solid transparent; font-size: 13px; margin-bottom: 10px;
+    }
     .toc-item.active { border-color: var(--accent-color); background: var(--accent-soft); }
     .toc-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .toc-item-title { font-weight: 500; line-height: 1.35; }
@@ -204,14 +338,15 @@
     .toc-item-status { font-size: 11px; font-weight: 600; color: var(--text-secondary); flex-shrink: 0; }
     .toc-item-status.done { color: var(--accent-color); }
 
-    .bookmark-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
-    .bookmark-quote { margin: 8px 0; padding-left: 10px; border-left: 2px solid var(--accent-color); font-size: 13px; font-style: italic; line-height: 1.5; cursor: pointer; }
-    .info-box { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 14px; padding: 13px; margin-bottom: 10px; font-size: 13px; line-height: 1.5; }
-    .modal-footer-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .bookmark-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .bookmark-quote { margin: 10px 0; padding-left: 12px; border-left: 2px solid var(--accent-color); font-size: 13px; font-style: italic; line-height: 1.5; cursor: pointer; }
+    .info-box { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 15px; padding: 14px 16px; margin-bottom: 12px; font-size: 13px; line-height: 1.5; }
+    .modal-footer-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
   </style>
 </head>
 <body>
 
+  <!-- LIBRARY VIEW -->
   <div id="library-view">
     <header class="lib-header">
       <div class="lib-header-inner">
@@ -219,62 +354,36 @@
           <div class="brand-icon" aria-hidden="true">
             <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
-          <div>
-            <h1 class="brand-title">Тиша &amp; Текст</h1>
-            <p class="brand-sub">Особиста бібліотека без відволікань</p>
-          </div>
+          <h1 class="brand-title">Тиша &amp; Текст</h1>
         </div>
 
         <div class="header-actions">
-          <button class="btn-secondary" onclick="openModal('silence-help-modal')" title="Налаштувати дзвінки">
+          <button id="lib-silence-btn" class="btn-secondary" onclick="openSilenceModal()">
             <svg class="ico" style="color:var(--accent-color)" viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-            <span>Тільки дзвінки</span>
+            <span id="lib-silence-label">Режим тиші</span>
           </button>
 
           <button class="btn-secondary" onclick="openBookmarksDrawer()">
             <svg class="ico" style="color:var(--accent-color)" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <span>Папки фраз</span>
+            <span>Папки</span>
             <span id="lib-bookmarks-count" class="badge-count">0</span>
           </button>
 
           <button class="btn-primary" onclick="openModal('add-book-modal')">
             <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>Додати книгу</span>
+            <span>Книга</span>
           </button>
         </div>
       </div>
     </header>
 
     <main class="lib-main">
-      <div class="silence-banner">
-        <div class="silence-banner-row">
-          <div class="silence-icon-box" aria-hidden="true">
-            <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-              <strong style="font-size:14px;">Режим захисту уваги готовий</strong>
-              <span class="pill-tag">🔕 Сповіщення вимкнено</span>
-            </div>
-            <p style="margin:0;font-size:13px;color:var(--text-secondary);line-height:1.5;">
-              Прогрес зберігається автоматично до точного абзацу, а сподобані фрази можна виділяти й розкладати по власних папках.
-            </p>
-          </div>
-        </div>
-        <button onclick="openModal('silence-help-modal')" style="color:var(--accent-color);font-size:13px;font-weight:600;align-self:flex-start;padding:4px 0;">
-          Як налаштувати iPhone →
-        </button>
-      </div>
-
       <div class="section-head">
-        <div>
-          <span class="eyebrow">Офлайн-сховище (IndexedDB)</span>
-          <h2 class="section-title font-serif">Мої книги</h2>
-        </div>
+        <h2 class="section-title font-serif">Мої книги</h2>
 
-        <div class="theme-pills" role="group" aria-label="Вибір теми">
-          <button class="theme-dot" data-theme-btn="obsidian" onclick="setTheme('obsidian')" style="background:#0F0F12;color:#ECECEF;" title="Темний обсидіан">А</button>
-          <button class="theme-dot" data-theme-btn="paper" onclick="setTheme('paper')" style="background:#FAF9F6;color:#1C1B18;" title="Теплий папір">А</button>
+        <div class="theme-pills" role="group" aria-label="Тема">
+          <button class="theme-dot" data-theme-btn="obsidian" onclick="setTheme('obsidian')" style="background:#0F0F12;color:#ECECEF;" title="Обсидіан">А</button>
+          <button class="theme-dot" data-theme-btn="paper" onclick="setTheme('paper')" style="background:#FAF9F6;color:#1C1B18;" title="Папір">А</button>
           <button class="theme-dot" data-theme-btn="sepia" onclick="setTheme('sepia')" style="background:#F4ECD8;color:#3B2F20;" title="Сепія">А</button>
         </div>
       </div>
@@ -282,18 +391,16 @@
       <div id="custom-books-grid" class="books-grid"></div>
 
       <div id="empty-library-state" class="empty-library-card hidden">
-        <div style="font-size:32px;margin-bottom:10px;">📚</div>
-        <h3 style="margin:0 0 6px;font-size:17px;">Бібліотека поки порожня</h3>
-        <p style="margin:0 auto 18px;max-width:380px;font-size:13px;color:var(--text-secondary);line-height:1.5;">
-          Завантаж будь-яку книгу у форматі <strong>.fb2</strong>, <strong>.epub</strong> або <strong>.txt</strong> та обери формат читання: каталог розділів або суцільна книга.
-        </p>
+        <div style="font-size:34px;margin-bottom:12px;">📚</div>
+        <h3 style="margin:0 0 16px;font-size:17px;font-weight:600;">Бібліотека порожня</h3>
         <button class="btn-primary" onclick="openModal('add-book-modal')">
-          + Додати першу книгу
+          + Додати книгу
         </button>
       </div>
     </main>
   </div>
 
+  <!-- READER VIEW -->
   <div id="reader-view" class="reader-view hidden">
     <div class="top-progress-line">
       <div id="reading-progress-bar" class="top-progress-line-fill"></div>
@@ -301,39 +408,39 @@
 
     <header id="reader-top-bar" class="reader-top-bar">
       <div class="reader-top-inner">
-        <button class="btn-secondary" style="padding:7px 11px;min-height:38px;" onclick="exitReader()">
+        <button class="btn-secondary" style="padding:8px 12px;min-height:40px;" onclick="exitReader()">
           <svg class="ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           <span>Бібліотека</span>
         </button>
 
-        <button class="pill-tag" onclick="openModal('silence-help-modal')" style="max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-          🔕 Лише дзвінки
+        <button id="reader-silence-pill" class="pill-tag" onclick="openSilenceModal()" style="max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          🔕 Режим тиші
         </button>
 
         <div class="reader-tools">
-          <button class="icon-btn" onclick="openTocModal()" title="Каталог розділів і пошук">
+          <button class="icon-btn" onclick="openTocModal()" title="Зміст і пошук">
             <svg class="ico" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           </button>
 
-          <button class="icon-btn accent" onclick="openAddBookmarkModal()" title="Зберегти фразу в папку">
+          <button class="icon-btn accent" onclick="openAddBookmarkModal()" title="Зберегти фразу">
             <svg class="ico" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg>
           </button>
 
-          <button class="icon-btn" onclick="openBookmarksDrawer()" title="Папки зі збереженими фразами">
+          <button class="icon-btn" onclick="openBookmarksDrawer()" title="Папки фраз">
             <svg class="ico" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           </button>
 
-          <button class="icon-btn font-serif" onclick="toggleSettingsPanel()" title="Шрифт і тема">Аа</button>
+          <button class="icon-btn font-serif" onclick="toggleSettingsPanel()" title="Текст і тема">Аа</button>
         </div>
       </div>
     </header>
 
     <button id="peek-controls-btn" class="peek-btn" onclick="setFocusMode(false)">
-      🔕 Меню
+      Меню
     </button>
 
     <button id="selection-bookmark-btn" class="selection-float-btn hidden" onclick="bookmarkSelectedText()">
-      📁 В папку фраз
+      📁 В папку
     </button>
 
     <main id="reader-scroll-area" class="reader-canvas" onclick="handleReaderTap(event)">
@@ -369,9 +476,9 @@
     </footer>
 
     <div id="settings-panel" class="settings-popover hidden">
-      <div class="modal-header" style="margin-bottom:12px;">
-        <h3 class="modal-title">Налаштування читання</h3>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="toggleSettingsPanel()">✕</button>
+      <div class="modal-header" style="margin-bottom:14px;">
+        <h3 class="modal-title">Вигляд тексту</h3>
+        <button class="icon-btn" style="width:34px;height:34px;" onclick="toggleSettingsPanel()">✕</button>
       </div>
 
       <div class="setting-group">
@@ -379,15 +486,12 @@
         <div class="theme-grid-3">
           <button class="theme-choice" data-theme-card="obsidian" onclick="setTheme('obsidian')" style="background:#0F0F12;color:#ECECEF;">
             <span>Обсидіан</span>
-            <span style="font-size:10px;opacity:0.65;">Темна</span>
           </button>
           <button class="theme-choice" data-theme-card="paper" onclick="setTheme('paper')" style="background:#FAF9F6;color:#1C1B18;">
             <span>Папір</span>
-            <span style="font-size:10px;opacity:0.65;">Світла</span>
           </button>
           <button class="theme-choice" data-theme-card="sepia" onclick="setTheme('sepia')" style="background:#F4ECD8;color:#3B2F20;">
             <span>Сепія</span>
-            <span style="font-size:10px;opacity:0.65;">Тепла</span>
           </button>
         </div>
       </div>
@@ -402,7 +506,7 @@
 
       <div class="setting-group">
         <div class="setting-label-row">
-          <span>Розмір тексту</span>
+          <span>Розмір</span>
           <strong id="font-size-val">18px</strong>
         </div>
         <input type="range" id="font-size-slider" min="15" max="24" step="1" value="18" oninput="setFontSize(this.value)">
@@ -410,7 +514,7 @@
 
       <div class="setting-group">
         <div class="setting-label-row">
-          <span>Міжрядковий інтервал</span>
+          <span>Інтервал</span>
           <strong id="line-height-val">1.75</strong>
         </div>
         <input type="range" id="line-height-slider" min="1.45" max="2.15" step="0.05" value="1.75" oninput="setLineHeight(this.value)">
@@ -418,114 +522,161 @@
     </div>
   </div>
 
+  <!-- SILENCE MODE & EXCEPTIONS MODAL -->
+  <div id="silence-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('silence-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">🔕 Режим тиші та винятки</h3>
+        <button class="icon-btn" style="width:34px;height:34px;" onclick="closeModal('silence-modal')">✕</button>
+      </div>
+
+      <div class="modal-scroll-body">
+        <div class="silence-switch-card">
+          <div>
+            <div style="font-size:15px;font-weight:600;">Автоматичний режим тиші</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;" id="silence-status-sub">Активний під час читання</div>
+          </div>
+          <button type="button" id="silence-master-toggle" class="toggle-pill active" onclick="toggleSilenceMaster()" aria-label="Увімкнути режим тиші"></button>
+        </div>
+
+        <label class="field-label">Головний виняток</label>
+        <div class="primary-exception-box" onclick="toggleAllowCalls()">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="font-size:18px;">📞</span>
+            <div>
+              <div style="font-size:14px;font-weight:600;">Крім дзвінків</div>
+              <div style="font-size:11px;color:var(--text-secondary);">Вхідні виклики завжди проходять</div>
+            </div>
+          </div>
+          <div id="calls-checkbox" class="custom-checkbox">✓</div>
+        </div>
+
+        <label class="field-label">Дозволити сповіщення від додатків</label>
+        <div id="silence-apps-list" class="apps-checklist"></div>
+
+        <div style="display:flex;gap:8px;margin-bottom:18px;">
+          <input type="text" id="custom-silence-app-input" class="text-input" style="padding:9px 12px;font-size:13px;" placeholder="Додати свій додаток...">
+          <button type="button" class="btn-secondary" style="padding:9px 14px;min-height:38px;white-space:nowrap;" onclick="addCustomSilenceApp()">+ Додати</button>
+        </div>
+
+        <div class="info-box" style="margin-bottom:0;">
+          <div style="font-weight:600;margin-bottom:6px;">⚡ Автозапуск на iPhone (1 раз)</div>
+          <div id="ios-auto-recipe" style="font-size:12px;color:var(--text-secondary);line-height:1.55;"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer-btns">
+        <button class="btn-primary" onclick="closeModal('silence-modal')">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKMARKS FOLDERS DRAWER -->
   <div id="bookmarks-drawer" class="overlay-backdrop drawer-mode hidden" onclick="if(event.target===this) closeBookmarksDrawer()">
     <div class="drawer-card">
-      <div class="modal-header" style="padding:18px 18px 12px;border-bottom:1px solid var(--border-color);margin:0;">
-        <div>
-          <h3 class="modal-title">📁 Папки зі збереженими фразами</h3>
-          <span style="font-size:11px;color:var(--text-secondary);">Усі улюблені цитати з усіх книг</span>
-        </div>
+      <div class="modal-header" style="padding:20px 20px 14px;border-bottom:1px solid var(--border-color);margin:0;">
+        <h3 class="modal-title">📁 Папки фраз</h3>
         <button class="icon-btn" style="width:34px;height:34px;" onclick="closeBookmarksDrawer()">✕</button>
       </div>
 
       <div id="folder-filter-chips" class="folder-chips-bar"></div>
 
-      <div style="padding:10px 18px 0;display:flex;gap:8px;">
-        <input type="text" id="new-folder-drawer-input" class="text-input" style="padding:8px 11px;font-size:13px;" placeholder="Назва нової папки...">
-        <button class="btn-secondary" style="padding:8px 12px;min-height:36px;white-space:nowrap;" onclick="createFolderFromDrawer()">+ Папка</button>
+      <div style="padding:14px 20px 4px;display:flex;gap:8px;">
+        <input type="text" id="new-folder-drawer-input" class="text-input" style="padding:9px 12px;font-size:13px;" placeholder="Нова папка...">
+        <button class="btn-secondary" style="padding:9px 14px;min-height:38px;white-space:nowrap;" onclick="createFolderFromDrawer()">+ Папка</button>
       </div>
 
-      <div id="bookmarks-list" class="modal-scroll-body" style="padding:12px 18px;"></div>
+      <div id="bookmarks-list" class="modal-scroll-body" style="padding:14px 20px;"></div>
     </div>
   </div>
 
+  <!-- ADD BOOKMARK MODAL -->
   <div id="add-bookmark-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('add-bookmark-modal')">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">Зберегти фразу в папку</h3>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeModal('add-bookmark-modal')">✕</button>
+        <h3 class="modal-title">Зберегти фразу</h3>
+        <button class="icon-btn" style="width:34px;height:34px;" onclick="closeModal('add-bookmark-modal')">✕</button>
       </div>
       <div class="modal-scroll-body">
-        <label class="field-label">Обрана фраза або цитата</label>
-        <textarea id="bookmark-quote-input" rows="3" class="text-area font-serif" style="font-style:italic;margin-bottom:12px;"></textarea>
+        <label class="field-label">Цитата</label>
+        <textarea id="bookmark-quote-input" rows="3" class="text-area font-serif" style="font-style:italic;margin-bottom:14px;"></textarea>
 
-        <label class="field-label">Оберіть папку</label>
+        <label class="field-label">Папка</label>
         <div id="modal-folder-picker" class="folder-picker-grid"></div>
 
-        <div style="display:flex;gap:8px;margin-bottom:12px;">
-          <input type="text" id="new-folder-modal-input" class="text-input" style="padding:8px 11px;font-size:13px;" placeholder="Або створіть нову папку...">
-          <button type="button" class="btn-secondary" style="padding:8px 12px;min-height:36px;white-space:nowrap;" onclick="createFolderInModal()">+ Створити</button>
+        <div style="display:flex;gap:8px;margin-bottom:14px;">
+          <input type="text" id="new-folder-modal-input" class="text-input" style="padding:9px 12px;font-size:13px;" placeholder="Створити нову папку...">
+          <button type="button" class="btn-secondary" style="padding:9px 14px;min-height:38px;white-space:nowrap;" onclick="createFolderInModal()">+ Створити</button>
         </div>
 
-        <label class="field-label">Ваша думка або нотатка (необов'язково)</label>
-        <input type="text" id="bookmark-note-input" class="text-input" placeholder="Чому ця фраза сподобалась...">
+        <label class="field-label">Нотатка (необов'язково)</label>
+        <input type="text" id="bookmark-note-input" class="text-input" placeholder="Коротка думка...">
       </div>
       <div class="modal-footer-btns">
         <button class="btn-secondary" onclick="closeModal('add-bookmark-modal')">Скасувати</button>
-        <button class="btn-primary" onclick="saveBookmark()">Зберегти в папку</button>
+        <button class="btn-primary" onclick="saveBookmark()">Зберегти</button>
       </div>
     </div>
   </div>
 
+  <!-- TOC / SEARCH MODAL -->
   <div id="toc-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('toc-modal')">
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3 id="toc-modal-title" class="modal-title">Каталог розділів</h3>
+          <h3 id="toc-modal-title" class="modal-title">Зміст</h3>
           <span id="toc-subtitle" style="font-size:12px;color:var(--text-secondary);"></span>
         </div>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeModal('toc-modal')">✕</button>
+        <button class="icon-btn" style="width:34px;height:34px;" onclick="closeModal('toc-modal')">✕</button>
       </div>
-      <input type="text" id="toc-search-input" class="text-input" style="margin-bottom:10px;" oninput="filterTocList(this.value)" placeholder="Пошук розділу або фрази в книзі...">
+      <input type="text" id="toc-search-input" class="text-input" style="margin-bottom:12px;" oninput="filterTocList(this.value)" placeholder="Пошук розділу або слова...">
       <div id="toc-list" class="modal-scroll-body"></div>
     </div>
   </div>
 
+  <!-- ADD BOOK MODAL -->
   <div id="add-book-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('add-book-modal')">
     <div class="modal-card">
       <div class="modal-header">
-        <div>
-          <h3 class="modal-title">Додати книгу або текст</h3>
-          <span style="font-size:12px;color:var(--text-secondary);">Обери формат відображення нижче</span>
-        </div>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="resetAddBookModal(); closeModal('add-book-modal')">✕</button>
+        <h3 class="modal-title">Додати книгу</h3>
+        <button class="icon-btn" style="width:34px;height:34px;" onclick="resetAddBookModal(); closeModal('add-book-modal')">✕</button>
       </div>
 
       <div class="modal-scroll-body">
         <label class="upload-dropzone">
-          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Обрати файл з пристрою</div>
-          <div style="font-size:12px;color:var(--text-secondary);">Формати .FB2, .EPUB, .TXT (UTF-8 / Windows-1251)</div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Обрати файл</div>
+          <div style="font-size:12px;color:var(--text-secondary);">.FB2, .EPUB або .TXT</div>
           <input type="file" id="book-file-input" accept=".fb2,.epub,.txt,application/epub+zip,text/plain,text/xml" onchange="handleBookFileUpload(event)" class="hidden">
         </label>
 
         <div id="file-parse-status" class="info-box hidden" style="color:var(--accent-color);font-weight:500;"></div>
 
-        <label class="field-label">Формат книги в читалці</label>
+        <label class="field-label">Формат відображення</label>
         <div class="mode-switch-grid">
           <button type="button" class="mode-choice-btn active" data-split-mode="chapters" onclick="setAddBookSplitMode('chapters')">
-            <span class="mode-choice-title">📑 Розбити на розділи</span>
-            <span class="mode-choice-sub">Каталог глав + прогрес по кожній</span>
+            <span class="mode-choice-title">📑 По розділах</span>
+            <span class="mode-choice-sub">Окремі глави і каталог</span>
           </button>
           <button type="button" class="mode-choice-btn" data-split-mode="single" onclick="setAddBookSplitMode('single')">
             <span class="mode-choice-title">📜 Повною книгою</span>
-            <span class="mode-choice-sub">Одне полотно без перемикання</span>
+            <span class="mode-choice-sub">Єдине суцільне полотно</span>
           </button>
         </div>
 
-        <label class="field-label">Назва книги</label>
-        <input type="text" id="custom-title-input" class="text-input" style="margin-bottom:10px;" placeholder="Назва твору...">
+        <label class="field-label">Назва</label>
+        <input type="text" id="custom-title-input" class="text-input" style="margin-bottom:12px;" placeholder="Назва книги...">
 
         <label class="field-label">Автор</label>
-        <input type="text" id="custom-author-input" class="text-input" style="margin-bottom:10px;" placeholder="Автор...">
+        <input type="text" id="custom-author-input" class="text-input" style="margin-bottom:12px;" placeholder="Автор...">
 
         <div id="parsed-chapters-badge" class="info-box hidden" style="display:flex;justify-content:space-between;">
-          <span>Режим структури:</span>
+          <span>Структура:</span>
           <strong id="parsed-chapters-count" style="color:var(--accent-color);">0</strong>
         </div>
 
         <div id="manual-text-wrapper">
-          <label class="field-label">Або вставте текст вручну</label>
-          <textarea id="custom-content-input" rows="4" class="text-area font-serif" placeholder="Вставте сюди текст..."></textarea>
+          <label class="field-label">Або вставте текст</label>
+          <textarea id="custom-content-input" rows="4" class="text-area font-serif" placeholder="Текст..."></textarea>
         </div>
       </div>
 
@@ -536,44 +687,34 @@
     </div>
   </div>
 
-  <div id="silence-help-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('silence-help-modal')">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 class="modal-title">🔕 Режим тиші: Тільки дзвінки</h3>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeModal('silence-help-modal')">✕</button>
-      </div>
-      <div class="modal-scroll-body">
-        <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);line-height:1.5;">
-          Щоб месенджери не відволікали вас під час читання, а важливі вхідні дзвінки проходили:
-        </p>
-        <div class="info-box">
-          <strong>📱 iPhone (iOS Зосередження):</strong><br>
-          Відкрийте <em>Пункт керування</em> (свайп з правого верхнього кута вниз) → натисніть <strong>Зосередження → Не турбувати</strong>. У налаштуваннях «Не турбувати» → <em>Люди</em> оберіть <strong>Дозволити дзвінки від: Усі</strong>.
-        </div>
-        <div class="info-box">
-          <strong>🤖 Android:</strong><br>
-          Опустіть верхню шторку → затисніть <strong>Не турбувати</strong> → у розділі <em>Винятки / Дзвінки</em> виберіть <strong>Від усіх</strong>.
-        </div>
-      </div>
-      <div class="modal-footer-btns">
-        <button class="btn-primary" onclick="closeModal('silence-help-modal')">Зрозуміло</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEYS = {
-      SETTINGS: 'silence_reader_settings_v3',
-      PROGRESS: 'silence_reader_progress_v3',
-      BOOKMARKS: 'silence_reader_bookmarks_v3',
-      FOLDERS: 'silence_reader_folders_v1'
+      SETTINGS: 'silence_reader_settings_v4',
+      PROGRESS: 'silence_reader_progress_v4',
+      BOOKMARKS: 'silence_reader_bookmarks_v4',
+      FOLDERS: 'silence_reader_folders_v2',
+      SILENCE: 'silence_reader_silence_v1'
     };
 
     const DEFAULT_FOLDERS = ['Улюблені фрази', 'Думки та ідеї', 'Мотивація'];
+    const DEFAULT_SILENCE_APPS = [
+      { id: 'tg', name: 'Telegram', allowed: false },
+      { id: 'viber', name: 'Viber', allowed: false },
+      { id: 'wa', name: 'WhatsApp', allowed: false },
+      { id: 'sms', name: 'SMS / Повідомлення', allowed: false },
+      { id: 'mail', name: 'Пошта', allowed: false }
+    ];
     const IDB_CONFIG = { DB_NAME: 'SilenceReaderOfflineDB', DB_VERSION: 1, STORE_BOOKS: 'books' };
+
+    let wakeLockSentinel = null;
 
     let state = {
       settings: { theme: 'obsidian', fontFamily: 'serif', fontSize: 18, lineHeight: 1.75 },
+      silence: {
+        enabled: true,
+        allowCalls: true,
+        apps: JSON.parse(JSON.stringify(DEFAULT_SILENCE_APPS))
+      },
       progress: {},
       bookmarks: [],
       folders: [...DEFAULT_FOLDERS],
@@ -590,6 +731,7 @@
       selectedParagraphIndex: 0
     };
 
+    /* IndexedDB */
     function openBooksDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) { reject(new Error('IndexedDB недоступний')); return; }
@@ -641,10 +783,20 @@
       } catch (e) {}
     }
 
+    /* State Persistence */
     async function loadState() {
       try {
         const s = localStorage.getItem(STORAGE_KEYS.SETTINGS);
         if (s) state.settings = { ...state.settings, ...JSON.parse(s) };
+        const sil = localStorage.getItem(STORAGE_KEYS.SILENCE);
+        if (sil) {
+          const parsedSil = JSON.parse(sil);
+          state.silence = {
+            enabled: parsedSil.enabled !== undefined ? parsedSil.enabled : true,
+            allowCalls: parsedSil.allowCalls !== undefined ? parsedSil.allowCalls : true,
+            apps: Array.isArray(parsedSil.apps) && parsedSil.apps.length > 0 ? parsedSil.apps : JSON.parse(JSON.stringify(DEFAULT_SILENCE_APPS))
+          };
+        }
         const p = localStorage.getItem(STORAGE_KEYS.PROGRESS);
         if (p) state.progress = JSON.parse(p);
         const f = localStorage.getItem(STORAGE_KEYS.FOLDERS);
@@ -668,11 +820,128 @@
     }
 
     function saveSettings() { try { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings)); } catch (e) {} }
+    function saveSilence() { try { localStorage.setItem(STORAGE_KEYS.SILENCE, JSON.stringify(state.silence)); } catch (e) {} updateSilenceIndicators(); }
     function saveProgress() { try { localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress)); } catch (e) {} }
     function saveFoldersToStorage() { try { localStorage.setItem(STORAGE_KEYS.FOLDERS, JSON.stringify(state.folders)); } catch (e) {} }
     function saveBookmarksToStorage() { try { localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks)); } catch (e) {} updateBookmarksCounter(); }
     function getAllBooks() { return state.customBooks; }
 
+    /* Screen Wake Lock during Reading + Silence Mode */
+    async function syncWakeLock() {
+      try {
+        if ('wakeLock' in navigator && state.currentBookId && state.silence.enabled) {
+          if (!wakeLockSentinel) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+          }
+        } else if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+    }
+
+    /* Silence Mode & Exceptions */
+    function getSilenceSummaryLabel() {
+      if (!state.silence.enabled) return 'Тиша вимкнена';
+      const allowedApps = state.silence.apps.filter(a => a.allowed).map(a => a.name);
+      const parts = [];
+      if (state.silence.allowCalls) parts.push('дзвінки');
+      if (allowedApps.length > 0) parts.push(...allowedApps);
+      if (parts.length === 0) return 'Повна тиша';
+      return 'Крім: ' + parts.slice(0, 2).join(', ') + (parts.length > 2 ? ` +${parts.length - 2}` : '');
+    }
+
+    function updateSilenceIndicators() {
+      const label = getSilenceSummaryLabel();
+      const libBtn = document.getElementById('lib-silence-btn');
+      const libLabel = document.getElementById('lib-silence-label');
+      const readerPill = document.getElementById('reader-silence-pill');
+
+      if (libBtn) libBtn.classList.toggle('silence-on', state.silence.enabled);
+      if (libLabel) libLabel.textContent = label;
+      if (readerPill) readerPill.textContent = (state.silence.enabled ? '🔕 ' : '🔔 ') + label;
+    }
+
+    function openSilenceModal() {
+      renderSilenceModal();
+      openModal('silence-modal');
+    }
+
+    function toggleSilenceMaster() {
+      state.silence.enabled = !state.silence.enabled;
+      saveSilence();
+      syncWakeLock();
+      renderSilenceModal();
+    }
+
+    function toggleAllowCalls() {
+      state.silence.allowCalls = !state.silence.allowCalls;
+      saveSilence();
+      renderSilenceModal();
+    }
+
+    function toggleSilenceAppByIndex(idx) {
+      if (state.silence.apps[idx]) {
+        state.silence.apps[idx].allowed = !state.silence.apps[idx].allowed;
+        saveSilence();
+        renderSilenceModal();
+      }
+    }
+
+    function removeCustomSilenceApp(event, idx) {
+      event.stopPropagation();
+      state.silence.apps.splice(idx, 1);
+      saveSilence();
+      renderSilenceModal();
+    }
+
+    function addCustomSilenceApp() {
+      const input = document.getElementById('custom-silence-app-input');
+      const name = input.value.trim();
+      if (!name) return;
+      state.silence.apps.push({ id: 'app_' + Date.now(), name, allowed: true });
+      input.value = '';
+      saveSilence();
+      renderSilenceModal();
+    }
+
+    function renderSilenceModal() {
+      const toggle = document.getElementById('silence-master-toggle');
+      const statusSub = document.getElementById('silence-status-sub');
+      const callsBox = document.getElementById('calls-checkbox');
+      const callsRow = callsBox.closest('.primary-exception-box');
+
+      toggle.classList.toggle('active', state.silence.enabled);
+      statusSub.textContent = state.silence.enabled ? 'Увімкнено • Екран не гасне під час читання' : 'Вимкнено';
+
+      callsRow.classList.toggle('checked', state.silence.allowCalls);
+      callsBox.textContent = state.silence.allowCalls ? '✓' : '';
+
+      const listEl = document.getElementById('silence-apps-list');
+      listEl.innerHTML = state.silence.apps.map((app, idx) => `
+        <div class="app-check-row ${app.allowed ? 'checked' : ''}" onclick="toggleSilenceAppByIndex(${idx})">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="custom-checkbox">${app.allowed ? '✓' : ''}</div>
+            <span style="font-size:14px;font-weight:500;">${escapeHTML(app.name)}</span>
+          </div>
+          ${app.id.startsWith('app_') ? `<button type="button" onclick="removeCustomSilenceApp(event, ${idx})" style="color:var(--text-secondary);padding:2px 6px;font-size:12px;">✕</button>` : ''}
+        </div>
+      `).join('');
+
+      const allowedApps = state.silence.apps.filter(a => a.allowed).map(a => a.name);
+      const exceptionsList = [];
+      if (state.silence.allowCalls) exceptionsList.push('Дзвінки: Усі');
+      if (allowedApps.length > 0) exceptionsList.push('Додатки: ' + allowedApps.join(', '));
+
+      document.getElementById('ios-auto-recipe').innerHTML = `
+        1. Відкрийте додаток <strong>Команди → Автоматизація → + → Додаток</strong>.<br>
+        2. Оберіть браузер (Safari) → <em>Відкрито</em> → <strong>Увімкнути Зосередження</strong>.<br>
+        3. У фокусі дозвольте: <strong>${exceptionsList.length > 0 ? escapeHTML(exceptionsList.join(' • ')) : 'нічого (повна тиша)'}</strong>.
+      `;
+    }
+
+    /* Progress & Themes */
     function getBookProgressStats(book) {
       const prog = state.progress[book.id] || { chapterIndex: 0, chapters: {}, paragraphs: {} };
       const chMap = prog.chapters || {};
@@ -725,6 +994,7 @@
     function setFontSize(val) { state.settings.fontSize = Number(val); saveSettings(); applySettingsToDOM(); }
     function setLineHeight(val) { state.settings.lineHeight = Number(val); saveSettings(); applySettingsToDOM(); }
 
+    /* Library Rendering */
     function renderLibrary() {
       const customGrid = document.getElementById('custom-books-grid');
       const emptyState = document.getElementById('empty-library-state');
@@ -738,6 +1008,7 @@
         emptyState.classList.remove('hidden');
       }
       updateBookmarksCounter();
+      updateSilenceIndicators();
     }
 
     function createBookCardHTML(book) {
@@ -751,14 +1022,14 @@
           <div onclick="openBook('${book.id}')" style="cursor:pointer;">
             <div class="book-card-top">
               <span class="pill-tag">${escapeHTML(book.year || 'Книга')}</span>
-              <div style="display:flex;align-items:center;gap:8px;">
+              <div style="display:flex;align-items:center;gap:10px;">
                 ${bookBookmarksCount > 0 ? `<span style="font-size:12px;color:var(--accent-color);font-weight:600;">📁 ${bookBookmarksCount}</span>` : ''}
-                <button onclick="deleteCustomBook(event, '${book.id}')" style="color:var(--text-secondary);padding:4px 6px;font-size:12px;" title="Видалити книгу">✕</button>
+                <button onclick="deleteCustomBook(event, '${book.id}')" style="color:var(--text-secondary);padding:4px 6px;font-size:13px;" title="Видалити">✕</button>
               </div>
             </div>
             <h3 class="book-title font-serif">${escapeHTML(book.title)}</h3>
             <p class="book-subtitle">
-              ${escapeHTML(book.author)} • ${isSingleMode ? 'Повна книга (одне полотно)' : `${stats.completedChapters} з ${totalChapters} ${getChapterWord(totalChapters)} пройдено`}
+              ${escapeHTML(book.author)} • ${isSingleMode ? 'Повна книга' : `${stats.completedChapters} з ${totalChapters} ${getChapterWord(totalChapters)}`}
             </p>
             <p class="book-desc">${escapeHTML(book.description || '')}</p>
           </div>
@@ -766,10 +1037,10 @@
           <div class="book-footer">
             <div class="book-meta-row">
               <button onclick="openTocModalForBook(event, '${book.id}')" style="color:var(--accent-color);font-size:12px;font-weight:600;padding:0;">
-                ${isSingleMode ? '🔍 Пошук по книзі' : `📑 Каталог (${totalChapters})`}
+                ${isSingleMode ? '🔍 Пошук' : `📑 Зміст (${totalChapters})`}
               </button>
               <span style="color:${stats.overallPercent > 0 ? 'var(--accent-color)' : 'inherit'};font-weight:600;">
-                ${stats.overallPercent > 0 ? `Прогрес: ${stats.overallPercent}%` : 'Не розпочато'}
+                ${stats.overallPercent}%
               </span>
             </div>
             <div class="progress-track"><div class="progress-fill" style="width:${stats.overallPercent}%;"></div></div>
@@ -785,6 +1056,7 @@
       return 'розділів';
     }
 
+    /* Reader Logic */
     function openBook(bookId, targetChapterIndex = null, targetParagraphIndex = null) {
       const book = getAllBooks().find(b => b.id === bookId);
       if (!book) return;
@@ -805,6 +1077,7 @@
         renderChapterContent(savedChapterPercent, savedParagraphIdx > 0 ? savedParagraphIdx : null, false);
       }
       setFocusMode(true);
+      syncWakeLock();
     }
 
     function renderChapterContent(restoreScrollPercent = 0, targetParagraphIndex = null, shouldFlashHighlight = false) {
@@ -815,8 +1088,8 @@
       document.getElementById('reader-author').textContent = book.author;
       document.getElementById('reader-book-title').textContent = isSingleMode ? book.title : chapter.title;
       document.getElementById('reader-chapter-indicator').textContent = isSingleMode
-        ? 'Повна книга • Одне полотно'
-        : `${book.title} • Розділ ${state.currentChapterIndex + 1} з ${book.chapters.length}`;
+        ? 'Повна книга'
+        : `${book.title} • ${state.currentChapterIndex + 1} / ${book.chapters.length}`;
       document.getElementById('footer-chapter-name').textContent = isSingleMode ? book.title : `${book.title} — ${chapter.title}`;
 
       const wordCount = chapter.paragraphs.join(' ').split(/\s+/).length;
@@ -881,6 +1154,7 @@
     function exitReader() {
       updateScrollProgress();
       state.currentBookId = null;
+      syncWakeLock();
       document.getElementById('settings-panel').classList.add('hidden');
       document.getElementById('reader-view').classList.add('hidden');
       document.getElementById('library-view').classList.remove('hidden');
@@ -943,8 +1217,15 @@
 
     window.addEventListener('scroll', () => { if (state.currentBookId) updateScrollProgress(); }, { passive: true });
     window.addEventListener('pagehide', () => { if (state.currentBookId) updateScrollProgress(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && state.currentBookId) updateScrollProgress(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (state.currentBookId) updateScrollProgress();
+      } else {
+        syncWakeLock();
+      }
+    });
 
+    /* Text Selection & Bookmarks Folders */
     document.addEventListener('selectionchange', () => {
       if (!state.currentBookId) return;
       const selection = window.getSelection();
@@ -957,7 +1238,7 @@
           state.selectedRangeText = text;
           state.selectedParagraphIndex = Number(pEl.dataset.pIdx);
           const rect = selection.getRangeAt(0).getBoundingClientRect();
-          btn.style.top = `${Math.max(20, rect.top - 44)}px`;
+          btn.style.top = `${Math.max(20, rect.top - 46)}px`;
           btn.style.left = `${Math.min(window.innerWidth - 85, Math.max(85, rect.left + rect.width / 2))}px`;
           btn.classList.remove('hidden');
           return;
@@ -1123,7 +1404,7 @@
           : state.bookmarks.filter(b => (b.folder || DEFAULT_FOLDERS[0]) === folder).length;
         return `
           <button class="folder-chip ${state.activeFolderFilter === folder ? 'active' : ''}" onclick="setFolderFilterByIndex(${idx})">
-            ${folder === 'Усі' ? 'Усі фрази' : '📁 ' + escapeHTML(folder)} (${count})
+            ${folder === 'Усі' ? 'Усі' : '📁 ' + escapeHTML(folder)} (${count})
           </button>
         `;
       }).join('');
@@ -1135,10 +1416,8 @@
 
       if (visibleBookmarks.length === 0) {
         container.innerHTML = `
-          <div style="text-align:center;padding:40px 16px;color:var(--text-secondary);">
-            <div style="font-size:28px;margin-bottom:8px;">📁</div>
-            <strong style="color:var(--text-primary);font-size:14px;">У цій папці поки порожньо</strong>
-            <p style="font-size:12px;margin-top:6px;">Виділіть будь-яку фразу під час читання та збережіть її у вибрану папку.</p>
+          <div style="text-align:center;padding:44px 16px;color:var(--text-secondary);font-size:13px;">
+            У цій папці порожньо
           </div>
         `;
         return;
@@ -1148,19 +1427,20 @@
         <div class="bookmark-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div>
-              <span class="pill-tag" style="margin-bottom:5px;">📁 ${escapeHTML(bm.folder || DEFAULT_FOLDERS[0])}</span>
+              <span class="pill-tag" style="margin-bottom:6px;">📁 ${escapeHTML(bm.folder || DEFAULT_FOLDERS[0])}</span>
               <div style="font-size:12px;font-weight:700;color:var(--accent-color);">${escapeHTML(bm.bookTitle)}</div>
               <div style="font-size:11px;color:var(--text-secondary);">${escapeHTML(bm.chapterTitle)} • ${bm.date}</div>
             </div>
-            <button onclick="deleteBookmark('${bm.id}')" style="color:var(--text-secondary);padding:2px 6px;font-size:12px;" title="Видалити фразу">✕</button>
+            <button onclick="deleteBookmark('${bm.id}')" style="color:var(--text-secondary);padding:2px 6px;font-size:13px;" title="Видалити">✕</button>
           </div>
           <blockquote class="bookmark-quote font-serif" onclick="goToBookmark('${bm.id}')">«${escapeHTML(bm.quote)}»</blockquote>
           ${bm.note ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:6px;">📝 ${escapeHTML(bm.note)}</div>` : ''}
-          <button onclick="goToBookmark('${bm.id}')" style="color:var(--accent-color);font-size:12px;font-weight:600;margin-top:8px;padding:0;">Перейти в книгу →</button>
+          <button onclick="goToBookmark('${bm.id}')" style="color:var(--accent-color);font-size:12px;font-weight:600;margin-top:10px;padding:0;">Відкрити →</button>
         </div>
       `).join('');
     }
 
+    /* Book Parsers (FB2 / EPUB / TXT) */
     function decodeTextSmart(arrayBuffer) {
       const bytes = new Uint8Array(arrayBuffer);
       if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) return new TextDecoder('utf-8').decode(bytes);
@@ -1348,7 +1628,7 @@
         else if (lowerName.endsWith('.epub')) parsed = await parseEPUB(buffer, file.name);
         else {
           const text = decodeTextSmart(buffer), cleanName = file.name.replace(/\.txt$/i, '');
-          parsed = { title: cleanName, author: 'Особиста бібліотека', format: 'TXT', chapters: splitPlainTextIntoChapters(text, cleanName) };
+          parsed = { title: cleanName, author: 'Бібліотека', format: 'TXT', chapters: splitPlainTextIntoChapters(text, cleanName) };
         }
         state.pendingParsedBook = parsed;
         document.getElementById('custom-title-input').value = parsed.title;
@@ -1374,7 +1654,7 @@
 
     async function addCustomBook() {
       const title = document.getElementById('custom-title-input').value.trim();
-      const author = document.getElementById('custom-author-input').value.trim() || 'Особиста бібліотека';
+      const author = document.getElementById('custom-author-input').value.trim() || 'Бібліотека';
       const rawContent = document.getElementById('custom-content-input').value.trim();
       if (!title) return;
 
@@ -1417,6 +1697,7 @@
 
     function toggleSettingsPanel() { document.getElementById('settings-panel').classList.toggle('hidden'); }
 
+    /* TOC & Search */
     function openTocModalForBook(event, bookId) {
       event.stopPropagation();
       state.tocTargetBookId = bookId;
@@ -1424,10 +1705,10 @@
       if (!book) return;
       const stats = getBookProgressStats(book);
       const isSingleMode = book.isSingleMode || book.chapters.length === 1;
-      document.getElementById('toc-modal-title').textContent = isSingleMode ? 'Пошук по книзі' : 'Каталог розділів';
+      document.getElementById('toc-modal-title').textContent = isSingleMode ? 'Пошук' : 'Зміст';
       document.getElementById('toc-subtitle').textContent = isSingleMode
-        ? `${book.title} • Прогрес: ${stats.overallPercent}%`
-        : `${book.title} • Пройдено ${stats.completedChapters} з ${book.chapters.length} (${stats.overallPercent}%)`;
+        ? `${book.title} • ${stats.overallPercent}%`
+        : `${book.title} • ${stats.completedChapters} з ${book.chapters.length} (${stats.overallPercent}%)`;
       document.getElementById('toc-search-input').value = '';
       renderTocItems(book, '');
       openModal('toc-modal');
@@ -1466,7 +1747,7 @@
               <button class="toc-item ${isCurrent ? 'active' : ''}" onclick="selectChapterFromToc('${book.id}', ${idx})">
                 <div class="toc-item-top">
                   <span class="toc-item-title">${idx + 1}. ${escapeHTML(ch.title)}</span>
-                  <span class="toc-item-status ${isDone ? 'done' : ''}">${isDone ? '✓ Прочитано' : chPercent + '%'}</span>
+                  <span class="toc-item-status ${isDone ? 'done' : ''}">${isDone ? '✓' : chPercent + '%'}</span>
                 </div>
                 <div class="progress-track" style="height:4px;">
                   <div class="progress-fill" style="width:${chPercent}%;"></div>
@@ -1476,7 +1757,7 @@
           }).join('');
         }
       } else if (query.length < 3) {
-        html += `<div style="font-size:13px;color:var(--text-secondary);text-align:center;padding:24px;">Введи від 3 літер, щоб знайти потрібну фразу у повній книзі.</div>`;
+        html += `<div style="font-size:13px;color:var(--text-secondary);text-align:center;padding:24px;">Введіть від 3 символів для пошуку</div>`;
       }
 
       if (query.length >= 3) {
@@ -1490,7 +1771,7 @@
         });
 
         if (textMatches.length > 0) {
-          html += `<div style="font-size:11px;font-weight:700;color:var(--accent-color);margin:12px 0 8px;text-transform:uppercase;">Збіги в тексті (${textMatches.length})</div>`;
+          html += `<div style="font-size:11px;font-weight:700;color:var(--accent-color);margin:14px 0 8px;text-transform:uppercase;">Збіги (${textMatches.length})</div>`;
           html += textMatches.map(m => `
             <div class="bookmark-card" style="cursor:pointer;" onclick="jumpToSearchMatch('${book.id}', ${m.chIdx}, ${m.pIdx})">
               <div style="font-size:11px;color:var(--accent-color);font-weight:600;margin-bottom:4px;">${escapeHTML(m.chTitle)}</div>
@@ -1530,7 +1811,7 @@
         const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F0F12"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="Georgia,serif" font-size="240" font-weight="bold">Т</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
         const manifest = {
-          name: 'Тиша & Текст — Читалка', short_name: 'Тиша & Текст', start_url: '.', display: 'standalone',
+          name: 'Тиша & Текст', short_name: 'Тиша & Текст', start_url: '.', display: 'standalone',
           background_color: '#0F0F12', theme_color: '#0F0F12',
           icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
         };
