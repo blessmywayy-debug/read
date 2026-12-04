@@ -990,16 +990,18 @@
       if (!state.folders.includes(state.selectedModalFolder)) {
         state.selectedModalFolder = state.folders[0] || DEFAULT_FOLDERS[0];
       }
-      picker.innerHTML = state.folders.map(folder => `
-        <button type="button" class="folder-pick-pill ${folder === state.selectedModalFolder ? 'active' : ''}" onclick="selectModalFolder('${escapeHTML(folder)}')">
+      picker.innerHTML = state.folders.map((folder, idx) => `
+        <button type="button" class="folder-pick-pill ${folder === state.selectedModalFolder ? 'active' : ''}" onclick="selectModalFolderByIndex(${idx})">
           📁 ${escapeHTML(folder)}
         </button>
       `).join('');
     }
 
-    function selectModalFolder(folderName) {
-      state.selectedModalFolder = folderName;
-      renderModalFolderPicker();
+    function selectModalFolderByIndex(idx) {
+      if (state.folders[idx]) {
+        state.selectedModalFolder = state.folders[idx];
+        renderModalFolderPicker();
+      }
     }
 
     function createFolderInModal() {
@@ -1028,9 +1030,12 @@
       renderBookmarksList();
     }
 
-    function setFolderFilter(folderName) {
-      state.activeFolderFilter = folderName;
-      renderBookmarksList();
+    function setFolderFilterByIndex(idx) {
+      const allFilters = ['Усі', ...state.folders];
+      if (allFilters[idx]) {
+        state.activeFolderFilter = allFilters[idx];
+        renderBookmarksList();
+      }
     }
 
     function openAddBookmarkModal(prefillQuote = null, prefillParagraphIdx = null) {
@@ -1112,12 +1117,12 @@
       const chipsBar = document.getElementById('folder-filter-chips');
       const allFilters = ['Усі', ...state.folders];
 
-      chipsBar.innerHTML = allFilters.map(folder => {
+      chipsBar.innerHTML = allFilters.map((folder, idx) => {
         const count = folder === 'Усі'
           ? state.bookmarks.length
           : state.bookmarks.filter(b => (b.folder || DEFAULT_FOLDERS[0]) === folder).length;
         return `
-          <button class="folder-chip ${state.activeFolderFilter === folder ? 'active' : ''}" onclick="setFolderFilter('${escapeHTML(folder)}')">
+          <button class="folder-chip ${state.activeFolderFilter === folder ? 'active' : ''}" onclick="setFolderFilterByIndex(${idx})">
             ${folder === 'Усі' ? 'Усі фрази' : '📁 ' + escapeHTML(folder)} (${count})
           </button>
         `;
