@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Тиша & Текст">
+  <meta name="apple-mobile-web-app-title" content="Читалка">
   <link rel="manifest" id="pwa-manifest-link">
-  <title>Тиша &amp; Текст</title>
+  <title>Читалка</title>
 
   <style>
     :root,
@@ -82,34 +82,35 @@
     button:disabled { opacity: 0.35; cursor: not-allowed; }
     svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* Header */
+    /* Centered Library Header */
     .lib-header {
       position: sticky; top: 0; z-index: 20; background: var(--bg-glass);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-color);
-      padding-top: max(12px, env(safe-area-inset-top, 12px));
+      padding-top: max(14px, env(safe-area-inset-top, 14px));
     }
     .lib-header-inner {
-      max-width: 900px; margin: 0 auto; padding: 10px 20px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      max-width: 900px; margin: 0 auto; padding: 10px 20px 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; text-align: center;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 11px; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft);
       color: var(--accent-color); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+    .header-actions { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .btn-secondary {
       background: var(--bg-secondary); border: 1px solid var(--border-color);
-      padding: 10px 15px; font-size: 13px; font-weight: 500; min-height: 42px;
+      padding: 10px 16px; font-size: 13px; font-weight: 500; min-height: 42px;
     }
     .btn-secondary.silence-on {
       border-color: var(--accent-color); background: var(--accent-soft); color: var(--accent-color); font-weight: 600;
     }
     .btn-primary {
       background: var(--accent-color); color: var(--accent-contrast);
-      padding: 10px 16px; font-size: 13px; font-weight: 600; min-height: 42px;
+      padding: 10px 18px; font-size: 13px; font-weight: 600; min-height: 42px;
     }
     .badge-count {
       background: var(--accent-soft); color: var(--accent-color);
@@ -119,7 +120,7 @@
     /* Main Library */
     .lib-main {
       max-width: 900px; margin: 0 auto;
-      padding: 28px 20px calc(48px + env(safe-area-inset-bottom, 20px));
+      padding: 28px 20px calc(52px + env(safe-area-inset-bottom, 20px));
     }
     .section-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -157,9 +158,10 @@
     .progress-track { width: 100%; height: 5px; border-radius: 999px; background: var(--bg-secondary); overflow: hidden; }
     .progress-fill { height: 100%; border-radius: 999px; background: var(--accent-color); transition: width 0.25s ease; }
 
+    .add-more-wrap { display: flex; justify-content: center; margin-top: 26px; }
     .empty-library-card {
       background: var(--bg-elevated); border: 1px dashed var(--border-color);
-      border-radius: 22px; padding: 52px 24px; text-align: center;
+      border-radius: 22px; padding: 56px 24px; text-align: center;
     }
 
     /* Silence Mode Modal UI */
@@ -304,19 +306,25 @@
     .text-input:focus, .text-area:focus { border-color: var(--accent-color); }
     .upload-dropzone {
       display: block; border: 2px dashed var(--border-color); background: var(--bg-secondary);
-      border-radius: 18px; padding: 22px 16px; text-align: center; cursor: pointer; margin-bottom: 18px;
+      border-radius: 18px; padding: 24px 16px; text-align: center; cursor: pointer; margin-bottom: 18px;
+      transition: border-color 0.2s ease;
     }
     .upload-dropzone:hover { border-color: var(--accent-color); }
 
     .mode-switch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
     .mode-choice-btn {
-      flex-direction: column; align-items: flex-start; text-align: left; padding: 12px 14px;
+      flex-direction: column; align-items: flex-start; text-align: left; padding: 13px 14px;
       border-radius: 15px; background: var(--bg-secondary); border: 1px solid var(--border-color); gap: 4px;
     }
     .mode-choice-btn.active { border-color: var(--accent-color); background: var(--accent-soft); }
     .mode-choice-title { font-size: 13px; font-weight: 600; }
     .mode-choice-btn.active .mode-choice-title { color: var(--accent-color); }
     .mode-choice-sub { font-size: 11px; color: var(--text-secondary); line-height: 1.35; }
+
+    .detected-book-card {
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px;
+    }
 
     .folder-chips-bar { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; border-bottom: 1px solid var(--border-color); scrollbar-width: none; flex-shrink: 0; }
     .folder-chips-bar::-webkit-scrollbar { display: none; }
@@ -354,7 +362,7 @@
           <div class="brand-icon" aria-hidden="true">
             <svg class="ico" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
           </div>
-          <h1 class="brand-title">Тиша &amp; Текст</h1>
+          <h1 class="brand-title">Читалка</h1>
         </div>
 
         <div class="header-actions">
@@ -367,11 +375,6 @@
             <svg class="ico" style="color:var(--accent-color)" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             <span>Папки</span>
             <span id="lib-bookmarks-count" class="badge-count">0</span>
-          </button>
-
-          <button class="btn-primary" onclick="openModal('add-book-modal')">
-            <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>Книга</span>
           </button>
         </div>
       </div>
@@ -390,9 +393,15 @@
 
       <div id="custom-books-grid" class="books-grid"></div>
 
+      <div id="add-more-books-bar" class="add-more-wrap hidden">
+        <button class="btn-primary" onclick="openModal('add-book-modal')">
+          + Додати книгу
+        </button>
+      </div>
+
       <div id="empty-library-state" class="empty-library-card hidden">
         <div style="font-size:34px;margin-bottom:12px;">📚</div>
-        <h3 style="margin:0 0 16px;font-size:17px;font-weight:600;">Бібліотека порожня</h3>
+        <h3 style="margin:0 0 18px;font-size:17px;font-weight:600;">Бібліотека порожня</h3>
         <button class="btn-primary" onclick="openModal('add-book-modal')">
           + Додати книгу
         </button>
@@ -634,7 +643,7 @@
     </div>
   </div>
 
-  <!-- ADD BOOK MODAL -->
+  <!-- ADD BOOK MODAL (AUTO METADATA + FORMATS) -->
   <div id="add-book-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('add-book-modal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -644,56 +653,49 @@
 
       <div class="modal-scroll-body">
         <label class="upload-dropzone">
-          <div style="font-weight:600;font-size:14px;margin-bottom:4px;">Обрати файл</div>
-          <div style="font-size:12px;color:var(--text-secondary);">.FB2, .EPUB або .TXT</div>
-          <input type="file" id="book-file-input" accept=".fb2,.epub,.txt,application/epub+zip,text/plain,text/xml" onchange="handleBookFileUpload(event)" class="hidden">
+          <div style="font-weight:600;font-size:15px;margin-bottom:5px;">Обрати файл</div>
+          <div style="font-size:12px;color:var(--text-secondary);">DOCX, HTML, EPUB, MOBI, PDF, FB2, TXT</div>
+          <input type="file" id="book-file-input" accept=".docx,.html,.htm,.epub,.mobi,.prc,.azw,.pdf,.fb2,.txt,.zip,application/epub+zip,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/html,text/plain,text/xml" onchange="handleBookFileUpload(event)" class="hidden">
         </label>
 
         <div id="file-parse-status" class="info-box hidden" style="color:var(--accent-color);font-weight:500;"></div>
 
         <label class="field-label">Формат відображення</label>
         <div class="mode-switch-grid">
-          <button type="button" class="mode-choice-btn active" data-split-mode="chapters" onclick="setAddBookSplitMode('chapters')">
-            <span class="mode-choice-title">📑 По розділах</span>
-            <span class="mode-choice-sub">Окремі глави і каталог</span>
-          </button>
-          <button type="button" class="mode-choice-btn" data-split-mode="single" onclick="setAddBookSplitMode('single')">
+          <button type="button" class="mode-choice-btn active" data-split-mode="single" onclick="setAddBookSplitMode('single')">
             <span class="mode-choice-title">📜 Повною книгою</span>
             <span class="mode-choice-sub">Єдине суцільне полотно</span>
           </button>
+          <button type="button" class="mode-choice-btn" data-split-mode="chapters" onclick="setAddBookSplitMode('chapters')">
+            <span class="mode-choice-title">📑 По розділах</span>
+            <span class="mode-choice-sub">Розбиття на глави і каталог</span>
+          </button>
         </div>
 
-        <label class="field-label">Назва</label>
-        <input type="text" id="custom-title-input" class="text-input" style="margin-bottom:12px;" placeholder="Назва книги...">
-
-        <label class="field-label">Автор</label>
-        <input type="text" id="custom-author-input" class="text-input" style="margin-bottom:12px;" placeholder="Автор...">
-
-        <div id="parsed-chapters-badge" class="info-box hidden" style="display:flex;justify-content:space-between;">
-          <span>Структура:</span>
-          <strong id="parsed-chapters-count" style="color:var(--accent-color);">0</strong>
-        </div>
-
-        <div id="manual-text-wrapper">
-          <label class="field-label">Або вставте текст</label>
-          <textarea id="custom-content-input" rows="4" class="text-area font-serif" placeholder="Текст..."></textarea>
+        <div id="detected-book-preview" class="detected-book-card hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span id="detected-format-tag" class="pill-tag">EPUB</span>
+            <strong id="parsed-chapters-count" style="font-size:12px;color:var(--accent-color);">Повна книга</strong>
+          </div>
+          <div id="detected-title-text" class="font-serif" style="font-size:17px;font-weight:600;margin-top:4px;line-height:1.3;"></div>
+          <div id="detected-author-text" style="font-size:13px;color:var(--text-secondary);"></div>
         </div>
       </div>
 
       <div class="modal-footer-btns">
         <button class="btn-secondary" onclick="resetAddBookModal(); closeModal('add-book-modal')">Скасувати</button>
-        <button class="btn-primary" onclick="addCustomBook()">Зберегти</button>
+        <button id="save-book-submit-btn" class="btn-primary" onclick="addCustomBook()" disabled>Зберегти</button>
       </div>
     </div>
   </div>
 
   <script>
     const STORAGE_KEYS = {
-      SETTINGS: 'silence_reader_settings_v4',
-      PROGRESS: 'silence_reader_progress_v4',
-      BOOKMARKS: 'silence_reader_bookmarks_v4',
-      FOLDERS: 'silence_reader_folders_v2',
-      SILENCE: 'silence_reader_silence_v1'
+      SETTINGS: 'silence_reader_settings_v5',
+      PROGRESS: 'silence_reader_progress_v5',
+      BOOKMARKS: 'silence_reader_bookmarks_v5',
+      FOLDERS: 'silence_reader_folders_v3',
+      SILENCE: 'silence_reader_silence_v2'
     };
 
     const DEFAULT_FOLDERS = ['Улюблені фрази', 'Думки та ідеї', 'Мотивація'];
@@ -722,7 +724,7 @@
       selectedModalFolder: DEFAULT_FOLDERS[0],
       customBooks: [],
       pendingParsedBook: null,
-      addBookSplitMode: 'chapters',
+      addBookSplitMode: 'single',
       currentBookId: null,
       tocTargetBookId: null,
       currentChapterIndex: 0,
@@ -998,13 +1000,16 @@
     function renderLibrary() {
       const customGrid = document.getElementById('custom-books-grid');
       const emptyState = document.getElementById('empty-library-state');
+      const addMoreBar = document.getElementById('add-more-books-bar');
 
       if (state.customBooks.length > 0) {
         emptyState.classList.add('hidden');
         customGrid.classList.remove('hidden');
+        addMoreBar.classList.remove('hidden');
         customGrid.innerHTML = state.customBooks.map(book => createBookCardHTML(book)).join('');
       } else {
         customGrid.classList.add('hidden');
+        addMoreBar.classList.add('hidden');
         emptyState.classList.remove('hidden');
       }
       updateBookmarksCounter();
@@ -1440,35 +1445,66 @@
       `).join('');
     }
 
-    /* Book Parsers (FB2 / EPUB / TXT) */
+    /* =========================================================================
+       UNIVERSAL FORMAT PARSERS (DOCX, HTML, EPUB, MOBI, PDF, FB2, TXT)
+       ========================================================================= */
     function decodeTextSmart(arrayBuffer) {
       const bytes = new Uint8Array(arrayBuffer);
       if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) return new TextDecoder('utf-8').decode(bytes);
-      const headAscii = new TextDecoder('ascii', { fatal: false }).decode(bytes.slice(0, 512));
-      if (/encoding=["']windows-1251["']/i.test(headAscii) || /charset=windows-1251/i.test(headAscii)) return new TextDecoder('windows-1251').decode(bytes);
-      try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (e) { return new TextDecoder('windows-1251').decode(bytes); }
+      const headAscii = new TextDecoder('ascii', { fatal: false }).decode(bytes.slice(0, 1024));
+      if (/encoding=["']windows-1251["']/i.test(headAscii) || /charset=["']?windows-1251/i.test(headAscii)) {
+        return new TextDecoder('windows-1251').decode(bytes);
+      }
+      try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      } catch (e) {
+        return new TextDecoder('windows-1251').decode(bytes);
+      }
     }
+
+    function parseFilenameMeta(fileName) {
+      const base = fileName.replace(/\.(fb2\.zip|fb2|epub|docx|html|htm|mobi|prc|azw|pdf|txt|zip)$/i, '').replace(/_/g, ' ').trim();
+      const dashParts = base.split(/\s+[-—–]\s+/);
+      if (dashParts.length >= 2) {
+        return { author: dashParts[0].trim(), title: dashParts.slice(1).join(' — ').trim() };
+      }
+      return { author: 'Бібліотека', title: base || 'Книга' };
+    }
+
+    const CHAPTER_HEADING_REGEX = /^(частина|розділ|глава|книга|том|пролог|епілог|передмова|післямова|афоризм|ді[яї]|сцена|пісня|лист|запис|part|chapter|book|act|scene)\b.*$|^[IVXLCDM]+\.?\s*$|^\d{1,3}\.\s+[А-ЯІЇЄҐA-Z].*$/;
 
     function splitPlainTextIntoChapters(rawText, fallbackTitle) {
       const lines = rawText.replace(/\r\n/g, '\n').split('\n');
-      const chapterHeadingRegex = /^(частина|розділ|глава|книга|том|пролог|епілог|передмова|післямова|афоризм|part|chapter|book)\b.*$|^[IVXLCDM]+\.?\s*$/i;
       const chapters = [];
-      let currentTitle = fallbackTitle || 'Частина 1', currentParagraphs = [], currentWordCount = 0;
+      let currentTitle = fallbackTitle || 'Частина 1';
+      let currentParagraphs = [];
+      let currentWordCount = 0;
 
       const pushChapter = () => {
-        if (currentParagraphs.length > 0) { chapters.push({ title: currentTitle, paragraphs: currentParagraphs }); currentParagraphs = []; currentWordCount = 0; }
+        if (currentParagraphs.length > 0) {
+          chapters.push({ title: currentTitle, paragraphs: currentParagraphs });
+          currentParagraphs = [];
+          currentWordCount = 0;
+        }
       };
 
       for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line) continue;
-        if (line.length < 95 && chapterHeadingRegex.test(line) && currentParagraphs.length > 2) { pushChapter(); currentTitle = line; continue; }
+        if (line.length < 100 && CHAPTER_HEADING_REGEX.test(line) && currentParagraphs.length > 1) {
+          pushChapter();
+          currentTitle = line;
+          continue;
+        }
         currentParagraphs.push(line);
         currentWordCount += line.split(/\s+/).length;
-        if (currentWordCount >= 3000) { pushChapter(); currentTitle = `Частина ${chapters.length + 1}`; }
+        if (currentWordCount >= 2800) {
+          pushChapter();
+          currentTitle = `Частина ${chapters.length + 1}`;
+        }
       }
       pushChapter();
-      return chapters.length > 0 ? chapters : [{ title: fallbackTitle, paragraphs: ['Порожній текст'] }];
+      return chapters.length > 0 ? chapters : [{ title: fallbackTitle || 'Текст', paragraphs: ['Порожній документ'] }];
     }
 
     function mergeChaptersIntoSingle(chapters, bookTitle) {
@@ -1482,28 +1518,93 @@
       return [{ title: bookTitle, paragraphs: allParagraphs }];
     }
 
-    function parseFB2(arrayBuffer, fileName) {
-      const xmlText = decodeTextSmart(arrayBuffer);
+    /* Native ZIP Reader */
+    async function extractZipEntriesNative(arrayBuffer) {
+      const view = new DataView(arrayBuffer), bytes = new Uint8Array(arrayBuffer);
+      let eocdOffset = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; }
+      }
+      if (eocdOffset === -1) throw new Error('Некоректний ZIP архів');
+
+      const totalEntries = view.getUint16(eocdOffset + 10, true);
+      let cdOffset = view.getUint32(eocdOffset + 16, true);
+      const decoder = new TextDecoder('utf-8'), entries = {};
+
+      for (let i = 0; i < totalEntries; i++) {
+        if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
+        const method = view.getUint16(cdOffset + 10, true);
+        const compressedSize = view.getUint32(cdOffset + 20, true);
+        const fileNameLen = view.getUint16(cdOffset + 28, true);
+        const extraLen = view.getUint16(cdOffset + 30, true);
+        const commentLen = view.getUint16(cdOffset + 32, true);
+        const localHeaderOffset = view.getUint32(cdOffset + 42, true);
+        const rawName = decoder.decode(bytes.slice(cdOffset + 46, cdOffset + 46 + fileNameLen));
+        cdOffset += 46 + fileNameLen + extraLen + commentLen;
+        if (rawName.endsWith('/')) continue;
+
+        const localNameLen = view.getUint16(localHeaderOffset + 26, true);
+        const localExtraLen = view.getUint16(localHeaderOffset + 28, true);
+        const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
+        entries[rawName] = { method, compressedData: bytes.slice(dataStart, dataStart + compressedSize) };
+      }
+
+      async function getEntryBuffer(path) {
+        const cleanPath = path.replace(/^\.?\//, '');
+        const entry = entries[cleanPath] || Object.entries(entries).find(([k]) => k.endsWith(cleanPath))?.[1];
+        if (!entry) return null;
+        if (entry.method === 0) return entry.compressedData.buffer.slice(entry.compressedData.byteOffset, entry.compressedData.byteOffset + entry.compressedData.byteLength);
+        if (entry.method === 8) {
+          if (typeof DecompressionStream === 'undefined') throw new Error('Браузер не підтримує DecompressionStream');
+          const ds = new DecompressionStream('deflate-raw'), writer = ds.writable.getWriter();
+          writer.write(entry.compressedData); writer.close();
+          return await new Response(ds.readable).arrayBuffer();
+        }
+        return null;
+      }
+
+      return {
+        names: Object.keys(entries),
+        getBuffer: getEntryBuffer,
+        async readText(path) {
+          const buf = await getEntryBuffer(path);
+          return buf ? decodeTextSmart(buf) : null;
+        }
+      };
+    }
+
+    /* 1. FB2 Parser */
+    function parseFB2FromXml(xmlText, fileName) {
+      const fallback = parseFilenameMeta(fileName);
       const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
-      const title = doc.querySelector('description > title-info > book-title')?.textContent.trim() || fileName.replace(/\.fb2$/i, '');
+      const title = doc.querySelector('description > title-info > book-title')?.textContent.trim() || fallback.title;
       const fn = doc.querySelector('description > title-info > author > first-name')?.textContent.trim();
       const ln = doc.querySelector('description > title-info > author > last-name')?.textContent.trim();
-      const author = [fn, ln].filter(Boolean).join(' ') || 'Невідомий автор';
+      const author = [fn, ln].filter(Boolean).join(' ') || fallback.author;
       const bodies = Array.from(doc.querySelectorAll('body'));
       const mainBody = bodies.find(b => !b.getAttribute('name')) || bodies[0];
       const chapters = [];
 
       function extractSection(sectionEl, fallbackName) {
         const titleEl = sectionEl.querySelector(':scope > title');
-        const secTitle = titleEl ? Array.from(titleEl.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean).join(' — ') || titleEl.textContent.trim() : fallbackName;
+        const secTitle = titleEl
+          ? Array.from(titleEl.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean).join(' — ') || titleEl.textContent.trim()
+          : fallbackName;
         const childSections = Array.from(sectionEl.querySelectorAll(':scope > section'));
         const paragraphs = [];
 
         Array.from(sectionEl.children).forEach(child => {
           const tag = child.tagName.toLowerCase();
           if (tag === 'title' || tag === 'section') return;
-          if (tag === 'p' || tag === 'subtitle') { const t = child.textContent.trim(); if (t) paragraphs.push(t); }
-          else if (tag === 'epigraph' || tag === 'cite' || tag === 'poem') { child.querySelectorAll('p, v').forEach(p => { const t = p.textContent.trim(); if (t) paragraphs.push(t); }); }
+          if (tag === 'p' || tag === 'subtitle') {
+            const t = child.textContent.trim();
+            if (t) paragraphs.push(t);
+          } else if (tag === 'epigraph' || tag === 'cite' || tag === 'poem') {
+            child.querySelectorAll('p, v').forEach(p => {
+              const t = p.textContent.trim();
+              if (t) paragraphs.push(t);
+            });
+          }
         });
 
         if (paragraphs.length > 0) chapters.push({ title: secTitle || `Розділ ${chapters.length + 1}`, paragraphs });
@@ -1512,56 +1613,95 @@
 
       if (mainBody) {
         const topSections = Array.from(mainBody.querySelectorAll(':scope > section'));
-        if (topSections.length > 0) topSections.forEach((sec, idx) => extractSection(sec, `Розділ ${idx + 1}`));
-        else { const allP = Array.from(mainBody.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean); if (allP.length > 0) chapters.push({ title, paragraphs: allP }); }
+        if (topSections.length > 0) {
+          topSections.forEach((sec, idx) => extractSection(sec, `Розділ ${idx + 1}`));
+        } else {
+          const allP = Array.from(mainBody.querySelectorAll('p')).map(p => p.textContent.trim()).filter(Boolean);
+          if (allP.length > 0) return { title, author, format: 'FB2', chapters: splitPlainTextIntoChapters(allP.join('\n'), title) };
+        }
       }
-      return { title, author, format: 'FB2', chapters: chapters.length > 0 ? chapters : [{ title, paragraphs: ['Не вдалося розпізнати розділи у файлі FB2.'] }] };
+
+      if (chapters.length === 1 && chapters[0].paragraphs.length > 25) {
+        const reSplit = splitPlainTextIntoChapters(chapters[0].paragraphs.join('\n'), title);
+        if (reSplit.length > 1) return { title, author, format: 'FB2', chapters: reSplit };
+      }
+
+      return { title, author, format: 'FB2', chapters: chapters.length > 0 ? chapters : [{ title, paragraphs: ['Порожній FB2 файл.'] }] };
     }
 
-    async function extractZipEntriesNative(arrayBuffer) {
-      const view = new DataView(arrayBuffer), bytes = new Uint8Array(arrayBuffer);
-      let eocdOffset = -1;
-      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) { if (view.getUint32(i, true) === 0x06054b50) { eocdOffset = i; break; } }
-      if (eocdOffset === -1) throw new Error('Некоректний ZIP/EPUB архів');
+    function parseFB2(arrayBuffer, fileName) {
+      return parseFB2FromXml(decodeTextSmart(arrayBuffer), fileName);
+    }
 
-      const totalEntries = view.getUint16(eocdOffset + 10, true);
-      let cdOffset = view.getUint32(eocdOffset + 16, true);
-      const decoder = new TextDecoder('utf-8'), entries = {};
+    /* 2. HTML Parser (with Heading Chapter Splitter) */
+    function extractChaptersFromHtmlString(htmlString, defaultTitle) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlString, 'text/html');
+      doc.querySelectorAll('script, style, nav, header, footer, noscript').forEach(el => el.remove());
 
-      for (let i = 0; i < totalEntries; i++) {
-        if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
-        const method = view.getUint16(cdOffset + 10, true), compressedSize = view.getUint32(cdOffset + 20, true);
-        const fileNameLen = view.getUint16(cdOffset + 28, true), extraLen = view.getUint16(cdOffset + 30, true);
-        const commentLen = view.getUint16(cdOffset + 32, true), localHeaderOffset = view.getUint32(cdOffset + 42, true);
-        const rawName = decoder.decode(bytes.slice(cdOffset + 46, cdOffset + 46 + fileNameLen));
-        cdOffset += 46 + fileNameLen + extraLen + commentLen;
-        if (rawName.endsWith('/')) continue;
+      const metaTitle = doc.querySelector('meta[property="og:title"]')?.getAttribute('content') || doc.querySelector('title')?.textContent.trim();
+      const metaAuthor = doc.querySelector('meta[name="author"]')?.getAttribute('content')?.trim();
 
-        const localNameLen = view.getUint16(localHeaderOffset + 26, true), localExtraLen = view.getUint16(localHeaderOffset + 28, true);
-        const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
-        entries[rawName] = { method, compressedData: bytes.slice(dataStart, dataStart + compressedSize) };
+      const chapters = [];
+      let currentTitle = defaultTitle || metaTitle || 'Розділ 1';
+      let currentParagraphs = [];
+
+      const flush = () => {
+        if (currentParagraphs.length > 0) {
+          chapters.push({ title: currentTitle.slice(0, 120), paragraphs: currentParagraphs });
+          currentParagraphs = [];
+        }
+      };
+
+      const blocks = Array.from(doc.body?.querySelectorAll('h1, h2, h3, h4, p, blockquote, li, div') || []);
+      for (const el of blocks) {
+        const tag = el.tagName;
+        if (tag === 'DIV' && el.querySelector('p, h1, h2, h3, h4, div, blockquote')) continue;
+        if (el.parentElement && ['BLOCKQUOTE', 'LI', 'H1', 'H2', 'H3', 'H4'].includes(el.parentElement.tagName)) continue;
+
+        const clean = el.textContent.trim().replace(/\s+/g, ' ');
+        if (!clean) continue;
+
+        if (['H1', 'H2', 'H3'].includes(tag) && clean.length < 130) {
+          if (currentParagraphs.length > 0) flush();
+          currentTitle = clean;
+          continue;
+        }
+
+        if (clean.length < 95 && CHAPTER_HEADING_REGEX.test(clean) && currentParagraphs.length > 2) {
+          flush();
+          currentTitle = clean;
+          continue;
+        }
+
+        if (clean !== currentTitle) currentParagraphs.push(clean);
+      }
+      flush();
+
+      if (chapters.length === 1 && chapters[0].paragraphs.length > 30) {
+        const reSplit = splitPlainTextIntoChapters(chapters[0].paragraphs.join('\n'), chapters[0].title);
+        if (reSplit.length > 1) return { metaTitle, metaAuthor, chapters: reSplit };
       }
 
+      return { metaTitle, metaAuthor, chapters };
+    }
+
+    function parseHTML(arrayBuffer, fileName) {
+      const fallback = parseFilenameMeta(fileName);
+      const htmlText = decodeTextSmart(arrayBuffer);
+      const { metaTitle, metaAuthor, chapters } = extractChaptersFromHtmlString(htmlText, fallback.title);
+      const cleanTitle = (metaTitle && !/ukrlib/i.test(metaTitle)) ? metaTitle.split('—')[0].trim() : fallback.title;
       return {
-        async readText(path) {
-          const cleanPath = path.replace(/^\.?\//, '');
-          const entry = entries[cleanPath] || Object.entries(entries).find(([k]) => k.endsWith(cleanPath))?.[1];
-          if (!entry) return null;
-          let rawBytes;
-          if (entry.method === 0) rawBytes = entry.compressedData;
-          else if (entry.method === 8) {
-            if (typeof DecompressionStream === 'undefined') throw new Error('Браузер не підтримує DecompressionStream для EPUB');
-            const ds = new DecompressionStream('deflate-raw'), writer = ds.writable.getWriter();
-            writer.write(entry.compressedData); writer.close();
-            rawBytes = new Uint8Array(await new Response(ds.readable).arrayBuffer());
-          } else return null;
-          return decodeTextSmart(rawBytes.buffer);
-        }
+        title: cleanTitle || fallback.title,
+        author: metaAuthor || fallback.author,
+        format: 'HTML',
+        chapters: chapters.length > 0 ? chapters : [{ title: cleanTitle, paragraphs: ['Не вдалося розпізнати текст HTML.'] }]
       };
     }
 
-    async function parseEPUB(arrayBuffer, fileName) {
-      const zip = await extractZipEntriesNative(arrayBuffer);
+    /* 3. EPUB Parser (Multi-file + Internal Headings) */
+    async function parseEPUBFromZip(zip, fileName) {
+      const fallback = parseFilenameMeta(fileName);
       const containerXml = await zip.readText('META-INF/container.xml');
       if (!containerXml) throw new Error('Відсутній container.xml в EPUB');
 
@@ -1571,11 +1711,13 @@
 
       const opfDir = opfPath.includes('/') ? opfPath.substring(0, opfPath.lastIndexOf('/') + 1) : '';
       const opfDoc = parser.parseFromString(await zip.readText(opfPath), 'application/xml');
-      const title = (opfDoc.getElementsByTagNameNS('*', 'title')[0] || opfDoc.querySelector('title'))?.textContent.trim() || fileName.replace(/\.epub$/i, '');
-      const author = (opfDoc.getElementsByTagNameNS('*', 'creator')[0] || opfDoc.querySelector('creator'))?.textContent.trim() || 'Невідомий автор';
+      const title = (opfDoc.getElementsByTagNameNS('*', 'title')[0] || opfDoc.querySelector('title'))?.textContent.trim() || fallback.title;
+      const author = (opfDoc.getElementsByTagNameNS('*', 'creator')[0] || opfDoc.querySelector('creator'))?.textContent.trim() || fallback.author;
 
       const manifestMap = {};
-      opfDoc.querySelectorAll('manifest > item').forEach(item => { manifestMap[item.getAttribute('id')] = decodeURIComponent(item.getAttribute('href') || ''); });
+      opfDoc.querySelectorAll('manifest > item').forEach(item => {
+        manifestMap[item.getAttribute('id')] = decodeURIComponent(item.getAttribute('href') || '');
+      });
       const spineRefs = Array.from(opfDoc.querySelectorAll('spine > itemref')).map(ref => ref.getAttribute('idref'));
       const chapters = [];
 
@@ -1584,17 +1726,388 @@
         if (!href) continue;
         const xhtmlRaw = await zip.readText(opfDir + href) || await zip.readText(href);
         if (!xhtmlRaw) continue;
-        const htmlDoc = parser.parseFromString(xhtmlRaw, 'text/html');
-        const chTitle = htmlDoc.querySelector('h1, h2, h3, title')?.textContent.trim().replace(/\s+/g, ' ') || `Розділ ${chapters.length + 1}`;
-        const paragraphs = [];
-        Array.from(htmlDoc.body?.querySelectorAll('p, blockquote, li, h2, h3, h4') || []).forEach(el => {
-          if (el.parentElement && ['BLOCKQUOTE', 'LI'].includes(el.parentElement.tagName)) return;
-          const clean = el.textContent.trim().replace(/\s+/g, ' ');
-          if (clean && clean !== chTitle) paragraphs.push(clean);
+        const { chapters: subChapters } = extractChaptersFromHtmlString(xhtmlRaw, `Розділ ${chapters.length + 1}`);
+        subChapters.forEach(sc => {
+          if (sc.paragraphs.length > 0) chapters.push(sc);
         });
-        if (paragraphs.length > 0) chapters.push({ title: chTitle.slice(0, 110), paragraphs });
       }
-      return { title, author, format: 'EPUB', chapters: chapters.length > 0 ? chapters : [{ title, paragraphs: ['Не вдалося витягти текст розділів EPUB.'] }] };
+
+      return {
+        title,
+        author,
+        format: 'EPUB',
+        chapters: chapters.length > 0 ? chapters : [{ title, paragraphs: ['Не вдалося витягти розділи EPUB.'] }]
+      };
+    }
+
+    async function parseEPUB(arrayBuffer, fileName) {
+      const zip = await extractZipEntriesNative(arrayBuffer);
+      return await parseEPUBFromZip(zip, fileName);
+    }
+
+    /* 4. DOCX Parser (Native OpenXML ZIP reader) */
+    async function parseDOCXFromZip(zip, fileName) {
+      const fallback = parseFilenameMeta(fileName);
+      const docXml = await zip.readText('word/document.xml');
+      if (!docXml) throw new Error('Некоректний файл DOCX');
+
+      const parser = new DOMParser();
+      let title = fallback.title;
+      let author = fallback.author;
+
+      const coreXml = await zip.readText('docProps/core.xml');
+      if (coreXml) {
+        const coreDoc = parser.parseFromString(coreXml, 'application/xml');
+        const dcTitle = (coreDoc.getElementsByTagNameNS('*', 'title')[0] || coreDoc.querySelector('title'))?.textContent.trim();
+        const dcCreator = (coreDoc.getElementsByTagNameNS('*', 'creator')[0] || coreDoc.querySelector('creator'))?.textContent.trim();
+        if (dcTitle) title = dcTitle;
+        if (dcCreator) author = dcCreator;
+      }
+
+      const xmlDoc = parser.parseFromString(docXml, 'application/xml');
+      const pNodes = Array.from(xmlDoc.getElementsByTagNameNS('*', 'p'));
+      const chapters = [];
+      let currentTitle = title;
+      let currentParagraphs = [];
+
+      const flush = () => {
+        if (currentParagraphs.length > 0) {
+          chapters.push({ title: currentTitle.slice(0, 120), paragraphs: currentParagraphs });
+          currentParagraphs = [];
+        }
+      };
+
+      for (const p of pNodes) {
+        const textNodes = Array.from(p.getElementsByTagNameNS('*', 't'));
+        const text = textNodes.map(t => t.textContent).join('').trim();
+        if (!text) continue;
+
+        const pStyle = p.getElementsByTagNameNS('*', 'pStyle')[0]?.getAttribute('w:val') || p.getElementsByTagNameNS('*', 'pStyle')[0]?.getAttribute('val') || '';
+        const isHeadingStyle = /^(Heading[1-3]|Title|Subtitle|Заголовок)/i.test(pStyle);
+
+        if ((isHeadingStyle && text.length < 130) || (text.length < 95 && CHAPTER_HEADING_REGEX.test(text) && currentParagraphs.length > 1)) {
+          if (currentParagraphs.length > 0) flush();
+          currentTitle = text;
+          continue;
+        }
+        currentParagraphs.push(text);
+      }
+      flush();
+
+      if (chapters.length === 1 && chapters[0].paragraphs.length > 25) {
+        const reSplit = splitPlainTextIntoChapters(chapters[0].paragraphs.join('\n'), title);
+        if (reSplit.length > 1) return { title, author, format: 'DOCX', chapters: reSplit };
+      }
+
+      return {
+        title,
+        author,
+        format: 'DOCX',
+        chapters: chapters.length > 0 ? chapters : [{ title, paragraphs: ['Порожній документ DOCX.'] }]
+      };
+    }
+
+    async function parseDOCX(arrayBuffer, fileName) {
+      const zip = await extractZipEntriesNative(arrayBuffer);
+      return await parseDOCXFromZip(zip, fileName);
+    }
+
+    /* 5. MOBI / PRC Parser (Native PalmDOC LZ77 decompressor) */
+    function decompressPalmDOC(bytes) {
+      const out = [];
+      let i = 0;
+      while (i < bytes.length) {
+        const b = bytes[i++];
+        if (b === 0x00 || (b >= 0x09 && b <= 0x7F)) {
+          out.push(b);
+        } else if (b >= 0x01 && b <= 0x08) {
+          for (let j = 0; j < b && i < bytes.length; j++) out.push(bytes[i++]);
+        } else if (b >= 0x80 && b <= 0xBF) {
+          if (i >= bytes.length) break;
+          const b2 = bytes[i++];
+          const pair = ((b << 8) | b2) & 0x3FFF;
+          const distance = pair >> 3;
+          const length = (pair & 0x07) + 3;
+          for (let j = 0; j < length; j++) {
+            const srcIdx = out.length - distance;
+            out.push(srcIdx >= 0 ? out[srcIdx] : 0x20);
+          }
+        } else {
+          out.push(0x20);
+          out.push(b ^ 0x80);
+        }
+      }
+      return new Uint8Array(out);
+    }
+
+    function parseMOBI(arrayBuffer, fileName) {
+      const fallback = parseFilenameMeta(fileName);
+      const view = new DataView(arrayBuffer);
+      const bytes = new Uint8Array(arrayBuffer);
+      if (bytes.length < 86) throw new Error('Пошкоджений файл MOBI');
+
+      const pdbName = new TextDecoder('utf-8', { fatal: false }).decode(bytes.slice(0, 32)).replace(/\0.*$/, '').replace(/_/g, ' ').trim();
+      const numRecords = view.getUint16(76, false);
+      if (numRecords < 2) throw new Error('Порожній MOBI архів');
+
+      const offsets = [];
+      for (let r = 0; r < numRecords; r++) {
+        offsets.push(view.getUint32(78 + r * 8, false));
+      }
+      offsets.push(bytes.length);
+
+      const rec0Start = offsets[0];
+      const compression = view.getUint16(rec0Start, false);
+      const textRecordCount = view.getUint16(rec0Start + 8, false);
+      const mobiMagic = new TextDecoder('ascii').decode(bytes.slice(rec0Start + 16, rec0Start + 20));
+
+      let encoding = 65001;
+      let fullTitle = pdbName || fallback.title;
+
+      if (mobiMagic === 'MOBI') {
+        encoding = view.getUint32(rec0Start + 28, false);
+        const titleOff = view.getUint32(rec0Start + 84, false);
+        const titleLen = view.getUint32(rec0Start + 88, false);
+        if (titleLen > 0 && rec0Start + titleOff + titleLen <= offsets[1]) {
+          const decodedTitle = new TextDecoder(encoding === 1252 ? 'windows-1251' : 'utf-8', { fatal: false })
+            .decode(bytes.slice(rec0Start + titleOff, rec0Start + titleOff + titleLen)).trim();
+          if (decodedTitle) fullTitle = decodedTitle;
+        }
+      }
+
+      if (compression === 17480) {
+        throw new Error('Цей MOBI використовує стиснення Huff/CDIC. Завантажте книгу у форматі EPUB або FB2.');
+      }
+
+      const chunks = [];
+      const maxRec = Math.min(textRecordCount, numRecords - 1);
+      for (let r = 1; r <= maxRec; r++) {
+        let recBytes = bytes.slice(offsets[r], offsets[r + 1]);
+        if (compression === 2) recBytes = decompressPalmDOC(recBytes);
+        chunks.push(recBytes);
+      }
+
+      const totalLen = chunks.reduce((acc, c) => acc + c.length, 0);
+      const merged = new Uint8Array(totalLen);
+      let pos = 0;
+      for (const c of chunks) { merged.set(c, pos); pos += c.length; }
+
+      const rawMarkup = new TextDecoder(encoding === 1252 ? 'windows-1251' : 'utf-8', { fatal: false }).decode(merged);
+      const { chapters } = extractChaptersFromHtmlString(rawMarkup, fullTitle);
+
+      return {
+        title: fullTitle || fallback.title,
+        author: fallback.author,
+        format: 'MOBI',
+        chapters: chapters.length > 0 ? chapters : splitPlainTextIntoChapters(rawMarkup.replace(/<[^>]+>/g, '\n'), fullTitle)
+      };
+    }
+
+    /* 6. PDF Parser (Native Stream Decompressor + Smart Text Extractor) */
+    async function inflatePdfStream(compressedBytes) {
+      if (typeof DecompressionStream === 'undefined') return null;
+      for (const fmt of ['deflate', 'deflate-raw']) {
+        try {
+          const input = fmt === 'deflate-raw' && compressedBytes.length > 2 ? compressedBytes.slice(2) : compressedBytes;
+          const ds = new DecompressionStream(fmt);
+          const writer = ds.writable.getWriter();
+          writer.write(input);
+          writer.close();
+          const buf = await new Response(ds.readable).arrayBuffer();
+          return new Uint8Array(buf);
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function decodePdfLiteralString(str) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === '\\' && i + 1 < str.length) {
+          const next = str[++i];
+          if (next === 'n') out += '\n';
+          else if (next === 'r') out += '\r';
+          else if (next === 't') out += '\t';
+          else if (/[0-7]/.test(next)) {
+            let oct = next;
+            while (oct.length < 3 && i + 1 < str.length && /[0-7]/.test(str[i + 1])) oct += str[++i];
+            const code = parseInt(oct, 8);
+            out += code >= 0xC0 ? String.fromCharCode(code + 0x350) : String.fromCharCode(code);
+          } else {
+            out += next;
+          }
+        } else {
+          const code = ch.charCodeAt(0);
+          out += (code >= 0xC0 && code <= 0xFF) ? String.fromCharCode(code + 0x350) : ch;
+        }
+      }
+      return out;
+    }
+
+    function decodePdfHexString(hex) {
+      const clean = hex.replace(/\s+/g, '');
+      if (clean.startsWith('FEFF') || clean.startsWith('feff')) {
+        let out = '';
+        for (let i = 4; i + 3 < clean.length; i += 4) {
+          out += String.fromCharCode(parseInt(clean.slice(i, i + 4), 16));
+        }
+        return out;
+      }
+      let out = '';
+      for (let i = 0; i + 1 < clean.length; i += 2) {
+        const code = parseInt(clean.slice(i, i + 2), 16);
+        if (code >= 32) out += code >= 0xC0 ? String.fromCharCode(code + 0x350) : String.fromCharCode(code);
+      }
+      return out;
+    }
+
+    async function parsePDF(arrayBuffer, fileName) {
+      const fallback = parseFilenameMeta(fileName);
+      const bytes = new Uint8Array(arrayBuffer);
+      const latinText = new TextDecoder('latin1').decode(bytes);
+
+      let title = fallback.title;
+      let author = fallback.author;
+      const titleMatch = latinText.match(/\/Title\s*\(([^)]+)\)/);
+      const authorMatch = latinText.match(/\/Author\s*\(([^)]+)\)/);
+      if (titleMatch) {
+        const decodedT = decodePdfLiteralString(titleMatch[1]).trim();
+        if (decodedT && decodedT.length > 1) title = decodedT;
+      }
+      if (authorMatch) {
+        const decodedA = decodePdfLiteralString(authorMatch[1]).trim();
+        if (decodedA && decodedA.length > 1) author = decodedA;
+      }
+
+      const extractedChunks = [];
+      let searchPos = 0;
+
+      while (searchPos < latinText.length) {
+        const streamIdx = latinText.indexOf('stream', searchPos);
+        if (streamIdx === -1) break;
+        const dictLookback = latinText.slice(Math.max(0, streamIdx - 320), streamIdx);
+        let dataStart = streamIdx + 6;
+        if (bytes[dataStart] === 0x0D && bytes[dataStart + 1] === 0x0A) dataStart += 2;
+        else if (bytes[dataStart] === 0x0A || bytes[dataStart] === 0x0D) dataStart += 1;
+
+        const endStreamIdx = latinText.indexOf('endstream', dataStart);
+        if (endStreamIdx === -1) break;
+        searchPos = endStreamIdx + 9;
+
+        let rawStreamBytes = bytes.slice(dataStart, endStreamIdx);
+        if (rawStreamBytes.length > 0 && rawStreamBytes[rawStreamBytes.length - 1] === 0x0A) {
+          rawStreamBytes = rawStreamBytes.slice(0, rawStreamBytes.length - 1);
+        }
+        if (rawStreamBytes.length > 0 && rawStreamBytes[rawStreamBytes.length - 1] === 0x0D) {
+          rawStreamBytes = rawStreamBytes.slice(0, rawStreamBytes.length - 1);
+        }
+
+        let contentStr = '';
+        if (/\/FlateDecode/.test(dictLookback)) {
+          const inflated = await inflatePdfStream(rawStreamBytes);
+          if (!inflated) continue;
+          contentStr = new TextDecoder('latin1').decode(inflated);
+        } else {
+          contentStr = new TextDecoder('latin1').decode(rawStreamBytes);
+        }
+
+        if (!contentStr.includes('BT') || (!contentStr.includes('Tj') && !contentStr.includes('TJ'))) continue;
+
+        const btBlocks = contentStr.match(/BT[\s\S]*?ET/g) || [];
+        for (const block of btBlocks) {
+          let lineBuf = '';
+          const tokenRegex = /\((?:\\.|[^\\()])*\)\s*Tj|\[(?:[^\[\]]|\((?:\\.|[^\\()])*\))*\]\s*TJ|<[0-9A-Fa-f\s]+>\s*Tj|T\*|Td|TD/g;
+          let m;
+          while ((m = tokenRegex.exec(block)) !== null) {
+            const tok = m[0];
+            if (tok.endsWith('Tj')) {
+              if (tok.startsWith('(')) lineBuf += decodePdfLiteralString(tok.slice(1, tok.lastIndexOf(')')));
+              else if (tok.startsWith('<')) lineBuf += decodePdfHexString(tok.slice(1, tok.lastIndexOf('>')));
+            } else if (tok.endsWith('TJ')) {
+              const inner = tok.slice(1, tok.lastIndexOf(']'));
+              const parts = inner.match(/\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>|-?\d+(?:\.\d+)?/g) || [];
+              for (const p of parts) {
+                if (p.startsWith('(')) lineBuf += decodePdfLiteralString(p.slice(1, -1));
+                else if (p.startsWith('<')) lineBuf += decodePdfHexString(p.slice(1, -1));
+                else if (Number(p) < -180) lineBuf += ' ';
+              }
+            } else {
+              if (lineBuf.trim()) {
+                extractedChunks.push(lineBuf.trim());
+                lineBuf = '';
+              }
+            }
+          }
+          if (lineBuf.trim()) extractedChunks.push(lineBuf.trim());
+        }
+      }
+
+      const fullText = extractedChunks.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (fullText.length < 40) {
+        throw new Error('Цей PDF містить скановані зображення або нестандартне кодування шрифтів. Для ідеального читання з UkrLib оберіть EPUB, FB2 або HTML.');
+      }
+
+      return {
+        title,
+        author,
+        format: 'PDF',
+        chapters: splitPlainTextIntoChapters(fullText, title)
+      };
+    }
+
+    /* Automatic Format Detector */
+    async function parseBookAuto(arrayBuffer, fileName) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const lower = fileName.toLowerCase();
+      const headAscii = new TextDecoder('ascii', { fatal: false }).decode(bytes.slice(0, 512));
+
+      // 1. PDF magic bytes (%PDF-)
+      if (headAscii.startsWith('%PDF-') || lower.endsWith('.pdf')) {
+        return await parsePDF(arrayBuffer, fileName);
+      }
+
+      // 2. ZIP-based formats (EPUB, DOCX, zipped FB2)
+      if (bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) {
+        const zip = await extractZipEntriesNative(arrayBuffer);
+        if (lower.endsWith('.docx') || zip.names.includes('word/document.xml')) {
+          return await parseDOCXFromZip(zip, fileName);
+        }
+        if (lower.endsWith('.epub') || zip.names.includes('META-INF/container.xml')) {
+          return await parseEPUBFromZip(zip, fileName);
+        }
+        const fb2Inside = zip.names.find(n => n.toLowerCase().endsWith('.fb2'));
+        if (fb2Inside) {
+          const xmlText = await zip.readText(fb2Inside);
+          return parseFB2FromXml(xmlText, fb2Inside);
+        }
+      }
+
+      // 3. MOBI / PRC magic bytes
+      const mobiSig = headAscii.slice(60, 68);
+      if (mobiSig === 'BOOKMOBI' || mobiSig === 'TEXtREAd' || lower.endsWith('.mobi') || lower.endsWith('.prc') || lower.endsWith('.azw')) {
+        return parseMOBI(arrayBuffer, fileName);
+      }
+
+      // 4. FB2 XML
+      if (lower.endsWith('.fb2') || /<FictionBook/i.test(headAscii)) {
+        return parseFB2(arrayBuffer, fileName);
+      }
+
+      // 5. HTML
+      if (lower.endsWith('.html') || lower.endsWith('.htm') || /<!DOCTYPE\s+html|<html/i.test(headAscii)) {
+        return parseHTML(arrayBuffer, fileName);
+      }
+
+      // 6. Plain TXT fallback
+      const fallback = parseFilenameMeta(fileName);
+      const text = decodeTextSmart(arrayBuffer);
+      return {
+        title: fallback.title,
+        author: fallback.author,
+        format: 'TXT',
+        chapters: splitPlainTextIntoChapters(text, fallback.title)
+      };
     }
 
     function setAddBookSplitMode(mode) {
@@ -1609,65 +2122,56 @@
       if (!state.pendingParsedBook) return;
       const badgeCount = document.getElementById('parsed-chapters-count');
       if (state.addBookSplitMode === 'single') {
-        badgeCount.textContent = `Повна книга (${state.pendingParsedBook.format})`;
+        badgeCount.textContent = 'Повна книга';
       } else {
-        badgeCount.textContent = `${state.pendingParsedBook.chapters.length} ${getChapterWord(state.pendingParsedBook.chapters.length)} (${state.pendingParsedBook.format})`;
+        const count = state.pendingParsedBook.chapters.length;
+        badgeCount.textContent = `${count} ${getChapterWord(count)}`;
       }
     }
 
     async function handleBookFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      const statusBox = document.getElementById('file-parse-status'), badgeBox = document.getElementById('parsed-chapters-badge');
-      statusBox.classList.remove('hidden'); statusBox.textContent = `Читаємо «${file.name}»...`;
+      const statusBox = document.getElementById('file-parse-status');
+      const previewCard = document.getElementById('detected-book-preview');
+      const saveBtn = document.getElementById('save-book-submit-btn');
+
+      statusBox.classList.remove('hidden');
+      previewCard.classList.add('hidden');
+      saveBtn.disabled = true;
+      statusBox.textContent = `Обробка «${file.name}»...`;
 
       try {
-        const buffer = await file.arrayBuffer(), lowerName = file.name.toLowerCase();
-        let parsed = null;
-        if (lowerName.endsWith('.fb2')) parsed = parseFB2(buffer, file.name);
-        else if (lowerName.endsWith('.epub')) parsed = await parseEPUB(buffer, file.name);
-        else {
-          const text = decodeTextSmart(buffer), cleanName = file.name.replace(/\.txt$/i, '');
-          parsed = { title: cleanName, author: 'Бібліотека', format: 'TXT', chapters: splitPlainTextIntoChapters(text, cleanName) };
-        }
+        const buffer = await file.arrayBuffer();
+        const parsed = await parseBookAuto(buffer, file.name);
         state.pendingParsedBook = parsed;
-        document.getElementById('custom-title-input').value = parsed.title;
-        document.getElementById('custom-author-input').value = parsed.author;
-        document.getElementById('manual-text-wrapper').classList.add('hidden');
-        badgeBox.classList.remove('hidden');
+
+        document.getElementById('detected-format-tag').textContent = parsed.format;
+        document.getElementById('detected-title-text').textContent = parsed.title;
+        document.getElementById('detected-author-text').textContent = parsed.author;
         updateParsedStructureBadge();
+
         statusBox.classList.add('hidden');
-      } catch (err) { statusBox.textContent = `Помилка: ${err.message || 'Не вдалося прочитати файл'}`; }
+        previewCard.classList.remove('hidden');
+        saveBtn.disabled = false;
+      } catch (err) {
+        statusBox.textContent = `Помилка: ${err.message || 'Не вдалося прочитати файл'}`;
+      }
     }
 
     function resetAddBookModal() {
       state.pendingParsedBook = null;
-      setAddBookSplitMode('chapters');
+      setAddBookSplitMode('single');
       document.getElementById('book-file-input').value = '';
-      document.getElementById('custom-title-input').value = '';
-      document.getElementById('custom-author-input').value = '';
-      document.getElementById('custom-content-input').value = '';
       document.getElementById('file-parse-status').classList.add('hidden');
-      document.getElementById('parsed-chapters-badge').classList.add('hidden');
-      document.getElementById('manual-text-wrapper').classList.remove('hidden');
+      document.getElementById('detected-book-preview').classList.add('hidden');
+      document.getElementById('save-book-submit-btn').disabled = true;
     }
 
     async function addCustomBook() {
-      const title = document.getElementById('custom-title-input').value.trim();
-      const author = document.getElementById('custom-author-input').value.trim() || 'Бібліотека';
-      const rawContent = document.getElementById('custom-content-input').value.trim();
-      if (!title) return;
-
+      if (!state.pendingParsedBook) return;
+      const { title, author, format, chapters: rawChapters } = state.pendingParsedBook;
       const isSingle = state.addBookSplitMode === 'single';
-      let rawChapters = [], formatLabel = 'Текст';
-
-      if (state.pendingParsedBook) {
-        rawChapters = state.pendingParsedBook.chapters;
-        formatLabel = state.pendingParsedBook.format;
-      } else {
-        if (!rawContent) return;
-        rawChapters = splitPlainTextIntoChapters(rawContent, title);
-      }
 
       const finalChapters = isSingle ? mergeChaptersIntoSingle(rawChapters, title) : rawChapters;
       const firstParagraph = finalChapters[0]?.paragraphs.find(p => !p.startsWith('### ')) || '';
@@ -1676,16 +2180,18 @@
         id: 'custom_' + Date.now(),
         title,
         isSingleMode: isSingle,
-        subtitle: isSingle ? `${formatLabel} • Повна книга` : `${formatLabel} • ${finalChapters.length} ${getChapterWord(finalChapters.length)}`,
+        subtitle: isSingle ? `${format} • Повна книга` : `${format} • ${finalChapters.length} ${getChapterWord(finalChapters.length)}`,
         author,
-        year: formatLabel,
+        year: format,
         addedAt: Date.now(),
         description: firstParagraph.slice(0, 140) + (firstParagraph.length > 140 ? '…' : ''),
         chapters: finalChapters
       };
       await putBookToIDB(newBook);
       state.customBooks.unshift(newBook);
-      resetAddBookModal(); closeModal('add-book-modal'); renderLibrary();
+      resetAddBookModal();
+      closeModal('add-book-modal');
+      renderLibrary();
     }
 
     async function deleteCustomBook(event, bookId) {
@@ -1808,10 +2314,10 @@
 
     function initPWAManifest() {
       try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F0F12"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="Georgia,serif" font-size="240" font-weight="bold">Т</text></svg>`;
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F0F12"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="Georgia,serif" font-size="240" font-weight="bold">Ч</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
         const manifest = {
-          name: 'Тиша & Текст', short_name: 'Тиша & Текст', start_url: '.', display: 'standalone',
+          name: 'Читалка', short_name: 'Читалка', start_url: '.', display: 'standalone',
           background_color: '#0F0F12', theme_color: '#0F0F12',
           icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
         };
