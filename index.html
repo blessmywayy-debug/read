@@ -1,57 +1,114 @@
 <!DOCTYPE html>
 <html lang="uk" data-theme="obsidian">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0F0F12">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Тиша & Текст">
-    <title>Тиша & Текст — Простір глибокого читання</title>
-    <style>
-        :root {
-            --bg-primary: #0F0F12;
-            --bg-glass: rgba(15, 15, 18, 0.88);
-            --text-primary: #ECECEF;
-            --text-secondary: #A0A0A5;
-            --accent-warm: #D4A373;
-            --accent-hover: #E9EDC9;
-            --border-color: #2A2A30;
-            --font-serif: 'Georgia', serif;
-            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --reading-width: 650px;
-            --line-height: 1.8;
-            --font-size: 20px;
-        }
-
-        [data-theme="sepia"] {
-            --bg-primary: #F4ECD8;
-            --bg-glass: rgba(244, 236, 216, 0.88);
-            --text-primary: #433422;
-            --text-secondary: #7C6A52;
-            --accent-warm: #8C6D4C;
-            --border-color: #E2D6BE;
-        }
-
-        [data-theme="light"] {
-            --bg-primary: #FFFFFF;
-            --bg-glass: rgba(255, 255, 255, 0.88);
-            --text-primary: #1A1A1A;
-            --text-secondary: #666666;
-            --accent-warm: #5C6B73;
-            --border-color: #E5E5E5;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: var(--font-serif);
-            line-height: var(--line
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F0F12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Тиша & Текст">
+  <title>Тиша & Текст</title>
+  <style>
+    :root { --bg: #0F0F12; --glass: rgba(15,15,18,.88); --txt: #ECECEF; --sec: #A0A0A5; --acc: #D4A373; --brd: #2A2A30; --fs: 20px; }
+    [data-theme="sepia"] { --bg: #F4ECD8; --glass: rgba(244,236,216,.88); --txt: #433422; --sec: #7C6A52; --acc: #8C6D4C; --brd: #E2D6BE; }
+    [data-theme="light"] { --bg: #FFFFFF; --glass: rgba(255,255,255,.88); --txt: #1A1A1A; --sec: #666666; --acc: #5C6B73; --brd: #E5E5E5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color .3s, color .3s; }
+    body { background: var(--bg); color: var(--txt); font-family: Georgia, serif; line-height: 1.8; font-size: var(--fs); padding-bottom: 100px; }
+    #bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--acc); width: 0%; z-index: 1000; }
+    header { position: sticky; top: 0; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--brd); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 900; font-family: -apple-system, sans-serif; }
+    .brand { font-size: 15px; font-weight: 600; color: var(--sec); }
+    .ctrls { display: flex; gap: 8px; align-items: center; }
+    button { background: transparent; border: 1px solid var(--brd); color: var(--txt); padding: 6px 10px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+    .t-btn { width: 22px; height: 22px; border-radius: 50%; padding: 0; }
+    #ed { max-width: 650px; margin: 24px auto; padding: 0 20px; display: none; }
+    #ed.open { display: block; }
+    input, textarea { width: 100%; background: transparent; border: 1px solid var(--brd); color: var(--txt); padding: 12px; border-radius: 10px; font-family: -apple-system, sans-serif; font-size: 16px; margin-bottom: 10px; }
+    textarea { min-height: 220px; }
+    .p-btn { background: var(--acc); color: #0F0F12; border: none; font-weight: 600; width: 100%; padding: 12px; font-size: 15px; }
+    main { max-width: 650px; margin: 36px auto 0; padding: 0 22px; }
+    #title { font-family: -apple-system, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+    #meta { font-family: -apple-system, sans-serif; font-size: 13px; color: var(--sec); margin-bottom: 30px; padding-bottom: 14px; border-bottom: 1px solid var(--brd); }
+    #body p { margin-bottom: 1.4em; }
+  </style>
+</head>
+<body>
+  <div id="bar"></div>
+  <header>
+    <div class="brand">Тиша & Текст</div>
+    <div class="ctrls">
+      <button onclick="sz(-2)">A-</button>
+      <button onclick="sz(2)">A+</button>
+      <button class="t-btn" style="background:#0F0F12" onclick="th('obsidian')"></button>
+      <button class="t-btn" style="background:#F4ECD8" onclick="th('sepia')"></button>
+      <button class="t-btn" style="background:#FFF" onclick="th('light')"></button>
+      <button onclick="tog()">+ Текст</button>
+    </div>
+  </header>
+  <section id="ed">
+    <input type="text" id="in-t" placeholder="Заголовок...">
+    <textarea id="in-b" placeholder="Встав текст сюди..."></textarea>
+    <button class="p-btn" onclick="save()">Зберегти та читати</button>
+  </section>
+  <main>
+    <h1 id="title">Простір для читання</h1>
+    <div id="meta">Час читання: ~1 хв</div>
+    <article id="body">
+      <p>Натисни «+ Текст» у правому верхньому куті, щоб додати статтю або уривок книги.</p>
+      <p>Усе зберігається автоматично в пам'яті цього пристрою.</p>
+    </article>
+  </main>
+    <script>
+    const r = document.documentElement;
+    let fs = parseInt(localStorage.getItem('r_fs')) || 20;
+    function th(t) {
+      r.setAttribute('data-theme', t);
+      localStorage.setItem('r_th', t);
+      const c = { obsidian: '#0F0F12', sepia: '#F4ECD8', light: '#FFFFFF' };
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', c[t]);
+    }
+    function sz(d) {
+      fs = Math.min(30, Math.max(14, fs + d));
+      r.style.setProperty('--fs', fs + 'px');
+      localStorage.setItem('r_fs', fs);
+    }
+    function tog() {
+      const p = document.getElementById('ed');
+      p.classList.toggle('open');
+      if (p.classList.contains('open')) {
+        document.getElementById('in-t').value = localStorage.getItem('r_t') || '';
+        document.getElementById('in-b').value = localStorage.getItem('r_b') || '';
+      }
+    }
+    function render(t, b) {
+      document.getElementById('title').textContent = t;
+      const el = document.getElementById('body');
+      el.innerHTML = '';
+      b.split(/\n+/).filter(x => x.trim()).forEach(x => {
+        const p = document.createElement('p');
+        p.textContent = x.trim();
+        el.appendChild(p);
+      });
+      const w = b.split(/\s+/).length;
+      document.getElementById('meta').textContent = `Слів: ${w} • ~${Math.max(1, Math.round(w / 200))} хв`;
+    }
+    function save() {
+      const t = document.getElementById('in-t').value.trim() || 'Без назви';
+      const b = document.getElementById('in-b').value.trim();
+      if (!b) return;
+      localStorage.setItem('r_t', t);
+      localStorage.setItem('r_b', b);
+      render(t, b);
+      document.getElementById('ed').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('bar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    });
+    th(localStorage.getItem('r_th') || 'obsidian');
+    r.style.setProperty('--fs', fs + 'px');
+    if (localStorage.getItem('r_b')) render(localStorage.getItem('r_t') || 'Без назви', localStorage.getItem('r_b'));
+  </script>
+</body>
+</html>
