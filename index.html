@@ -1587,6 +1587,79 @@
       return chapters.length > 0 ? chapters : [{ title: fallbackTitle || 'Текст', paragraphs: ['Порожній документ'] }];
     }
 
+    function cleanBookChapters(chapters, bookTitle, bookAuthor) {
+      if (!Array.isArray(chapters) || chapters.length <= 1) return chapters;
+
+      const SERVICE_TITLE_RE = /^(зміст|анотація|примітки|коментарі|видавничі дані|вихідні дані|бібліографія|джерело|від перекладача|про автора|contents|table of contents|copyright|colophon|cover|title page|annotation|notes|footnotes|ілюстрації)$/i;
+      const PART_WRAPPER_RE = /^(частина|книга|том|part|book|volume)\s+[IVXLCDM\dа-яіїєґa-z]+$/i;
+      const BOILERPLATE_LINE_RE = /(перекладено за виданням|ukrlib|бібліотека української літератури|видавництво|isbn\s*[:\d-]|усі права захищено|all rights reserved|www\.|http:\/\/|https:\/\/)/i;
+
+      const normTitle = (bookTitle || '').trim().toLowerCase();
+      const normAuthor = (bookAuthor || '').trim().toLowerCase();
+
+      const cleaned = [];
+      let carryOverParagraphs = [];
+
+      for (let i = 0; i < chapters.length; i++) {
+        const ch = chapters[i];
+        const titleTrim = (ch.title || '').trim();
+        const titleLower = titleTrim.toLowerCase();
+
+        const filteredParagraphs = (ch.paragraphs || [])
+          .map(p => p.trim())
+          .filter(p => {
+            if (!p) return false;
+            if (p.length < 180 && BOILERPLATE_LINE_RE.test(p)) return false;
+            return true;
+          });
+
+        const joinedText = filteredParagraphs.join(' ');
+        const totalChars = joinedText.length;
+
+        // 1. Прибираємо суто технічні/сервісні розділи (зміст, анотація, копірайт, примітки без тексту)
+        if (SERVICE_TITLE_RE.test(titleTrim) && (totalChars < 1800 || i === 0 || i === chapters.length - 1)) {
+          continue;
+        }
+
+        // 2. Прибираємо порожні титульні заглушки на початку або в кінці книги
+        const isEdgeSection = i === 0 || i === chapters.length - 1;
+        const isOnlyBookMeta =
+          totalChars < 240 &&
+          filteredParagraphs.length <= 3 &&
+          (titleLower === normTitle || titleLower === normAuthor || titleLower.startsWith('розділ 1') || /^cover$/i.test(titleTrim));
+
+        if (isEdgeSection && (totalChars === 0 || isOnlyBookMeta)) {
+          continue;
+        }
+
+        // 3. Якщо це обгортка частини (напр. "Частина перша") лише з коротким епіграфом — переносимо в наступний розділ
+        if (PART_WRAPPER_RE.test(titleTrim) && totalChars < 350 && i < chapters.length - 1) {
+          if (filteredParagraphs.length > 0) {
+            carryOverParagraphs.push(`### ${titleTrim}`, ...filteredParagraphs);
+          }
+          continue;
+        }
+
+        if (filteredParagraphs.length === 0) continue;
+
+        const finalParagraphs = carryOverParagraphs.length > 0
+          ? [...carryOverParagraphs, ...filteredParagraphs]
+          : filteredParagraphs;
+        carryOverParagraphs = [];
+
+        cleaned.push({
+          title: titleTrim || `Розділ ${cleaned.length + 1}`,
+          paragraphs: finalParagraphs
+        });
+      }
+
+      if (carryOverParagraphs.length > 0 && cleaned.length > 0) {
+        cleaned[cleaned.length - 1].paragraphs.push(...carryOverParagraphs);
+      }
+
+      return cleaned.length > 0 ? cleaned : chapters;
+    }
+
     function mergeChaptersIntoSingle(chapters, bookTitle) {
       const allParagraphs = [];
       chapters.forEach((ch) => {
@@ -2141,53 +2214,59 @@
       const bytes = new Uint8Array(arrayBuffer);
       const lower = fileName.toLowerCase();
       const headAscii = new TextDecoder('ascii', { fatal: false }).decode(bytes.slice(0, 512));
+      let result = null;
 
       // 1. PDF magic bytes (%PDF-)
       if (headAscii.startsWith('%PDF-') || lower.endsWith('.pdf')) {
-        return await parsePDF(arrayBuffer, fileName);
+        result = await parsePDF(arrayBuffer, fileName);
       }
 
       // 2. ZIP-based formats (EPUB, DOCX, zipped FB2)
-      if (bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) {
+      if (!result && bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) {
         const zip = await extractZipEntriesNative(arrayBuffer);
         if (lower.endsWith('.docx') || zip.names.includes('word/document.xml')) {
-          return await parseDOCXFromZip(zip, fileName);
-        }
-        if (lower.endsWith('.epub') || zip.names.includes('META-INF/container.xml')) {
-          return await parseEPUBFromZip(zip, fileName);
-        }
-        const fb2Inside = zip.names.find(n => n.toLowerCase().endsWith('.fb2'));
-        if (fb2Inside) {
-          const xmlText = await zip.readText(fb2Inside);
-          return parseFB2FromXml(xmlText, fb2Inside);
+          result = await parseDOCXFromZip(zip, fileName);
+        } else if (lower.endsWith('.epub') || zip.names.includes('META-INF/container.xml')) {
+          result = await parseEPUBFromZip(zip, fileName);
+        } else {
+          const fb2Inside = zip.names.find(n => n.toLowerCase().endsWith('.fb2'));
+          if (fb2Inside) {
+            const xmlText = await zip.readText(fb2Inside);
+            result = parseFB2FromXml(xmlText, fb2Inside);
+          }
         }
       }
 
       // 3. MOBI / PRC magic bytes
       const mobiSig = headAscii.slice(60, 68);
-      if (mobiSig === 'BOOKMOBI' || mobiSig === 'TEXtREAd' || lower.endsWith('.mobi') || lower.endsWith('.prc') || lower.endsWith('.azw')) {
-        return parseMOBI(arrayBuffer, fileName);
+      if (!result && (mobiSig === 'BOOKMOBI' || mobiSig === 'TEXtREAd' || lower.endsWith('.mobi') || lower.endsWith('.prc') || lower.endsWith('.azw'))) {
+        result = parseMOBI(arrayBuffer, fileName);
       }
 
       // 4. FB2 XML
-      if (lower.endsWith('.fb2') || /<FictionBook/i.test(headAscii)) {
-        return parseFB2(arrayBuffer, fileName);
+      if (!result && (lower.endsWith('.fb2') || /<FictionBook/i.test(headAscii))) {
+        result = parseFB2(arrayBuffer, fileName);
       }
 
       // 5. HTML
-      if (lower.endsWith('.html') || lower.endsWith('.htm') || /<!DOCTYPE\s+html|<html/i.test(headAscii)) {
-        return parseHTML(arrayBuffer, fileName);
+      if (!result && (lower.endsWith('.html') || lower.endsWith('.htm') || /<!DOCTYPE\s+html|<html/i.test(headAscii))) {
+        result = parseHTML(arrayBuffer, fileName);
       }
 
       // 6. Plain TXT fallback
-      const fallback = parseFilenameMeta(fileName);
-      const text = decodeTextSmart(arrayBuffer);
-      return {
-        title: fallback.title,
-        author: fallback.author,
-        format: 'TXT',
-        chapters: splitPlainTextIntoChapters(text, fallback.title)
-      };
+      if (!result) {
+        const fallback = parseFilenameMeta(fileName);
+        const text = decodeTextSmart(arrayBuffer);
+        result = {
+          title: fallback.title,
+          author: fallback.author,
+          format: 'TXT',
+          chapters: splitPlainTextIntoChapters(text, fallback.title)
+        };
+      }
+
+      result.chapters = cleanBookChapters(result.chapters, result.title, result.author);
+      return result;
     }
 
     function setAddBookSplitMode(mode) {
