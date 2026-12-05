@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0F0F12" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Читалка">
   <link rel="manifest" id="pwa-manifest-link">
   <title>Читалка</title>
@@ -213,7 +213,9 @@
     .top-progress-line {
       position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none;
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
+      transition: opacity 0.25s ease;
     }
+    .top-progress-line.bar-hidden { opacity: 0; }
     .top-progress-line-fill { height: 100%; width: 0%; background: var(--accent-color); transition: width 0.12s linear; }
     .reader-top-bar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: var(--bg-glass);
@@ -243,7 +245,7 @@
       font-size: 12px; font-weight: 600; box-shadow: var(--shadow-lg); transform: translateX(-50%);
     }
 
-    .reader-canvas { padding: calc(82px + env(safe-area-inset-top, 0px)) 22px calc(100px + env(safe-area-inset-bottom, 0px)); min-height: 100dvh; }
+    .reader-canvas { padding: calc(56px + env(safe-area-inset-top, 0px)) 22px calc(100px + env(safe-area-inset-bottom, 0px)); min-height: 100dvh; }
     .reader-article { max-width: 660px; margin: 0 auto; }
     .chapter-header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
     .chapter-author { margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-secondary); font-weight: 600; }
@@ -425,11 +427,11 @@
 
   <!-- READER VIEW -->
   <div id="reader-view" class="reader-view hidden">
-    <div class="top-progress-line">
+    <div id="top-progress-line" class="top-progress-line bar-hidden">
       <div id="reading-progress-bar" class="top-progress-line-fill"></div>
     </div>
 
-    <header id="reader-top-bar" class="reader-top-bar">
+    <header id="reader-top-bar" class="reader-top-bar bar-hidden">
       <div class="reader-top-inner">
         <button class="btn-secondary" style="padding:8px 12px;min-height:40px;" onclick="exitReader()">
           <svg class="ico" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -487,7 +489,7 @@
       </article>
     </main>
 
-    <footer id="reader-bottom-bar" class="reader-bottom-bar">
+    <footer id="reader-bottom-bar" class="reader-bottom-bar bar-hidden">
       <div class="reader-bottom-inner">
         <span id="footer-chapter-name" class="bottom-chapter-label">1/1</span>
         <span id="footer-progress-percent" style="color:var(--accent-color);font-weight:700;flex-shrink:0;">0%</span>
@@ -1206,15 +1208,18 @@
       state.isFocusMode = enabled;
       const topBar = document.getElementById('reader-top-bar');
       const bottomBar = document.getElementById('reader-bottom-bar');
+      const topLine = document.getElementById('top-progress-line');
       const settingsPanel = document.getElementById('settings-panel');
 
       if (enabled) {
         topBar.classList.add('bar-hidden');
         bottomBar.classList.add('bar-hidden');
+        topLine.classList.add('bar-hidden');
         settingsPanel.classList.add('hidden');
       } else {
         topBar.classList.remove('bar-hidden');
         bottomBar.classList.remove('bar-hidden');
+        topLine.classList.remove('bar-hidden');
         pinFixedBarsToViewport();
       }
     }
