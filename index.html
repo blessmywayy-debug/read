@@ -237,14 +237,6 @@
       border: 1px solid var(--border-color); padding: 0; font-size: 13px; font-weight: 600; flex-shrink: 0;
     }
     .icon-btn.accent { background: var(--accent-soft); color: var(--accent-color); border-color: rgba(212, 163, 115, 0.25); }
-    .peek-btn {
-      position: fixed; top: max(14px, env(safe-area-inset-top, 14px)); right: 16px; z-index: 30;
-      padding: 8px 13px; border-radius: 999px; background: var(--bg-elevated);
-      border: 1px solid var(--border-color); font-size: 12px; font-weight: 500; opacity: 0.35;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
-    }
-    .peek-btn:hover, .peek-btn:focus { opacity: 0.95; }
     .selection-float-btn {
       position: fixed; z-index: 50; padding: 10px 16px; border-radius: 13px;
       background: var(--accent-color); color: var(--accent-contrast);
@@ -465,10 +457,6 @@
         </div>
       </div>
     </header>
-
-    <button id="peek-controls-btn" class="peek-btn" onclick="setFocusMode(false)">
-      Меню
-    </button>
 
     <button id="selection-bookmark-btn" class="selection-float-btn hidden" onclick="bookmarkSelectedText()">
       📁 В папку
@@ -1218,18 +1206,15 @@
       state.isFocusMode = enabled;
       const topBar = document.getElementById('reader-top-bar');
       const bottomBar = document.getElementById('reader-bottom-bar');
-      const peekBtn = document.getElementById('peek-controls-btn');
       const settingsPanel = document.getElementById('settings-panel');
 
       if (enabled) {
         topBar.classList.add('bar-hidden');
         bottomBar.classList.add('bar-hidden');
-        peekBtn.classList.remove('hidden');
         settingsPanel.classList.add('hidden');
       } else {
         topBar.classList.remove('bar-hidden');
         bottomBar.classList.remove('bar-hidden');
-        peekBtn.classList.add('hidden');
         pinFixedBarsToViewport();
       }
     }
