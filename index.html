@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#000000" id="meta-theme-color">
+  <meta name="theme-color" content="#0F0F12" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Читалка">
   <link rel="manifest" id="pwa-manifest-link">
   <title>Читалка</title>
@@ -14,26 +14,26 @@
   <style>
     :root,
     [data-theme="obsidian"] {
-      --bg-primary: #000000;
-      --bg-secondary: #0D0D10;
-      --bg-elevated: #141418;
-      --bg-glass: rgba(0, 0, 0, 0.96);
-      --text-primary: #C8C8D0;
-      --text-secondary: #787885;
+      --bg-primary: #0F0F12;
+      --bg-secondary: #17171C;
+      --bg-elevated: #1F1F26;
+      --bg-glass: rgba(15, 15, 18, 0.92);
+      --text-primary: #ECECEF;
+      --text-secondary: #8E8E9E;
       --border-color: rgba(255, 255, 255, 0.08);
       --accent-color: #D4A373;
       --accent-contrast: #141210;
       --accent-soft: rgba(212, 163, 115, 0.14);
       --highlight-bg: rgba(212, 163, 115, 0.28);
       --saved-quote-bg: rgba(212, 163, 115, 0.1);
-      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.75);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
 
     [data-theme="paper"] {
       --bg-primary: #FAF9F6;
       --bg-secondary: #F1EEE7;
       --bg-elevated: #FFFFFF;
-      --bg-glass: rgba(250, 249, 246, 0.96);
+      --bg-glass: rgba(250, 249, 246, 0.92);
       --text-primary: #1C1B18;
       --text-secondary: #686459;
       --border-color: rgba(28, 27, 24, 0.08);
@@ -49,7 +49,7 @@
       --bg-primary: #F4ECD8;
       --bg-secondary: #E8DEC4;
       --bg-elevated: #FAF4E6;
-      --bg-glass: rgba(244, 236, 216, 0.96);
+      --bg-glass: rgba(244, 236, 216, 0.92);
       --text-primary: #3B2F20;
       --text-secondary: #73624C;
       --border-color: rgba(59, 47, 32, 0.1);
@@ -66,7 +66,6 @@
       -webkit-text-size-adjust: 100%;
       scroll-behavior: smooth;
       overscroll-behavior-y: none;
-      background-color: #000000;
     }
     body {
       margin: 0; min-height: 100dvh; background-color: var(--bg-primary); color: var(--text-primary);
@@ -87,20 +86,6 @@
     button:active:not(:disabled) { transform: scale(0.97); }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
     svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-    /* Top Safe-Area Shield so text never scrolls under iOS status bar */
-    .safe-area-shield {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: env(safe-area-inset-top, 0px);
-      background-color: #000000;
-      z-index: 65;
-      pointer-events: none;
-    }
-    [data-theme="paper"] .safe-area-shield { background-color: #FAF9F6; }
-    [data-theme="sepia"] .safe-area-shield { background-color: #F4ECD8; }
 
     /* Centered Library Header */
     .lib-header {
@@ -224,23 +209,20 @@
     }
 
     /* Reader View */
-    .reader-view { min-height: 100dvh; position: relative; background-color: var(--bg-primary); }
+    .reader-view { min-height: 100dvh; position: relative; }
     .top-progress-line {
-      position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none;
+      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none;
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
-      transition: opacity 0.25s ease;
     }
-    .top-progress-line.bar-hidden { opacity: 0; }
     .top-progress-line-fill { height: 100%; width: 0%; background: var(--accent-color); transition: width 0.12s linear; }
     .reader-top-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: #000000;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: var(--bg-glass);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border-color); padding-top: max(10px, env(safe-area-inset-top, 10px));
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
       will-change: transform, opacity;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
-    [data-theme="paper"] .reader-top-bar { background: #FAF9F6; }
-    [data-theme="sepia"] .reader-top-bar { background: #F4ECD8; }
     .reader-top-bar.bar-hidden {
       transform: translate3d(0, -110%, 0); -webkit-transform: translate3d(0, -110%, 0);
       opacity: 0; pointer-events: none;
@@ -277,7 +259,7 @@
     /* Fixed Bottom Progress Bar */
     .reader-bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
-      background: #000000;
+      background: var(--bg-elevated);
       border-top: 1px solid var(--border-color);
       padding: 12px 20px max(12px, env(safe-area-inset-bottom, 12px));
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
@@ -285,8 +267,6 @@
       will-change: transform, opacity;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
     }
-    [data-theme="paper"] .reader-bottom-bar { background: var(--bg-elevated); }
-    [data-theme="sepia"] .reader-bottom-bar { background: var(--bg-elevated); }
     .reader-bottom-bar.bar-hidden {
       transform: translate3d(0, 115%, 0); -webkit-transform: translate3d(0, 115%, 0);
       opacity: 0; pointer-events: none;
@@ -313,7 +293,7 @@
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-color); cursor: pointer; }
 
     .overlay-backdrop {
-      position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.72);
+      position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.58);
       backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
       display: flex; align-items: center; justify-content: center;
       padding: 20px; padding-top: max(20px, env(safe-area-inset-top, 20px)); padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
@@ -387,7 +367,6 @@
   </style>
 </head>
 <body>
-  <div class="safe-area-shield" aria-hidden="true"></div>
 
   <!-- LIBRARY VIEW -->
   <div id="library-view">
@@ -420,7 +399,7 @@
         <h2 class="section-title font-serif">Мої книги</h2>
 
         <div class="theme-pills" role="group" aria-label="Тема">
-          <button class="theme-dot" data-theme-btn="obsidian" onclick="setTheme('obsidian')" style="background:#000000;color:#C8C8D0;" title="Обсидіан">А</button>
+          <button class="theme-dot" data-theme-btn="obsidian" onclick="setTheme('obsidian')" style="background:#0F0F12;color:#ECECEF;" title="Обсидіан">А</button>
           <button class="theme-dot" data-theme-btn="paper" onclick="setTheme('paper')" style="background:#FAF9F6;color:#1C1B18;" title="Папір">А</button>
           <button class="theme-dot" data-theme-btn="sepia" onclick="setTheme('sepia')" style="background:#F4ECD8;color:#3B2F20;" title="Сепія">А</button>
         </div>
@@ -446,7 +425,7 @@
 
   <!-- READER VIEW -->
   <div id="reader-view" class="reader-view hidden">
-    <div id="top-progress-line" class="top-progress-line bar-hidden">
+    <div class="top-progress-line">
       <div id="reading-progress-bar" class="top-progress-line-fill"></div>
     </div>
 
@@ -524,7 +503,7 @@
       <div class="setting-group">
         <div class="setting-label-row"><span>Тема</span></div>
         <div class="theme-grid-3">
-          <button class="theme-choice" data-theme-card="obsidian" onclick="setTheme('obsidian')" style="background:#000000;color:#C8C8D0;">
+          <button class="theme-choice" data-theme-card="obsidian" onclick="setTheme('obsidian')" style="background:#0F0F12;color:#ECECEF;">
             <span>Обсидіан</span>
           </button>
           <button class="theme-choice" data-theme-card="paper" onclick="setTheme('paper')" style="background:#FAF9F6;color:#1C1B18;">
@@ -1008,9 +987,9 @@
     function applySettingsToDOM() {
       const { theme, fontFamily, fontSize, lineHeight } = state.settings;
       document.documentElement.setAttribute('data-theme', theme);
-      const themeColors = { obsidian: '#000000', paper: '#FAF9F6', sepia: '#F4ECD8' };
+      const themeColors = { obsidian: '#0F0F12', paper: '#FAF9F6', sepia: '#F4ECD8' };
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', themeColors[theme] || '#000000');
+      if (metaTheme) metaTheme.setAttribute('content', themeColors[theme] || '#0F0F12');
 
       document.querySelectorAll('[data-theme-btn]').forEach(btn => btn.classList.toggle('active', btn.dataset.themeBtn === theme));
       document.querySelectorAll('[data-theme-card]').forEach(card => card.classList.toggle('active', card.dataset.themeCard === theme));
@@ -1216,7 +1195,6 @@
     function exitReader() {
       updateScrollProgress();
       state.currentBookId = null;
-      applySettingsToDOM();
       syncWakeLock();
       document.getElementById('settings-panel').classList.add('hidden');
       document.getElementById('reader-view').classList.add('hidden');
@@ -1228,18 +1206,15 @@
       state.isFocusMode = enabled;
       const topBar = document.getElementById('reader-top-bar');
       const bottomBar = document.getElementById('reader-bottom-bar');
-      const topLine = document.getElementById('top-progress-line');
       const settingsPanel = document.getElementById('settings-panel');
 
       if (enabled) {
         topBar.classList.add('bar-hidden');
         bottomBar.classList.add('bar-hidden');
-        topLine.classList.add('bar-hidden');
         settingsPanel.classList.add('hidden');
       } else {
         topBar.classList.remove('bar-hidden');
         bottomBar.classList.remove('bar-hidden');
-        topLine.classList.remove('bar-hidden');
         pinFixedBarsToViewport();
       }
     }
@@ -2490,11 +2465,11 @@
 
     function initPWAManifest() {
       try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#000000"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="Georgia,serif" font-size="240" font-weight="bold">Ч</text></svg>`;
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F0F12"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="Georgia,serif" font-size="240" font-weight="bold">Ч</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
         const manifest = {
           name: 'Читалка', short_name: 'Читалка', start_url: '.', display: 'standalone',
-          background_color: '#000000', theme_color: '#000000',
+          background_color: '#0F0F12', theme_color: '#0F0F12',
           icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
         };
         const manifestHref = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
