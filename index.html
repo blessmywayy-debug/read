@@ -14,19 +14,19 @@
   <style>
     :root,
     [data-theme="obsidian"] {
-      --bg-primary: #0F0F12;
-      --bg-secondary: #17171C;
-      --bg-elevated: #1F1F26;
-      --bg-glass: rgba(15, 15, 18, 0.96);
-      --text-primary: #ECECEF;
-      --text-secondary: #8E8E9E;
+      --bg-primary: #000000;
+      --bg-secondary: #0D0D10;
+      --bg-elevated: #141418;
+      --bg-glass: rgba(0, 0, 0, 0.96);
+      --text-primary: #C8C8D0;
+      --text-secondary: #787885;
       --border-color: rgba(255, 255, 255, 0.08);
       --accent-color: #D4A373;
       --accent-contrast: #141210;
       --accent-soft: rgba(212, 163, 115, 0.14);
       --highlight-bg: rgba(212, 163, 115, 0.28);
       --saved-quote-bg: rgba(212, 163, 115, 0.1);
-      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.75);
     }
 
     [data-theme="paper"] {
@@ -74,9 +74,6 @@
       line-height: 1.5; transition: background-color 0.25s ease, color 0.25s ease; overflow-x: hidden;
       overscroll-behavior-y: none;
       padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
-    }
-    body.reading-obsidian {
-      background-color: #000000;
     }
     .hidden { display: none !important; }
     .font-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
@@ -227,7 +224,7 @@
     }
 
     /* Reader View */
-    .reader-view { min-height: 100dvh; position: relative; }
+    .reader-view { min-height: 100dvh; position: relative; background-color: var(--bg-primary); }
     .top-progress-line {
       position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none;
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
@@ -316,7 +313,7 @@
     input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-color); cursor: pointer; }
 
     .overlay-backdrop {
-      position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.58);
+      position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
       display: flex; align-items: center; justify-content: center;
       padding: 20px; padding-top: max(20px, env(safe-area-inset-top, 20px)); padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
@@ -423,7 +420,7 @@
         <h2 class="section-title font-serif">Мої книги</h2>
 
         <div class="theme-pills" role="group" aria-label="Тема">
-          <button class="theme-dot" data-theme-btn="obsidian" onclick="setTheme('obsidian')" style="background:#0F0F12;color:#ECECEF;" title="Обсидіан">А</button>
+          <button class="theme-dot" data-theme-btn="obsidian" onclick="setTheme('obsidian')" style="background:#000000;color:#C8C8D0;" title="Обсидіан">А</button>
           <button class="theme-dot" data-theme-btn="paper" onclick="setTheme('paper')" style="background:#FAF9F6;color:#1C1B18;" title="Папір">А</button>
           <button class="theme-dot" data-theme-btn="sepia" onclick="setTheme('sepia')" style="background:#F4ECD8;color:#3B2F20;" title="Сепія">А</button>
         </div>
@@ -527,7 +524,7 @@
       <div class="setting-group">
         <div class="setting-label-row"><span>Тема</span></div>
         <div class="theme-grid-3">
-          <button class="theme-choice" data-theme-card="obsidian" onclick="setTheme('obsidian')" style="background:#0F0F12;color:#ECECEF;">
+          <button class="theme-choice" data-theme-card="obsidian" onclick="setTheme('obsidian')" style="background:#000000;color:#C8C8D0;">
             <span>Обсидіан</span>
           </button>
           <button class="theme-choice" data-theme-card="paper" onclick="setTheme('paper')" style="background:#FAF9F6;color:#1C1B18;">
@@ -1014,8 +1011,6 @@
       const themeColors = { obsidian: '#000000', paper: '#FAF9F6', sepia: '#F4ECD8' };
       const metaTheme = document.getElementById('meta-theme-color');
       if (metaTheme) metaTheme.setAttribute('content', themeColors[theme] || '#000000');
-
-      document.body.classList.toggle('reading-obsidian', Boolean(state.currentBookId && theme === 'obsidian'));
 
       document.querySelectorAll('[data-theme-btn]').forEach(btn => btn.classList.toggle('active', btn.dataset.themeBtn === theme));
       document.querySelectorAll('[data-theme-card]').forEach(card => card.classList.toggle('active', card.dataset.themeCard === theme));
