@@ -279,8 +279,8 @@
       transform: translate3d(0, 115%, 0); -webkit-transform: translate3d(0, 115%, 0);
       opacity: 0; pointer-events: none;
     }
-    .reader-bottom-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 12px; color: var(--text-secondary); }
-    .bottom-chapter-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .reader-bottom-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--text-secondary); }
+    .bottom-chapter-label { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
     /* Popovers & Modals */
     .settings-popover {
@@ -501,7 +501,7 @@
 
     <footer id="reader-bottom-bar" class="reader-bottom-bar">
       <div class="reader-bottom-inner">
-        <span id="footer-chapter-name" class="bottom-chapter-label"></span>
+        <span id="footer-chapter-name" class="bottom-chapter-label">1/1</span>
         <span id="footer-progress-percent" style="color:var(--accent-color);font-weight:700;flex-shrink:0;">0%</span>
       </div>
     </footer>
@@ -1023,8 +1023,8 @@
 
     function setTheme(theme) { state.settings.theme = theme; saveSettings(); applySettingsToDOM(); }
     function setFontFamily(fontFamily) { state.settings.fontFamily = fontFamily; saveSettings(); applySettingsToDOM(); }
-    function setFontSize(val) { state.settings.fontSize = Number(val); saveSettings(); applySettingsToDOM(); }
-    function setLineHeight(val) { state.settings.lineHeight = Number(val); saveSettings(); applySettingsToDOM(); }
+    function setFontSize(val) { state.settings.fontSize = Number(val); saveSettings(); applySettingsToDOM(); updateScrollProgress(); }
+    function setLineHeight(val) { state.settings.lineHeight = Number(val); saveSettings(); applySettingsToDOM(); updateScrollProgress(); }
 
     /* Library Rendering */
     function renderLibrary() {
@@ -1115,6 +1115,20 @@
       syncWakeLock();
     }
 
+    function updateFooterPageCounter(book) {
+      const footerLabel = document.getElementById('footer-chapter-name');
+      if (!footerLabel || !book) return;
+      const isSingleMode = book.isSingleMode || book.chapters.length === 1;
+      if (!isSingleMode) {
+        footerLabel.textContent = `${state.currentChapterIndex + 1}/${book.chapters.length}`;
+      } else {
+        const viewH = Math.max(1, window.innerHeight);
+        const totalPages = Math.max(1, Math.ceil(document.documentElement.scrollHeight / viewH));
+        const currentPage = Math.min(totalPages, Math.max(1, Math.floor(window.scrollY / viewH) + 1));
+        footerLabel.textContent = `${currentPage}/${totalPages}`;
+      }
+    }
+
     function renderChapterContent(restoreScrollPercent = 0, targetParagraphIndex = null, shouldFlashHighlight = false) {
       const book = getAllBooks().find(b => b.id === state.currentBookId);
       const chapter = book.chapters[state.currentChapterIndex];
@@ -1125,7 +1139,7 @@
       document.getElementById('reader-chapter-indicator').textContent = isSingleMode
         ? 'Повна книга'
         : `${book.title} • ${state.currentChapterIndex + 1} / ${book.chapters.length}`;
-      document.getElementById('footer-chapter-name').textContent = isSingleMode ? book.title : `${book.title} — ${chapter.title}`;
+      updateFooterPageCounter(book);
 
       const cleanText = chapter.paragraphs
         .map(p => p.replace(/^###\s+/, '').trim())
@@ -1258,6 +1272,7 @@
 
     function updateScrollProgress() {
       if (!state.currentBookId) return;
+      const book = getAllBooks().find(b => b.id === state.currentBookId);
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
@@ -1265,6 +1280,7 @@
 
       document.getElementById('reading-progress-bar').style.width = `${percent}%`;
       document.getElementById('footer-progress-percent').textContent = `${percent}%`;
+      if (book) updateFooterPageCounter(book);
 
       if (!state.progress[state.currentBookId]) {
         state.progress[state.currentBookId] = { chapterIndex: state.currentChapterIndex, chapters: {}, paragraphs: {} };
@@ -1616,12 +1632,10 @@
         const joinedText = filteredParagraphs.join(' ');
         const totalChars = joinedText.length;
 
-        // 1. Прибираємо суто технічні/сервісні розділи (зміст, анотація, копірайт, примітки без тексту)
         if (SERVICE_TITLE_RE.test(titleTrim) && (totalChars < 1800 || i === 0 || i === chapters.length - 1)) {
           continue;
         }
 
-        // 2. Прибираємо порожні титульні заглушки на початку або в кінці книги
         const isEdgeSection = i === 0 || i === chapters.length - 1;
         const isOnlyBookMeta =
           totalChars < 240 &&
@@ -1632,7 +1646,6 @@
           continue;
         }
 
-        // 3. Якщо це обгортка частини (напр. "Частина перша") лише з коротким епіграфом — переносимо в наступний розділ
         if (PART_WRAPPER_RE.test(titleTrim) && totalChars < 350 && i < chapters.length - 1) {
           if (filteredParagraphs.length > 0) {
             carryOverParagraphs.push(`### ${titleTrim}`, ...filteredParagraphs);
@@ -1786,7 +1799,7 @@
       return parseFB2FromXml(decodeTextSmart(arrayBuffer), fileName);
     }
 
-    /* 2. HTML Parser (with Heading & Bold Chapter Splitter) */
+    /* 2. HTML Parser */
     function extractChaptersFromHtmlString(htmlString, defaultTitle) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlString, 'text/html');
@@ -1852,7 +1865,7 @@
       };
     }
 
-    /* 3. EPUB Parser (Multi-file + Internal Headings) */
+    /* 3. EPUB Parser */
     async function parseEPUBFromZip(zip, fileName) {
       const fallback = parseFilenameMeta(fileName);
       const containerXml = await zip.readText('META-INF/container.xml');
@@ -1898,7 +1911,7 @@
       return await parseEPUBFromZip(zip, fileName);
     }
 
-    /* 4. DOCX Parser (Native OpenXML ZIP reader) */
+    /* 4. DOCX Parser */
     async function parseDOCXFromZip(zip, fileName) {
       const fallback = parseFilenameMeta(fileName);
       const docXml = await zip.readText('word/document.xml');
@@ -1965,7 +1978,7 @@
       return await parseDOCXFromZip(zip, fileName);
     }
 
-    /* 5. MOBI / PRC Parser (Native PalmDOC LZ77 decompressor) */
+    /* 5. MOBI / PRC Parser */
     function decompressPalmDOC(bytes) {
       const out = [];
       let i = 0;
@@ -2056,7 +2069,7 @@
       };
     }
 
-    /* 6. PDF Parser (Native Stream Decompressor + Smart Text Extractor) */
+    /* 6. PDF Parser */
     async function inflatePdfStream(compressedBytes) {
       if (typeof DecompressionStream === 'undefined') return null;
       for (const fmt of ['deflate', 'deflate-raw']) {
@@ -2216,12 +2229,10 @@
       const headAscii = new TextDecoder('ascii', { fatal: false }).decode(bytes.slice(0, 512));
       let result = null;
 
-      // 1. PDF magic bytes (%PDF-)
       if (headAscii.startsWith('%PDF-') || lower.endsWith('.pdf')) {
         result = await parsePDF(arrayBuffer, fileName);
       }
 
-      // 2. ZIP-based formats (EPUB, DOCX, zipped FB2)
       if (!result && bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) {
         const zip = await extractZipEntriesNative(arrayBuffer);
         if (lower.endsWith('.docx') || zip.names.includes('word/document.xml')) {
@@ -2237,23 +2248,19 @@
         }
       }
 
-      // 3. MOBI / PRC magic bytes
       const mobiSig = headAscii.slice(60, 68);
       if (!result && (mobiSig === 'BOOKMOBI' || mobiSig === 'TEXtREAd' || lower.endsWith('.mobi') || lower.endsWith('.prc') || lower.endsWith('.azw'))) {
         result = parseMOBI(arrayBuffer, fileName);
       }
 
-      // 4. FB2 XML
       if (!result && (lower.endsWith('.fb2') || /<FictionBook/i.test(headAscii))) {
         result = parseFB2(arrayBuffer, fileName);
       }
 
-      // 5. HTML
       if (!result && (lower.endsWith('.html') || lower.endsWith('.htm') || /<!DOCTYPE\s+html|<html/i.test(headAscii))) {
         result = parseHTML(arrayBuffer, fileName);
       }
 
-      // 6. Plain TXT fallback
       if (!result) {
         const fallback = parseFilenameMeta(fileName);
         const text = decodeTextSmart(arrayBuffer);
