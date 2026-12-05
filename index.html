@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0F0F12" id="meta-theme-color">
+  <meta name="theme-color" content="#000000" id="meta-theme-color">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -17,7 +17,7 @@
       --bg-primary: #0F0F12;
       --bg-secondary: #17171C;
       --bg-elevated: #1F1F26;
-      --bg-glass: rgba(15, 15, 18, 0.92);
+      --bg-glass: rgba(15, 15, 18, 0.96);
       --text-primary: #ECECEF;
       --text-secondary: #8E8E9E;
       --border-color: rgba(255, 255, 255, 0.08);
@@ -33,7 +33,7 @@
       --bg-primary: #FAF9F6;
       --bg-secondary: #F1EEE7;
       --bg-elevated: #FFFFFF;
-      --bg-glass: rgba(250, 249, 246, 0.92);
+      --bg-glass: rgba(250, 249, 246, 0.96);
       --text-primary: #1C1B18;
       --text-secondary: #686459;
       --border-color: rgba(28, 27, 24, 0.08);
@@ -49,7 +49,7 @@
       --bg-primary: #F4ECD8;
       --bg-secondary: #E8DEC4;
       --bg-elevated: #FAF4E6;
-      --bg-glass: rgba(244, 236, 216, 0.92);
+      --bg-glass: rgba(244, 236, 216, 0.96);
       --text-primary: #3B2F20;
       --text-secondary: #73624C;
       --border-color: rgba(59, 47, 32, 0.1);
@@ -66,6 +66,7 @@
       -webkit-text-size-adjust: 100%;
       scroll-behavior: smooth;
       overscroll-behavior-y: none;
+      background-color: #000000;
     }
     body {
       margin: 0; min-height: 100dvh; background-color: var(--bg-primary); color: var(--text-primary);
@@ -73,6 +74,9 @@
       line-height: 1.5; transition: background-color 0.25s ease, color 0.25s ease; overflow-x: hidden;
       overscroll-behavior-y: none;
       padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+    }
+    body.reading-obsidian {
+      background-color: #000000;
     }
     .hidden { display: none !important; }
     .font-serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
@@ -86,6 +90,20 @@
     button:active:not(:disabled) { transform: scale(0.97); }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
     svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    /* Top Safe-Area Shield so text never scrolls under iOS status bar */
+    .safe-area-shield {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: env(safe-area-inset-top, 0px);
+      background-color: #000000;
+      z-index: 65;
+      pointer-events: none;
+    }
+    [data-theme="paper"] .safe-area-shield { background-color: #FAF9F6; }
+    [data-theme="sepia"] .safe-area-shield { background-color: #F4ECD8; }
 
     /* Centered Library Header */
     .lib-header {
@@ -211,20 +229,21 @@
     /* Reader View */
     .reader-view { min-height: 100dvh; position: relative; }
     .top-progress-line {
-      position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none;
+      position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none;
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
       transition: opacity 0.25s ease;
     }
     .top-progress-line.bar-hidden { opacity: 0; }
     .top-progress-line-fill { height: 100%; width: 0%; background: var(--accent-color); transition: width 0.12s linear; }
     .reader-top-bar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: var(--bg-glass);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 35; background: #000000;
       border-bottom: 1px solid var(--border-color); padding-top: max(10px, env(safe-area-inset-top, 10px));
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
       will-change: transform, opacity;
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
+    [data-theme="paper"] .reader-top-bar { background: #FAF9F6; }
+    [data-theme="sepia"] .reader-top-bar { background: #F4ECD8; }
     .reader-top-bar.bar-hidden {
       transform: translate3d(0, -110%, 0); -webkit-transform: translate3d(0, -110%, 0);
       opacity: 0; pointer-events: none;
@@ -258,10 +277,10 @@
     .paragraph-highlight { animation: pulseHighlight 3.2s ease-out forwards; }
     .chapter-nav-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-    /* Fixed Bottom Progress Bar (iOS Safari Momentum-Scroll Safe) */
+    /* Fixed Bottom Progress Bar */
     .reader-bottom-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
-      background: var(--bg-elevated);
+      background: #000000;
       border-top: 1px solid var(--border-color);
       padding: 12px 20px max(12px, env(safe-area-inset-bottom, 12px));
       transform: translate3d(0, 0, 0); -webkit-transform: translate3d(0, 0, 0);
@@ -269,6 +288,8 @@
       will-change: transform, opacity;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
     }
+    [data-theme="paper"] .reader-bottom-bar { background: var(--bg-elevated); }
+    [data-theme="sepia"] .reader-bottom-bar { background: var(--bg-elevated); }
     .reader-bottom-bar.bar-hidden {
       transform: translate3d(0, 115%, 0); -webkit-transform: translate3d(0, 115%, 0);
       opacity: 0; pointer-events: none;
@@ -369,6 +390,7 @@
   </style>
 </head>
 <body>
+  <div class="safe-area-shield" aria-hidden="true"></div>
 
   <!-- LIBRARY VIEW -->
   <div id="library-view">
@@ -655,7 +677,7 @@
     </div>
   </div>
 
-  <!-- ADD BOOK MODAL (AUTO METADATA + FORMATS) -->
+  <!-- ADD BOOK MODAL -->
   <div id="add-book-modal" class="overlay-backdrop hidden" onclick="if(event.target===this) closeModal('add-book-modal')">
     <div class="modal-card">
       <div class="modal-header">
@@ -843,7 +865,7 @@
     function saveBookmarksToStorage() { try { localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks)); } catch (e) {} updateBookmarksCounter(); }
     function getAllBooks() { return state.customBooks; }
 
-    /* Screen Wake Lock during Reading + Silence Mode */
+    /* Screen Wake Lock */
     async function syncWakeLock() {
       try {
         if ('wakeLock' in navigator && state.currentBookId && state.silence.enabled) {
@@ -989,9 +1011,11 @@
     function applySettingsToDOM() {
       const { theme, fontFamily, fontSize, lineHeight } = state.settings;
       document.documentElement.setAttribute('data-theme', theme);
-      const themeColors = { obsidian: '#0F0F12', paper: '#FAF9F6', sepia: '#F4ECD8' };
+      const themeColors = { obsidian: '#000000', paper: '#FAF9F6', sepia: '#F4ECD8' };
       const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme) metaTheme.setAttribute('content', themeColors[theme] || '#0F0F12');
+      if (metaTheme) metaTheme.setAttribute('content', themeColors[theme] || '#000000');
+
+      document.body.classList.toggle('reading-obsidian', Boolean(state.currentBookId && theme === 'obsidian'));
 
       document.querySelectorAll('[data-theme-btn]').forEach(btn => btn.classList.toggle('active', btn.dataset.themeBtn === theme));
       document.querySelectorAll('[data-theme-card]').forEach(card => card.classList.toggle('active', card.dataset.themeCard === theme));
@@ -1197,6 +1221,7 @@
     function exitReader() {
       updateScrollProgress();
       state.currentBookId = null;
+      applySettingsToDOM();
       syncWakeLock();
       document.getElementById('settings-panel').classList.add('hidden');
       document.getElementById('reader-view').classList.add('hidden');
@@ -2470,11 +2495,11 @@
 
     function initPWAManifest() {
       try {
-        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F0F12"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="Georgia,serif" font-size="240" font-weight="bold">Ч</text></svg>`;
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#000000"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#D4A373" font-family="Georgia,serif" font-size="240" font-weight="bold">Ч</text></svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
         const manifest = {
           name: 'Читалка', short_name: 'Читалка', start_url: '.', display: 'standalone',
-          background_color: '#0F0F12', theme_color: '#0F0F12',
+          background_color: '#000000', theme_color: '#000000',
           icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
         };
         const manifestHref = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
